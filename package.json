@@ -1,0 +1,25 @@
+{
+  "name": "mundi-lujos",
+  "version": "1.0.0",
+  "homepage": "https://atelier-ko-topaz.vercel.app/",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@tailwindcss/postcss": "^4.3.1",
+    "@tailwindcss/vite": "^4.3.2",
+    "@woocommerce/woocommerce-rest-api": "^1.0.2",
+    "astro": "^6.4.8",
+    "tailwindcss": "^4.3.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "prettier": "^3.7.3",
+    "typescript": "^6.0.3"
+  }
+}
