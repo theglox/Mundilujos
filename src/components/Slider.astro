@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import logo01 from "@/assets/brands/LOGO-01.png";
+import logo02 from "@/assets/brands/LOGO-02.png";
+import logo03 from "@/assets/brands/LOGO-03.png";
+import logo04 from "@/assets/brands/LOGO-04.png";
+import logo05 from "@/assets/brands/LOGO-05.png";
+import logo06 from "@/assets/brands/LOGO-06.png";
+import logo10 from "@/assets/brands/LOGO-10.png";
+import logo11 from "@/assets/brands/LOGO-11.png";
+import logo12 from "@/assets/brands/LOGO-12.png";
+import logo16 from "@/assets/brands/LOGO-16.png";
+import logo17 from "@/assets/brands/LOGO-17.png";
+
+const brands = [
+  { name: "Marca 01", logo: logo01 },
+  { name: "Marca 02", logo: logo02 },
+  { name: "Marca 03", logo: logo03 },
+  { name: "Marca 04", logo: logo04 },
+  { name: "Marca 05", logo: logo05 },
+  { name: "Marca 06", logo: logo06 },
+  { name: "Marca 10", logo: logo10 },
+  { name: "Marca 11", logo: logo11 },
+  { name: "Marca 12", logo: logo12 },
+  { name: "Marca 16", logo: logo16 },
+  { name: "Marca 17", logo: logo17 },
+];
+---
+
+<section class="overflow-hidden border-y border-line py-10 ">
+  <div class="marquee">
+    <ul class="marquee__track">
+      {
+        [...brands, ...brands].map((brand) => (
+          <li class="marquee__item">
+              <Image src={brand.logo} alt={brand.name} class="h-10 w-auto object-contain opacity-70  hover:grayscale-0 hover:opacity-100 transition" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* .marquee {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      black 10%,
+      black 90%,
+      transparent 100%
+    );
+  } */
+
+  .marquee__track {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .marquee__track:hover {
+    animation-play-state: paused;
+  }
+
+  .marquee__item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+  }
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

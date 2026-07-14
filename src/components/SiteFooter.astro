@@ -1,32 +1,40 @@
 ---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
 const year = new Date().getFullYear();
+import logo from "@/assets/logo-01.png";
 ---
-
-<footer id="studio" class="mt-32 border-t border-line py-24">
-  <div class="mx-auto grid max-w-screen-xl grid-cols-1 gap-12 px-6 md:grid-cols-3">
-    <div class="space-y-4">
-      <div class="font-serif text-lg italic tracking-tight">Atelier Kō</div>
-      <p class="max-w-[30ch] text-sm leading-relaxed text-faded">
-        Sustainable furniture designed and made by hand in Småland, Sweden.
-      </p>
+A
+<footer id="studio" class="mt-32 border-t border-line py-24 bg-ink text-base">
+  <div class="mx-auto grid max-w-screen-xl grid-cols-1 gap-12 px-6 md:grid-cols-4">
+    <div class="flex items-center justify-center">
+      <Image src={logo} alt="MundiLujos"  />
     </div>
     <div class="space-y-4">
-      <h2 class="text-xs font-medium uppercase tracking-widest">Inquiries</h2>
+      <div class="font-sans font-bold text-lg tracking-tight">CONTÁCTANOS</div>
+      <p class="max-w-[25ch] text-sm leading-relaxed"><span class="font-bold">Teléfono:</span> +57 310 123 4567</p>
+      <p class="max-w-[25ch] text-sm leading-relaxed"><span class="font-bold">Correo:</span> info@mundilujos.com</p>
+      <p class="max-w-[25ch] text-sm leading-relaxed"><span class="font-bold">Dirección:</span> Carrera 16 # 15-50 Centro Comercial Moto Plaza Local 114</p>
+      <p class="max-w-[25ch] text-sm leading-relaxed"><span class="font-bold">Horario de atención:</span> Lunes a Viernes 9:00 am - 6:00 pm</p>
+    </div>
+    <div class="space-y-4">
+      <h2 class="font-sans font-bold text-lg tracking-tight text-base">LINKS DE INTERÉS</h2>
       <ul class="space-y-2 text-sm">
-        <li><a href="/about#studio" class="text-faded transition-colors hover:text-ink">Custom Orders</a></li>
-        <li><a href="/about#studio" class="text-faded transition-colors hover:text-ink">Trade Portal</a></li>
-        <li><a href="/about#studio" class="text-faded transition-colors hover:text-ink">Studio Visits</a></li>
+        <li><a href="/about#studio" class="transition-colors hover:text-accent">Trabaja con nosotros</a></li>
+        <li><a href="/about#studio" class="transition-colors hover:text-accent">Política de Privacidad</a></li>
+
       </ul>
     </div>
     <div class="space-y-4">
-      <h2 class="text-xs font-medium uppercase tracking-widest">Follow</h2>
-      <ul class="space-y-2 text-sm">
-        <li><a href="https://www.instagram.com/" class="text-faded transition-colors hover:text-ink">Instagram</a></li>
-        <li><a href="/about" class="text-faded transition-colors hover:text-ink">Journal</a></li>
+      <h2 class="font-sans font-bold text-lg tracking-tight text-base">SÍGUENOS</h2>
+      <ul class="flex space-x-4">
+         <li><a href="https://www.instagram.com/" class="transition-colors hover:text-base" target="_blank" rel="noopener noreferrer"><Icon name="mdi:instagram" class="w-6 h-6" /></a></li>
+        <li><a href="https://www.facebook.com/" class="transition-colors hover:text-base" target="_blank" rel="noopener noreferrer"><Icon name="mdi:facebook" class="w-6 h-6" /></a></li>
+        <li><a href="https://www.tiktok.com/" class="transition-colors hover:text-base" target="_blank" rel="noopener noreferrer"><Icon name="simple-icons:tiktok" class="w-6 h-6" /></a></li>
       </ul>
     </div>
   </div>
-  <div class="mx-auto mt-16 max-w-screen-xl px-6 text-[10px] uppercase tracking-[0.2em] text-faded">
-    © {year} Atelier Kō — All pieces made to order.
+  <div class="mx-auto mt-16 max-w-screen-xl px-6 text-[10px] uppercase tracking-[0.2em]">
+    Todos los derechos reservados © {year} Mundilujos S.A.S .
   </div>
 </footer>

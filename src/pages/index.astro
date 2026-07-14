@@ -1,10 +1,12 @@
 ---
-import { Image } from "astro:assets";
+import { Picture, Image } from "astro:assets";
 import ProductCard from "@/components/ProductCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import heroImg from "@/assets/atelier-hero.jpg";
+import heroImg from "@/assets/hero.jpg";
 import { formatPrice, getProducts } from "@/data/products.js";
-import { getPageInfo } from "@/lib/wp";
+import WooCommerce, { getPageInfo } from "@/lib/wp";
+import Slider from "@/components/Slider.astro"
+import Maps from "@/components/Maps.astro";
 
 const products = await getProducts();
 const featured = ["arvid-chair", "low-plinth-table", "tora-desk"]
@@ -16,14 +18,20 @@ if (!solo) {
   throw new Error("Missing required featured product: monolith-bench");
 }
 
-const { title, content } = await getPageInfo("landing-page");
-console.log({ title, content });
+// const { title, content } = await getPageInfo("landing-page");
+// console.log({ title, content });
+
+// const { data: productos } = await WooCommerce.get("products", {
+//   per_page: 20,
+// });
+// console.log({ productos });
 ---
 
 <BaseLayout
-  title="Atelier Kō — Furniture, made by hand"
-  description="Aa small catalogue of seating, tables and storage. Solid oak, ash and walnut, hand-built to order in Småland, Sweden."
+  title="MundiLujos"
+  description="Somos una empresa importadora de luces, lujos y accesorios para motos con más de 5 años de experiencia en el mercado. Ofrecemos ventas al por mayor y al detal."
   image={heroImg}
+  
 >
   <main id="main-content">
   <h1 class="sr-only">Atelier Kō — hand-carved furniture from the northern woods</h1>
@@ -44,12 +52,12 @@ console.log({ title, content });
       <div class="space-y-6 px-6 py-12">
         <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded">
           <span class="inline-block h-px w-8 bg-ink/40"></span>
-          Småland, Sweden · Est. 2018
+          Centro Comercial Moto Plaza
         </p>
         <p class="text-balance font-serif text-4xl leading-[0.95]">
           Hand-carved pieces
           <br />
-          <span class="italic text-accent">from the northern woods.</span>
+          <span class="font-sans text-accent">from the northern woods.</span>
         </p>
         <p class="max-w-[48ch] text-pretty leading-relaxed text-faded">
           Aa small, slow catalogue of seating, tables and storage — solid oak, ash and walnut, shaped by hand
@@ -71,7 +79,7 @@ console.log({ title, content });
     </div>
 
     <div class="relative hidden h-[88vh] max-h-[920px] min-h-[640px] w-full md:block">
-      <Image
+      <Picture
         src={heroImg}
         alt="Hand-carved sculptural walnut lounge chair in a sunlit atelier"
         width={1600}
@@ -95,24 +103,24 @@ console.log({ title, content });
       </div>
       <div class="relative mx-auto flex h-full max-w-screen-xl items-center px-6">
         <div class="max-w-[480px] space-y-8">
-          <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded">
+          <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded mb-2">
+             Importadora
             <span class="inline-block h-px w-8 bg-ink/40"></span>
-            Småland, Sweden · Est. 2018
+           
           </p>
-          <p class="text-balance font-serif text-5xl leading-[0.95] lg:text-6xl">{title}
+          <p class="text-balance font-sans font-extrabold text-5xl leading-[0.95] lg:text-6xl">MUNDILUJOS 
             <br />
-            <span class="italic text-accent">from the northern woods.</span>
+            <span class="lg:text-5xl text-accent ">S.A.S</span>
           </p>
           <p class="max-w-[48ch] text-pretty leading-relaxed text-faded md:text-lg">
-            A small, slow catalogue of seating, tables and storage — solid oak, ash and walnut, shaped by hand
-            and built to outlast the room they were made for.
+        Somos una empresa importadora de luces, lujos y accesorios para motos con más de 5 años de experiencia en el mercado. Ofrecemos ventas al por mayor y al detal. Puedes visitarnos en nuestro local ubicado en la Carrera 16 # 15-50, Centro Comercial Moto Plaza, Local 114, en el corazón de Bogotá.
           </p>
           <div class="flex items-center gap-6 pt-2">
             <a
               href="/catalog"
               class="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
             >
-              Browse the catalogue
+              Ver Catalogo
               <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
             </a>
             <a href="/about" class="text-[11px] uppercase tracking-[0.2em] text-faded transition-colors hover:text-ink">
@@ -122,40 +130,23 @@ console.log({ title, content });
         </div>
       </div>
       <div class="absolute bottom-10 right-10 hidden flex-col items-end gap-1 text-[10px] uppercase tracking-[0.3em] text-ink/70 md:flex">
-        <span>No. 04 — Arvid Lounge</span>
-        <span class="text-faded">Solid Walnut · 2025</span>
+        <span> Centro Comercial Moto Plaza Bogotá</span>
+        <span class="text-faded">Local 114</span>
       </div>
     </div>
   </section>
 
-  <section class="mx-auto max-w-screen-xl px-6 pt-24 md:pt-32">
+   <section class="mx-auto max-w-screen-xl px-6 pt-24 md:pt-32">
     <div class="mb-12 flex items-end justify-between gap-6 border-t border-line pt-10">
-      <div>
-        <p class="mb-4 text-[11px] uppercase tracking-[0.3em] text-faded">Currently in the workshop</p>
-        <h2 class="max-w-[20ch] text-balance font-serif text-3xl md:text-5xl">
-          A few pieces, <span class="italic text-accent">close to ready.</span>
-        </h2>
-      </div>
-      <a
-        href="/catalog"
-        class="hidden items-center gap-2 whitespace-nowrap text-[11px] uppercase tracking-[0.2em] text-faded transition-colors hover:text-ink md:inline-flex"
-      >
-        View all
-        <span aria-hidden="true">→</span>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 gap-x-8 gap-y-12 md:grid-cols-3">
-      {featured.map((product) => <ProductCard product={product} />)}
-    </div>
-
-    <div class="mt-10 flex justify-center md:hidden">
-      <a href="/catalog" class="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-faded transition-colors hover:text-ink">
-        View the full catalogue →
-      </a>
+     <Slider />
+      <!-- <Maps
+  height="500px"
+  showCard={true}
+  address="Centro Comercial Moto Plaza, Bogotá"
+/> -->
     </div>
   </section>
-
+<!--
   <section class="mt-32 md:mt-48">
     <div class="mx-auto max-w-screen-2xl px-6">
       <div class="grid items-center gap-10 md:grid-cols-12 md:gap-16">
@@ -287,7 +278,7 @@ console.log({ title, content });
         </form>
       </div>
     </div>
-  </section>
+  </section> -->
 
   <script is:inline type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
