@@ -1,0 +1,32 @@
+---
+interface Props {
+  headline?: string;
+  body?: string;
+  cta?: string;
+  href?: string;
+}
+
+const {
+  headline = "¿Tienes un taller o almacén?",
+  body = "Accede a precios de mayorista y disponibilidad prioritaria de inventario.",
+  cta = "Hablar con ventas →",
+  href = "https://wa.me/573101234567",
+} = Astro.props;
+---
+
+<section class="bg-linear-to-r from-ink to-[#0865c5] py-20 text-center text-white">
+  <div class="mx-auto max-w-7xl px-6">
+    <h2 class="mb-3 text-2xl md:text-3xl text-base">
+      {headline}
+    </h2>
+    <p class="mx-auto mb-8 max-w-md text-sm text-white/75">{body}</p>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-2 rounded-full bg-accent px-8 py-4 text-[11px] font-semibold uppercase tracking-widest text-white transition-colors hover:bg-[#b72d40]"
+    >
+      {cta}
+    </a>
+  </div>
+</section>

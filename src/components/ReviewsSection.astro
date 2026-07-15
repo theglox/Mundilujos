@@ -1,0 +1,59 @@
+---
+interface Review {
+  stars: number;
+  text: string;
+  name: string;
+  role: string;
+}
+
+const REVIEWS: Review[] = [
+  {
+    stars: 5,
+    text: "Compro al por mayor para mi taller hace 2 años. Siempre tienen lo que necesito y el precio es el mejor de la zona.",
+    name: "Andrés R.",
+    role: "Taller en Kennedy",
+  },
+  {
+    stars: 5,
+    text: "El kit de luces LED llegó rápido y con garantía real. Muy atentos cuando tuve una duda por WhatsApp.",
+    name: "Laura M.",
+    role: "Cliente detal",
+  },
+  {
+    stars: 4,
+    text: "Buen catálogo de marcas reconocidas. Me gustaría que ampliaran horario los sábados, de resto excelente.",
+    name: "Camilo V.",
+    role: "Motociclista",
+  },
+];
+---
+
+<section class="mx-auto max-w-7xl px-6 py-20">
+  <div class="mb-12 text-center">
+    <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Clientes</p>
+    <h2 class="text-2xl md:text-3xl">
+      Lo que dicen <span class="text-ink">de nosotros</span>
+    </h2>
+  </div>
+
+  <div class="grid gap-5 md:grid-cols-3">
+    {REVIEWS.map((review) => (
+      <article class="space-y-4 rounded-xl border border-line bg-base p-6">
+        <div
+          class="flex gap-0.5 text-amber-400"
+          aria-label={`${review.stars} de 5 estrellas`}
+          role="img"
+        >
+          {Array.from({ length: 5 }, (_, i) => (
+            <span aria-hidden="true" class="text-sm">{i < review.stars ? "★" : "☆"}</span>
+          ))}
+        </div>
+        <p class="text-sm leading-relaxed text-faded/70">"{review.text}"</p>
+        <footer class="border-t border-line pt-3">
+          <span class="text-sm font-semibold text-faded">{review.name}</span>
+          <span class="text-xs text-faded/50"> — {review.role}</span>
+        </footer>
+      </article>
+    ))}
+  </div>
+</section>

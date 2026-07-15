@@ -1,0 +1,40 @@
+---
+const pillars = [
+  {
+    icon: "🏭",
+    title: "Venta mayorista y al detal",
+    text: "Precios especiales por volumen",
+  },
+  {
+    icon: "🚚",
+    title: "Envíos a todo el país",
+    text: "Coordinamos con tu transportadora",
+  },
+  {
+    icon: "🛡️",
+    title: "Marcas originales",
+    text: "Brembo, K&N, ProTaper y más",
+  },
+  {
+    icon: "📍",
+    title: "Local físico en Bogotá",
+    text: "C.C. Moto Plaza, local 114",
+  },
+];
+---
+
+<section class="border-y border-line bg-paper py-16">
+  <div class="mx-auto max-w-7xl px-6">
+    <div class="grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+      {pillars.map((p) => (
+        <div class="flex flex-col items-center gap-3">
+          <div class="flex h-12 w-12 items-center justify-center rounded-full bg-ink/10 text-2xl">
+            {p.icon}
+          </div>
+          <h3 class="font-sans text-sm font-semibold text-faded">{p.title}</h3>
+          <p class="text-xs text-faded/60">{p.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

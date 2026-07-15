@@ -2,6 +2,7 @@
 import "../styles.css";
 import SiteFooter from "@/components/SiteFooter.astro";
 import SiteHeader from "@/components/SiteHeader.astro";
+import WhatsAppButton from "@/components/WhatsAppButton.astro";
 
 const {
   title = "MundiLujos",
@@ -27,6 +28,12 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
     <meta name="theme-color" content="#f8f7f4" />
     <link rel="canonical" href={canonicalUrl.href} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&display=swap"
+    />
     {noindex && <meta name="robots" content="noindex,nofollow" />}
 
     <meta property="og:title" content={title} />
@@ -120,5 +127,6 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
       <slot />
     </div>
     {includeFooter && <SiteFooter />}
+    <WhatsAppButton />
   </body>
 </html>

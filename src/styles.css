@@ -89,6 +89,9 @@
 @theme inline {
   --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Oswald", ui-sans-serif, sans-serif;
+
+  --color-red-100: #ffdfdf;
 
   --color-base: var(--base);
   --color-paper: var(--paper);
@@ -121,14 +124,41 @@
 }
 
 :root {
+--color-red-50: #fff1f1;
+--color-red-100: #ffdfdf;
+--color-red-200: #ffc5c5;
+--color-red-300: #ff9d9d;
+--color-red-400: #ff6464;
+--color-red-500: #ff2323;
+--color-red-600: #ed1515;
+--color-red-700: #c80d0d;
+--color-red-800: #a50f0f;
+--color-red-900: #881414;
+--color-red-950: #4b0404;
+--color-azure-50: #edfaff;
+--color-azure-100: #d6f2ff;
+--color-azure-200: #b5e9ff;
+--color-azure-300: #83deff;
+--color-azure-400: #48c9ff;
+--color-azure-500: #1eaeff;
+--color-azure-600: #0695ff;
+--color-azure-700: #0085ffbd;
+--color-azure-800: #0865c5;
+--color-azure-900: #0d579b;
+--color-azure-950: #0e355d;
+--grey-50: #eeedea;
+--grey-100: #c5c4c1;
 
     --base:  #f8f7f4; 
   --paper: #f1efea; 
-  --ink:  #083EFD;  /*#27272a; */
-  --faded: #71717a;
+  --ink: #1eaeff;/* #083EFD; */
+  --faded: #050505;
+  --asfalto: #1A1D22;
   --accent: #E12836; /*#5a2d10;*/
   --line: #27272a14;
   --radius: 12px;
+  --theglox: 
+
   
   /* --base: #f8f7f4;
   --paper: #f1efea;
@@ -172,6 +202,28 @@
   img {
     max-width: 100%;
   }
+
+  /* ── Heading defaults (overridden by Tailwind utilities when needed) ── */
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-style: italic;
+    color: var(--asfalto);
+  }
+
+  /* Blue colour accent on <span> directly inside a heading */
+  h2 > span,
+  h3 > span,
+  h4 > span {
+    color: var(--ink);
+  }
+}
+
+@utility font-heading {
+  font-family: var(--font-heading);
 }
 
 @utility font-serif {

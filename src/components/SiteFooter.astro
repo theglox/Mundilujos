@@ -3,22 +3,23 @@ import { Image } from "astro:assets";
 import { Icon } from "astro-icon/components";
 const year = new Date().getFullYear();
 import logo from "@/assets/logo-01.png";
+import CtaBand from "@/components/CtaBand.astro";
 ---
-A
-<footer id="studio" class="mt-32 border-t border-line py-24 bg-ink text-base">
+<CtaBand />
+<footer id="studio" class="border-t border-line py-24 bg-ink text-base">
   <div class="mx-auto grid max-w-screen-xl grid-cols-1 gap-12 px-6 md:grid-cols-4">
     <div class="flex items-center justify-center">
       <Image src={logo} alt="MundiLujos"  />
     </div>
     <div class="space-y-4">
-      <div class="font-sans font-bold text-lg tracking-tight">CONTÁCTANOS</div>
+      <h4 class="text-lg tracking-tight text-base">CONTÁCTANOS</h4>
       <p class="max-w-[25ch] text-sm leading-relaxed"><span class="font-bold">Teléfono:</span> +57 310 123 4567</p>
       <p class="max-w-[25ch] text-sm leading-relaxed"><span class="font-bold">Correo:</span> info@mundilujos.com</p>
       <p class="max-w-[25ch] text-sm leading-relaxed"><span class="font-bold">Dirección:</span> Carrera 16 # 15-50 Centro Comercial Moto Plaza Local 114</p>
       <p class="max-w-[25ch] text-sm leading-relaxed"><span class="font-bold">Horario de atención:</span> Lunes a Viernes 9:00 am - 6:00 pm</p>
     </div>
     <div class="space-y-4">
-      <h2 class="font-sans font-bold text-lg tracking-tight text-base">LINKS DE INTERÉS</h2>
+      <h4 class="text-lg tracking-tight text-base">LINKS DE INTERÉS</h4>
       <ul class="space-y-2 text-sm">
         <li><a href="/about#studio" class="transition-colors hover:text-accent">Trabaja con nosotros</a></li>
         <li><a href="/about#studio" class="transition-colors hover:text-accent">Política de Privacidad</a></li>
@@ -26,7 +27,7 @@ A
       </ul>
     </div>
     <div class="space-y-4">
-      <h2 class="font-sans font-bold text-lg tracking-tight text-base">SÍGUENOS</h2>
+      <h4 class="text-lg tracking-tight text-base">SÍGUENOS</h4>
       <ul class="flex space-x-4">
          <li><a href="https://www.instagram.com/" class="transition-colors hover:text-base" target="_blank" rel="noopener noreferrer"><Icon name="mdi:instagram" class="w-6 h-6" /></a></li>
         <li><a href="https://www.facebook.com/" class="transition-colors hover:text-base" target="_blank" rel="noopener noreferrer"><Icon name="mdi:facebook" class="w-6 h-6" /></a></li>
