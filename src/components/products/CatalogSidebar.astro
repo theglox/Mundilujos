@@ -1,0 +1,86 @@
+---
+/**
+ * CatalogSidebar — panel de filtros del catálogo.
+ *
+ * Recibe `filterGroups` como prop para que, cuando se integre
+ * WooCommerce, sólo haya que cambiar la fuente de datos:
+ *
+ *   // HOY  → derivado de los productos locales
+ *   // WC   → await wcClient.get("products/categories")  etc.
+ */
+
+export interface FilterOption {
+  value: string;
+  label: string;
+  /** Conteo opcional (ej: cantidad de productos en WC) */
+  count?: number;
+}
+
+export interface FilterGroup {
+  /** Clave usada en data-filter-group y en los dataset de los productos */
+  id: string;
+  label: string;
+  options: FilterOption[];
+}
+
+interface Props {
+  groups: FilterGroup[];
+}
+
+const { groups } = Astro.props;
+---
+
+<aside
+  id="catalog-sidebar"
+  class="fixed top-20 bottom-0 left-0 z-40 w-72 -translate-x-full overflow-y-auto bg-base p-6 shadow-xl transition-transform duration-300 lg:static lg:z-auto lg:w-55 lg:translate-x-0 lg:overflow-visible lg:bg-transparent lg:p-0 lg:shadow-none shrink-0"
+>
+  <!-- Cabecera del panel (solo móvil) -->
+  <div class="mb-5 flex items-center justify-between lg:hidden">
+    <span class="text-sm font-semibold text-faded">Filtros</span>
+    <button
+      type="button"
+      id="sidebar-close"
+      aria-label="Cerrar filtros"
+      class="flex h-8 w-8 items-center justify-center rounded-md border border-line text-faded transition-colors hover:border-ink hover:text-ink"
+    >
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M1 1l8 8M9 1l-8 8"/>
+      </svg>
+    </button>
+  </div>
+  {groups.map((group) => (
+    <div class="mb-6 border-b border-line pb-6 last:mb-0 last:border-0 last:pb-0">
+      <h4 class="not-italic mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-faded/60">
+        {group.label}
+      </h4>
+      <ul class="space-y-2">
+        {group.options.map((opt) => (
+          <li>
+            <label class="flex cursor-pointer items-center gap-2.5 text-sm text-faded/80 transition-colors hover:text-faded">
+              <input
+                type="checkbox"
+                name={group.id}
+                value={opt.value}
+                data-filter-group={group.id}
+                data-filter-value={opt.value}
+                class="h-4 w-4 shrink-0 rounded accent-ink"
+              />
+              <span class="leading-none">{opt.label}</span>
+              {opt.count !== undefined && (
+                <span class="ml-auto tabular-nums text-[11px] text-faded/40">{opt.count}</span>
+              )}
+            </label>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+
+  <button
+    type="button"
+    id="catalog-clear-filters"
+    class="mt-6 w-full rounded-md border border-line bg-base px-4 py-2.5 text-xs font-medium text-faded transition-colors hover:border-ink hover:text-ink"
+  >
+    Limpiar filtros
+  </button>
+</aside>

@@ -1,155 +1,435 @@
 ---
-import ProductCard from "@/components/ProductCard.astro";
+import ProductCard from "@/components/products/ProductCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import CatalogSidebar from "@/components/products/CatalogSidebar.astro";
+import type { FilterGroup } from "@/components/products/CatalogSidebar.astro";
 import { getProductFilters, getProducts } from "@/data/products.js";
 
+/**
+ * TODO — Integración WooCommerce:
+ * Reemplazar getProducts() con una llamada a la API de WC:
+ *   const { data: products } = await WooCommerce.get("products", { per_page: 100 });
+ *
+ * Reemplazar getProductFilters() con llamadas a:
+ *   await WooCommerce.get("products/categories")        → Categorías
+ *   await WooCommerce.get("products/attributes/1/terms") → Marcas (attr ID = 1)
+ */
 const products = await getProducts();
 const { categories: allCategories, materials: allMaterials } = getProductFilters(products);
+
+/**
+ * Grupos de filtros.
+ * Cuando se integre WC, estos arrays vendrán de la API.
+ * La estructura (id, label, options) permanece igual — sólo cambia la fuente.
+ */
+const filterGroups: FilterGroup[] = [
+  {
+    id: "category",
+    label: "Categoría",
+    options: allCategories.map((c) => ({ value: c, label: c })),
+  },
+  {
+    id: "material",
+    label: "Marca",
+    // TODO WC: options vendrán de products/attributes/{id}/terms
+    options: allMaterials.map((m) => ({ value: m, label: m })),
+  },
+  {
+    id: "price",
+    label: "Precio",
+    // Rangos en COP — cuando WC esté activo, filtrar contra el precio real del producto
+    options: [
+      { value: "0-50000",      label: "Menos de $50.000" },
+      { value: "50000-150000", label: "$50.000 – $150.000" },
+      { value: "150000+",      label: "Más de $150.000" },
+    ],
+  },
+  {
+    id: "saletype",
+    label: "Tipo de venta",
+    // TODO WC: enlazar con tag/atributo personalizado en WooCommerce
+    options: [
+      { value: "detal", label: "Al detal" },
+      { value: "mayor", label: "Por mayor" },
+    ],
+  },
+];
 ---
 
 <BaseLayout
-  title="The Catalogue — Atelier Kō"
-  description="Browse every piece in the Atelier Kō catalogue. Filter by category and material — solid oak, ash, walnut. Hand-built to order."
+  title="Catálogo — MundiLujos"
+  description="Luces LED, repuestos, lujos y accesorios para motos. Compra al por mayor y al detal en MundiLujos, Bogotá."
 >
   <main id="main-content">
-  <section class="mx-auto max-w-screen-xl px-6 pb-12 pt-20 md:pb-16 md:pt-28">
-    <p class="mb-6 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded">
-      <span class="inline-block h-px w-8 bg-ink/40"></span>
-      The Catalogue
-    </p>
-    <h1 class="max-w-[18ch] text-balance font-serif text-5xl leading-[0.95] md:text-6xl">
-      Every piece, <span class="italic text-accent">made to order.</span>
-    </h1>
-    <p class="mt-6 max-w-[52ch] leading-relaxed text-faded">
-      A small, slow catalogue — six pieces, three materials. Filter to find what fits your room, then we begin by selecting the board.
-    </p>
-  </section>
 
-  <div class="mx-auto max-w-screen-xl px-6 pb-32">
-    <section class="border-t border-line pb-12 pt-8" aria-label="Catalogue filters">
-      <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div class="space-y-4">
-          <h2 class="text-xs uppercase tracking-[0.25em] text-faded">
-            <span data-catalog-count>{products.length}</span> <span data-catalog-count-label>pieces</span>
-          </h2>
-          <div class="flex flex-wrap items-center gap-2" data-filter-group="category">
-            <button class="catalog-chip is-active" type="button" data-filter-value="all" aria-pressed="true">All Pieces</button>
-            {allCategories.map((category) => <button class="catalog-chip" type="button" data-filter-value={category} aria-pressed="false">{category}</button>)}
-          </div>
-          <div class="flex flex-wrap items-center gap-2" data-filter-group="material">
-            <button class="catalog-chip is-active" type="button" data-filter-value="all" aria-pressed="true">All Materials</button>
-            {allMaterials.map((material) => <button class="catalog-chip" type="button" data-filter-value={material} aria-pressed="false">{material}</button>)}
-          </div>
-        </div>
-        <label class="flex items-center gap-3 text-xs uppercase tracking-widest text-faded">
-          Sort
-          <select class="border-b border-line bg-transparent py-1 pr-6 text-ink focus:border-ink focus:outline-none" data-catalog-sort>
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price · Low to High</option>
-            <option value="price-desc">Price · High to Low</option>
-          </select>
-        </label>
+    <!-- Breadcrumb -->
+    <nav class="border-b border-line bg-base" aria-label="Breadcrumb">
+      <div class="mx-auto max-w-7xl px-6 py-3.5">
+        <ol class="flex items-center gap-1.5 text-xs text-faded/60">
+          <li><a href="/" class="transition-colors hover:text-faded">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li class="font-semibold text-faded" aria-current="page">Catálogo</li>
+        </ol>
       </div>
-    </section>
+    </nav>
 
-    <p class="hidden py-32 text-center font-serif text-2xl text-faded" data-catalog-empty>
-      No pieces match that combination.
-    </p>
-    <div class="grid grid-cols-1 gap-x-8 gap-y-16 md:grid-cols-2 lg:grid-cols-3" data-catalog-grid>
-      {
-        products.map((product, index) => (
-          <article
-            data-catalog-item
-            data-category={product.category}
-            data-material={product.material}
-            data-price={product.price}
-            data-index={index}
+    <!-- Layout: sidebar + contenido -->
+    <div class="mx-auto max-w-7xl px-6 py-10">
+      <!-- Backdrop del sidebar en móvil -->
+      <div id="sidebar-backdrop" class="fixed top-20 inset-x-0 bottom-0 z-30 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden"></div>
+
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-10">
+
+        <!-- Sidebar de filtros -->
+        <CatalogSidebar groups={filterGroups} />
+
+        <!-- Área principal -->
+        <div class="min-w-0 flex-1">
+
+          <!-- Encabezado del catálogo -->
+          <div class="mb-5 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+            <div class="flex items-center gap-3">
+              <button
+                type="button"
+                id="sidebar-open"
+                class="flex items-center gap-2 rounded-md border border-line px-3 py-2 text-xs font-medium text-faded transition-colors hover:border-ink hover:text-ink lg:hidden"
+                aria-label="Abrir filtros"
+                aria-expanded="false"
+                aria-controls="catalog-sidebar"
+              >
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <line x1="1" y1="3" x2="13" y2="3"/>
+                  <line x1="3" y1="7" x2="11" y2="7"/>
+                  <line x1="5" y1="11" x2="9" y2="11"/>
+                </svg>
+                Filtros
+              </button>
+            <h1 class="flex items-baseline gap-3 text-2xl not-italic">
+              Catálogo
+              <span
+                class="font-sans text-sm font-normal not-italic normal-case tracking-normal text-faded/50"
+                data-catalog-count-label
+              >
+                — <span data-catalog-count>{products.length}</span> productos
+              </span>
+            </h1>
+            </div>
+
+            <label class="flex items-center gap-2 text-xs uppercase tracking-wider text-faded/60">
+              Ordenar
+              <select
+                class="rounded-md border border-line bg-base px-3 py-2 text-xs font-normal normal-case tracking-normal text-faded focus:border-ink focus:outline-none"
+                data-catalog-sort
+              >
+                <option value="featured">Relevancia</option>
+                <option value="price-asc">Precio: menor a mayor</option>
+                <option value="price-desc">Precio: mayor a menor</option>
+                <option value="newest">Más nuevos</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Chips de filtros activos (se genera desde JS) -->
+          <div
+            id="catalog-chips"
+            class="mb-5 hidden flex-wrap gap-2"
+            aria-label="Filtros activos"
+          ></div>
+
+          <!-- Estado vacío -->
+          <p
+            class="hidden py-24 text-center text-sm text-faded/50"
+            data-catalog-empty
           >
-            <ProductCard product={product} eager={index < 3} />
-          </article>
-        ))
-      }
+            Ningún producto coincide con esos filtros.
+          </p>
+
+          <!-- Grilla de productos -->
+          <div
+            class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
+            data-catalog-grid
+          >
+            {products.map((product, index) => (
+              <article
+                data-catalog-item
+                data-category={product.category}
+                data-material={product.material}
+                data-price={product.price}
+                data-index={index}
+              >
+                <ProductCard product={product} eager={index < 3} />
+              </article>
+            ))}
+          </div>
+
+          <!-- Paginación (UI lista; se conectará a WC server-side pagination) -->
+          <div
+            class="mt-10 flex items-center justify-center gap-2"
+            id="catalog-pagination"
+            aria-label="Paginación"
+          >
+            <button
+              class="flex h-9 w-9 items-center justify-center rounded-md border border-line text-sm text-faded transition-colors hover:border-ink hover:text-ink disabled:pointer-events-none disabled:opacity-30"
+              id="page-prev"
+              aria-label="Página anterior"
+              disabled
+            >«</button>
+            <div id="page-buttons" class="flex gap-2"></div>
+            <button
+              class="flex h-9 w-9 items-center justify-center rounded-md border border-line text-sm text-faded transition-colors hover:border-ink hover:text-ink disabled:pointer-events-none disabled:opacity-30"
+              id="page-next"
+              aria-label="Siguiente página"
+            >»</button>
+          </div>
+
+        </div><!-- /área principal -->
+      </div>
     </div>
-  </div>
 
-  <style>
-    .catalog-chip {
+  </main>
+
+  <!-- Estilos del chip de filtro activo -->
+  <style is:global>
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
       border-radius: 9999px;
-      padding: 0.375rem 1rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-      line-height: 1rem;
-      color: var(--color-ink);
-      box-shadow: inset 0 0 0 1px var(--color-line);
-      transition:
-        background-color 180ms ease,
-        color 180ms ease,
-        box-shadow 180ms ease;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: #EEF6FC;
+      color: #0865c5;
+      cursor: pointer;
+      border: none;
+      transition: background-color 150ms;
     }
+    .filter-chip:hover { background-color: #d6f0fb; }
+    .filter-chip svg { pointer-events: none; }
 
-    .catalog-chip:hover {
-      background-color: var(--color-paper);
+    .page-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 2.25rem;
+      min-width: 2.25rem;
+      padding: 0 0.5rem;
+      border-radius: 0.375rem;
+      border: 1px solid var(--color-line);
+      font-size: 0.875rem;
+      color: var(--faded);
+      background: var(--base);
+      cursor: pointer;
+      transition: border-color 150ms, color 150ms;
     }
-
-    .catalog-chip.is-active {
-      background-color: var(--color-ink);
-      color: var(--color-base);
-      box-shadow: inset 0 0 0 1px var(--color-ink);
+    .page-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .page-btn.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
   </style>
 
   <script is:inline>
-    const grid = document.querySelector("[data-catalog-grid]");
-    const items = Array.from(document.querySelectorAll("[data-catalog-item]"));
-    const countNode = document.querySelector("[data-catalog-count]");
-    const countLabel = document.querySelector("[data-catalog-count-label]");
-    const empty = document.querySelector("[data-catalog-empty]");
-    const sort = document.querySelector("[data-catalog-sort]");
-    const filters = { category: "all", material: "all" };
+    // ─────────────────────────────────────────────────────────────────────────
+    // Catalog filter, sort & pagination
+    //
+    // TODO WC — cuando los productos vengan de la API:
+    //  1. Convertir los filtros en query params de WooCommerce
+    //  2. Re-fetchar productos del endpoint /wp-json/wc/v3/products?...
+    //  3. Re-renderizar la grilla con los nuevos datos
+    // ─────────────────────────────────────────────────────────────────────────
 
-    function applyFilters() {
-      const visible = items.filter((item) => {
-        return (
-          (filters.category === "all" || item.dataset.category === filters.category) &&
-          (filters.material === "all" || item.dataset.material === filters.material)
-        );
+    const ITEMS_PER_PAGE = 9;
+
+    const grid      = document.querySelector("[data-catalog-grid]");
+    const allItems  = Array.from(document.querySelectorAll("[data-catalog-item]"));
+    const countEl   = document.querySelector("[data-catalog-count]");
+    const emptyEl   = document.querySelector("[data-catalog-empty]");
+    const sortEl    = document.querySelector("[data-catalog-sort]");
+    const chipsBar  = document.getElementById("catalog-chips");
+    const clearBtn  = document.getElementById("catalog-clear-filters");
+    const prevBtn   = document.getElementById("page-prev");
+    const nextBtn   = document.getElementById("page-next");
+    const pageBtns  = document.getElementById("page-buttons");
+
+    let currentPage = 1;
+
+    // ── Lectura de filtros ───────────────────────────────────────────────────
+    function getActiveFilters() {
+      /** @type {Record<string, string[]>} */
+      const result = {};
+      document.querySelectorAll("input[data-filter-group]:checked").forEach((cb) => {
+        const g = cb.dataset.filterGroup;
+        if (!result[g]) result[g] = [];
+        result[g].push(cb.dataset.filterValue);
       });
+      return result;
+    }
 
-      visible.sort((a, b) => {
-        if (sort.value === "price-asc") return Number(a.dataset.price) - Number(b.dataset.price);
-        if (sort.value === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
+    // ── Lógica de filtrado ───────────────────────────────────────────────────
+    function matchesFilters(item, filters) {
+      for (const [group, values] of Object.entries(filters)) {
+        if (!values.length) continue;
+
+        if (group === "category") {
+          if (!values.includes(item.dataset.category)) return false;
+        } else if (group === "material") {
+          if (!values.includes(item.dataset.material)) return false;
+        } else if (group === "price") {
+          const p = Number(item.dataset.price);
+          const matches = values.some((range) => {
+            if (range === "0-50000")      return p < 50000;
+            if (range === "50000-150000") return p >= 50000 && p <= 150000;
+            if (range === "150000+")      return p > 150000;
+            return false;
+          });
+          if (!matches) return false;
+        }
+        // saletype: sin campo en datos actuales — se ignora hasta integrar WC
+      }
+      return true;
+    }
+
+    // ── Chips de filtros activos ─────────────────────────────────────────────
+    function renderChips(filters) {
+      chipsBar.innerHTML = "";
+      let total = 0;
+
+      for (const [group, values] of Object.entries(filters)) {
+        values.forEach((val) => {
+          total++;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-chip";
+          btn.setAttribute("data-chip-group", group);
+          btn.setAttribute("data-chip-value", val);
+          btn.innerHTML = `
+            ${val}
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M1 1l8 8M9 1l-8 8"/>
+            </svg>`;
+          btn.addEventListener("click", () => {
+            const cb = document.querySelector(
+              `input[data-filter-group="${group}"][data-filter-value="${val}"]`
+            );
+            if (cb) { cb.checked = false; applyFilters(); }
+          });
+          chipsBar.appendChild(btn);
+        });
+      }
+
+      chipsBar.classList.toggle("hidden", total === 0);
+      chipsBar.classList.toggle("flex",   total > 0);
+    }
+
+    // ── Paginación ───────────────────────────────────────────────────────────
+    function renderPagination(visibleItems) {
+      const total = visibleItems.length;
+      const pages = Math.ceil(total / ITEMS_PER_PAGE);
+
+      // Ocultar paginación si todo cabe en una página
+      const paginationEl = document.getElementById("catalog-pagination");
+      paginationEl.classList.toggle("hidden", pages <= 1);
+      if (pages <= 1) return;
+
+      currentPage = Math.min(currentPage, pages);
+
+      // Botones de página
+      pageBtns.innerHTML = "";
+      for (let i = 1; i <= pages; i++) {
+        const btn = document.createElement("button");
+        btn.textContent = String(i);
+        btn.className = "page-btn" + (i === currentPage ? " is-active" : "");
+        btn.addEventListener("click", () => { currentPage = i; applyFilters(); });
+        pageBtns.appendChild(btn);
+      }
+
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === pages;
+    }
+
+    // ── Aplicar todo ─────────────────────────────────────────────────────────
+    function applyFilters() {
+      const filters = getActiveFilters();
+
+      // 1. Filtrar
+      let visible = allItems.filter((item) => matchesFilters(item, filters));
+
+      // 2. Ordenar
+      visible = visible.slice().sort((a, b) => {
+        if (sortEl.value === "price-asc")  return Number(a.dataset.price) - Number(b.dataset.price);
+        if (sortEl.value === "price-desc") return Number(b.dataset.price) - Number(a.dataset.price);
         return Number(a.dataset.index) - Number(b.dataset.index);
       });
 
-      items.forEach((item) => (item.hidden = true));
-      visible.forEach((item) => {
-        item.hidden = false;
-        grid.appendChild(item);
-      });
+      // 3. Paginación — slice de la página actual
+      const pages = Math.ceil(visible.length / ITEMS_PER_PAGE);
+      currentPage  = Math.min(currentPage, Math.max(pages, 1));
+      const start  = (currentPage - 1) * ITEMS_PER_PAGE;
+      const page   = visible.slice(start, start + ITEMS_PER_PAGE);
 
-      countNode.textContent = String(visible.length);
-      countLabel.textContent = visible.length === 1 ? "piece" : "pieces";
-      empty.classList.toggle("hidden", visible.length > 0);
-      grid.classList.toggle("hidden", visible.length === 0);
+      // 4. Actualizar DOM
+      allItems.forEach((item) => (item.hidden = true));
+      page.forEach((item) => { item.hidden = false; grid.appendChild(item); });
+
+      // 5. Contador + estado vacío
+      countEl.textContent = String(visible.length);
+      emptyEl.classList.toggle("hidden", visible.length > 0);
+      grid.classList.toggle("hidden",    visible.length === 0);
+
+      // 6. Chips + paginación
+      renderChips(filters);
+      renderPagination(visible);
     }
 
-    document.querySelectorAll("[data-filter-group]").forEach((group) => {
-      group.addEventListener("click", (event) => {
-        const button = event.target.closest("button[data-filter-value]");
-        if (!button) return;
-        const key = group.dataset.filterGroup;
-        filters[key] = button.dataset.filterValue;
-        group.querySelectorAll("button").forEach((chip) => {
-          chip.classList.remove("is-active");
-          chip.setAttribute("aria-pressed", "false");
-        });
-        button.classList.add("is-active");
-        button.setAttribute("aria-pressed", "true");
-        applyFilters();
-      });
+    // ── Eventos ──────────────────────────────────────────────────────────────
+    document.querySelectorAll("input[data-filter-group]").forEach((cb) => {
+      cb.addEventListener("change", () => { currentPage = 1; applyFilters(); });
     });
 
-    sort.addEventListener("change", applyFilters);
+    sortEl.addEventListener("change", applyFilters);
+
+    clearBtn.addEventListener("click", () => {
+      document.querySelectorAll("input[data-filter-group]").forEach((cb) => {
+        cb.checked = false;
+      });
+      currentPage = 1;
+      applyFilters();
+    });
+
+    prevBtn.addEventListener("click", () => { if (currentPage > 1) { currentPage--; applyFilters(); } });
+    nextBtn.addEventListener("click", () => { currentPage++; applyFilters(); });
+
+    // ── Sidebar móvil ────────────────────────────────────────────────────────
+    const sidebarOpenBtn  = document.getElementById("sidebar-open");
+    const sidebarCloseBtn = document.getElementById("sidebar-close");
+    const backdrop        = document.getElementById("sidebar-backdrop");
+    const sidebar         = document.getElementById("catalog-sidebar");
+
+    function openSidebar() {
+      sidebar.classList.remove("-translate-x-full");
+      sidebar.classList.add("translate-x-0");
+      backdrop.classList.remove("opacity-0", "pointer-events-none");
+      backdrop.classList.add("opacity-100");
+      sidebarOpenBtn.setAttribute("aria-expanded", "true");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeSidebar() {
+      sidebar.classList.remove("translate-x-0");
+      sidebar.classList.add("-translate-x-full");
+      backdrop.classList.remove("opacity-100");
+      backdrop.classList.add("opacity-0", "pointer-events-none");
+      sidebarOpenBtn.setAttribute("aria-expanded", "false");
+      document.body.style.overflow = "";
+    }
+
+    sidebarOpenBtn?.addEventListener("click", openSidebar);
+    sidebarCloseBtn?.addEventListener("click", closeSidebar);
+    backdrop?.addEventListener("click", closeSidebar);
+
+    // Estado inicial
+    applyFilters();
   </script>
-  </main>
 </BaseLayout>
