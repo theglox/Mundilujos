@@ -7,16 +7,15 @@ const products = defineCollection({
   schema: ({ image }) =>
     z.object({
       name: z.string(),
-      collection: z.string(),
+      brand: z.string(),
       category: z.string(),
-      material: z.string(),
       price: z.number().int().nonnegative(),
       shortDescription: z.string(),
-      dimensions: z.string(),
-      finish: z.string(),
-      leadTime: z.string(),
-      images: z.array(image()).min(1),
+      ref: z.string(),
+      garantia: z.string(),
+      images: z.array(image()).optional(),
       order: z.number().int().nonnegative().default(999),
+      badge: z.string().optional(),
     }),
 });
 

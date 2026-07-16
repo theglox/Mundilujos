@@ -99,6 +99,7 @@
   --color-faded: var(--faded);
   --color-accent: var(--accent);
   --color-line: var(--line);
+  --color-night: var(--night);
 
   --color-background: var(--base);
   --color-foreground: var(--ink);
@@ -154,10 +155,11 @@
   --ink: #1eaeff;/* #083EFD; */
   --faded: #050505;
   --asfalto: #1A1D22;
+  --night: #14161a;
   --accent: #E12836; /*#5a2d10;*/
   --line: #27272a14;
   --radius: 12px;
-  --theglox: 
+  --theglox:
 
   
   /* --base: #f8f7f4;
@@ -182,7 +184,7 @@
   body {
     min-height: 100vh;
     background-color: var(--color-base);
-    color: var(--color-ink);
+    color: var(--color-faded);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     text-rendering: optimizeLegibility;
@@ -204,6 +206,7 @@
   }
 
   /* ── Heading defaults (overridden by Tailwind utilities when needed) ── */
+  h1,
   h2,
   h3,
   h4 {
