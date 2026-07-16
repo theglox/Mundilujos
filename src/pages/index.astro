@@ -1,188 +1,96 @@
 ---
-import { Picture, Image } from "astro:assets";
 import ProductCard from "@/components/products/ProductCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroImg from "@/assets/hero.jpg";
 import { getProducts } from "@/data/products.js";
+import Hero from "@/components/Hero.astro";
 import Slider from "@/components/Slider.astro";
 import CategoryGrid from "@/components/CategoryGrid.astro";
+import PromoBanners from "@/components/PromoBanners.astro";
+import FeaturedBanner from "@/components/FeaturedBanner.astro";
+import BrandShowcase from "@/components/BrandShowcase.astro";
+import EventsStrip from "@/components/EventsStrip.astro";
 import TrustBand from "@/components/TrustBand.astro";
+import EditorialSection from "@/components/EditorialSection.astro";
 import ReviewsSection from "@/components/ReviewsSection.astro";
 import VisitSection from "@/components/VisitSection.astro";
-
-
+import CareersSection from "@/components/CareersSection.astro";
 
 const products = await getProducts();
-const featured = ["arvid-chair", "low-plinth-table", "tora-desk"]
-  .map((slug) => products.find((product) => product.slug === slug))
-  .filter(Boolean);
+const newProducts = products.filter((product) => product.badge === "Nuevo").slice(0, 4);
 ---
 
 <BaseLayout
   title="MundiLujos"
   description="Somos una empresa importadora de luces, lujos y accesorios para motos con más de 5 años de experiencia en el mercado. Ofrecemos ventas al por mayor y al detal."
   image={heroImg}
-  
 >
   <main id="main-content">
-  <h1 class="sr-only">MundiLujos — Importadora de luces, lujos y accesorios para motos en Bogotá</h1>
-  <section class="relative overflow-hidden bg-base">
-    <div class="md:hidden">
-      <div class="aspect-[4/3] w-full">
-        <Image
-          src={heroImg}
-          alt="Tienda MundiLujos — accesorios y lujos para motos"
-          width={1600}
-          height={1280}
-          format="webp"
-          loading="eager"
-          decoding="sync"
-          class="h-full w-full object-cover object-right"
-        />
-      </div>
-      <div class="space-y-6 px-6 py-12">
-        <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded/60">
-          <span class="inline-block h-px w-8 bg-ink/40"></span>
-          Importadora · Bogotá
-        </p>
-        <p class="text-balance font-heading  text-4xl font-extrabold leading-[0.95]">
-          MUNDILUJOS
-          <br />
-          <span class="text-accent">S.A.S</span>
-        </p>
-        <p class="max-w-[48ch] text-pretty leading-relaxed text-faded/70">
-          Importadora de luces, lujos y accesorios para motos. Venta al por mayor y al detal.
-        </p>
-        <div class="flex flex-col items-start gap-4 pt-2 sm:flex-row sm:items-center">
-          <a
-            href="/catalog"
-            class="group inline-flex items-center gap-3 rounded-full bg-accent px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#b72d40]"
-          >
-            Ver catálogo
-            <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-          </a>
-          <a href="/about" class="text-[11px] uppercase tracking-[0.2em] text-faded/60 transition-colors hover:text-faded">
-            Nosotros →
-          </a>
+    <h1 class="sr-only">MundiLujos — Importadora de luces, lujos y accesorios para motos en Bogotá</h1>
+
+    <Hero />
+
+    <Slider />
+
+    <CategoryGrid />
+
+    <PromoBanners />
+
+    <section class="mx-auto max-w-screen-xl px-6 py-14">
+      <div class="mb-9 flex flex-wrap items-end justify-between gap-5">
+        <div>
+          <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Recién llegados</p>
+          <h2 class="text-2xl md:text-3xl">Productos <span class="text-ink">nuevos</span></h2>
         </div>
+        <a
+          href="/catalog"
+          class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[13px] font-medium text-faded transition-colors hover:border-ink hover:text-ink"
+        >
+          Ver catálogo completo →
+        </a>
       </div>
-    </div>
-
-    <div class="relative hidden h-[88vh] max-h-[920px] min-h-[640px] w-full md:block">
-      <Picture
-        src={heroImg}
-        alt="Hand-carved sculptural walnut lounge chair in a sunlit atelier"
-        width={1600}
-        height={1280}
-        format="webp"
-        loading="eager"
-        decoding="sync"
-        class="absolute inset-0 h-full w-full object-cover object-right"
-      />
-      <div
-        aria-hidden="true"
-        class="absolute inset-0"
-        style="background: linear-gradient(90deg, var(--color-base) 0%, var(--color-base) 30%, color-mix(in oklab, var(--color-base) 55%, transparent) 45%, color-mix(in oklab, var(--color-base) 5%, transparent) 65%, transparent 80%)"
-      >
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {newProducts.map((product, i) => (
+          <ProductCard product={product} eager={i === 0} />
+        ))}
       </div>
-      <div
-        aria-hidden="true"
-        class="absolute inset-x-0 bottom-0 h-40"
-        style="background: linear-gradient(180deg, transparent, var(--color-base))"
-      >
-      </div>
-      <div class="relative mx-auto flex h-full max-w-screen-xl items-center px-6">
-        <div class="max-w-[480px] space-y-8">
-          <p class="flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-faded mb-2">
-             Importadora · Bogotá
-            <span class="inline-block h-px w-8 bg-ink/40"></span>
-           
-          </p>
-          <p class="text-balance font-heading  font-extrabold text-5xl leading-[0.95] lg:text-6xl">MUNDILUJOS 
-            <br />
-            <span class="lg:text-5xl text-accent ">S.A.S</span>
-          </p>
-          <p class="max-w-[48ch] text-pretty leading-relaxed text-faded md:text-lg">
-        Somos una empresa importadora de luces, lujos y accesorios para motos con más de 5 años de experiencia en el mercado. Ofrecemos ventas al por mayor y al detal. Puedes visitarnos en nuestro local ubicado en la Carrera 16 # 15-50, Centro Comercial Moto Plaza, Local 114, en el corazón de Bogotá.
-          </p>
-          <div class="flex items-center gap-6 pt-2">
-            <a
-              href="/catalog"
-              class="group inline-flex items-center gap-3 rounded-full bg-ink px-7 py-4 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-base)] transition-colors hover:bg-accent"
-            >
-              Ver Catalogo
-              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-            </a>
-            <a href="/about" class="text-[11px] uppercase tracking-[0.2em] text-faded transition-colors hover:text-ink">
-              Our workshop →
-            </a>
-          </div>
-        </div>
-      </div>
-      <div class="absolute bottom-10 right-10 hidden flex-col items-end gap-1 text-[10px] uppercase tracking-[0.3em] text-ink/70 md:flex">
-        <span> Centro Comercial Moto Plaza Bogotá</span>
-        <span class="text-faded">Local 114</span>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <Slider />
+    <FeaturedBanner />
 
-  <CategoryGrid />
+    <BrandShowcase />
 
+    <EventsStrip />
 
+    <TrustBand />
 
-  <section class="mx-auto max-w-7xl px-6 pb-20">
-    <div class="mb-12 text-center">
-      <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Selección</p>
-      <h2 class="text-2xl md:text-3xl">
-        Más <span class="text-ink">vendidos</span>
-      </h2>
-    </div>
-    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {featured.map((product, i) => (
-        <ProductCard product={product} eager={i === 0} />
-      ))}
-    </div>
-    <div class="mt-10 text-center">
-      <a
-        href="/catalog"
-        class="inline-flex items-center gap-2 rounded-full border border-line px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-faded transition-colors hover:border-ink hover:text-ink"
-      >
-        Ver catálogo completo →
-      </a>
-    </div>
-  </section>
+    <EditorialSection />
 
-  <TrustBand />
+    <ReviewsSection />
 
-  <VisitSection />
+    <VisitSection />
 
-  <ReviewsSection />
+    <CareersSection />
 
-  
-
-
-
-  <script is:inline type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    name: "MundiLujos S.A.S",
-    url: Astro.site?.href ?? "https://mundilujos.com",
-    description: "Importadora de luces, lujos y accesorios para motos. Venta al por mayor y al detal.",
-    telephone: "+573101234567",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Carrera 16 # 15-50, Local 114",
-      addressLocality: "Bogotá",
-      addressCountry: "CO",
-    },
-    geo: {
-      "@type": "GeoCoordinates",
-      latitude: 4.6069848,
-      longitude: -74.0791198,
-    },
-    openingHours: "Mo-Fr 09:00-18:00",
-  })}></script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      name: "MundiLujos S.A.S",
+      url: Astro.site?.href ?? "https://mundilujos.com",
+      description: "Importadora de luces, lujos y accesorios para motos. Venta al por mayor y al detal.",
+      telephone: "+573101234567",
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "Carrera 16 # 15-50, Local 114",
+        addressLocality: "Bogotá",
+        addressCountry: "CO",
+      },
+      geo: {
+        "@type": "GeoCoordinates",
+        latitude: 4.6069848,
+        longitude: -74.0791198,
+      },
+      openingHours: "Mo-Fr 09:00-18:00",
+    })}></script>
   </main>
 </BaseLayout>

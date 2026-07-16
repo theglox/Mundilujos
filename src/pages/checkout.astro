@@ -1,0 +1,257 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatPrice, getProducts, productForJson } from "@/data/products.js";
+
+const products = await getProducts();
+const cartProducts = products.map(productForJson);
+const SHIPPING_COST = 15000;
+---
+
+<BaseLayout
+  title="Finalizar compra — MundiLujos"
+  description="Completa tus datos de envío y paga tu pedido en MundiLujos."
+  noindex={true}
+>
+  <main id="main-content" class="mx-auto max-w-[1180px] px-6 py-10">
+    <a href="/cart" class="mb-4.5 inline-block text-[11px] font-semibold uppercase tracking-widest text-faded/50 hover:text-ink">
+      ← Volver al carrito
+    </a>
+    <h1 class="font-heading mb-8 text-[clamp(30px,4.5vw,44px)] font-bold italic leading-none">
+      Finalizar <span class="text-ink">compra</span>
+    </h1>
+
+    <div class="hidden py-24 text-center" data-checkout-empty>
+      <p class="mb-6 text-base text-faded/60">Tu carrito está vacío.</p>
+      <a href="/catalog" class="font-heading inline-block rounded-[11px] bg-ink px-7.5 py-4 text-[15px] font-bold italic text-night">
+        Explorar catálogo
+      </a>
+    </div>
+
+    <div class="hidden grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_400px]" data-checkout-filled>
+      <form id="checkout-form" class="flex flex-col gap-8">
+        <fieldset>
+          <legend class="mb-4.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+            1 · Datos de contacto y envío
+          </legend>
+          <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+              Nombre completo
+              <input required name="fullName" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+              Celular
+              <input required name="phone" type="tel" inputmode="tel" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60 sm:col-span-2">
+              Correo electrónico
+              <input required name="email" type="email" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60 sm:col-span-2">
+              Dirección de envío
+              <input required name="address" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+              Ciudad
+              <input required name="city" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+              Barrio / Zona
+              <input name="zone" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="mb-4.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
+            2 · Pago
+          </legend>
+          <p class="mb-4 text-sm text-faded/70">
+            El pago se procesa de forma segura con <strong>Wompi</strong> — puedes pagar con Nequi, PSE, tarjeta débito/crédito o Bancolombia.
+          </p>
+          <p id="checkout-error" class="mb-4 hidden text-sm font-medium text-accent"></p>
+          <button
+            type="submit"
+            id="checkout-pay-button"
+            class="font-heading w-full rounded-[11px] bg-accent py-4 text-[16px] font-bold italic text-white transition-opacity hover:opacity-90 disabled:opacity-50"
+          >
+            Pagar con Wompi
+          </button>
+          <p class="mt-3 text-center text-[11px] text-faded/50">🔒 Pago seguro · Datos encriptados</p>
+        </fieldset>
+      </form>
+
+      <aside class="rounded-2xl border border-line bg-base p-6.5 lg:sticky lg:top-24">
+        <h2 class="mb-4.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-faded/60">Tu pedido</h2>
+        <div class="ml-scroll mb-4 flex max-h-[240px] flex-col gap-3 overflow-auto" data-checkout-items></div>
+        <div class="flex justify-between border-t border-line py-2 text-sm text-faded/80">
+          <span>Subtotal</span>
+          <span class="font-mono" data-checkout-subtotal>$0</span>
+        </div>
+        <div class="flex justify-between py-2 text-sm text-faded/80">
+          <span>Envío</span>
+          <span class="font-mono" data-checkout-shipping>$0</span>
+        </div>
+        <div class="flex items-baseline justify-between border-t border-line py-3.5">
+          <span class="text-lg">Total</span>
+          <span class="font-heading text-[28px] font-bold text-accent" data-checkout-total>$0</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script is:inline type="application/json" id="cart-products" set:html={JSON.stringify(cartProducts)}></script>
+
+  <script is:inline define:vars={{ SHIPPING_COST }}>
+    const productList = JSON.parse(document.getElementById("cart-products").textContent);
+    const productsBySlug = new Map(productList.map((product) => [product.slug, product]));
+    const formatPrice = (value) =>
+      new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(value);
+
+    const empty = document.querySelector("[data-checkout-empty]");
+    const filled = document.querySelector("[data-checkout-filled]");
+    const itemsEl = document.querySelector("[data-checkout-items]");
+    const subtotalNode = document.querySelector("[data-checkout-subtotal]");
+    const shippingNode = document.querySelector("[data-checkout-shipping]");
+    const totalNode = document.querySelector("[data-checkout-total]");
+    const form = document.getElementById("checkout-form");
+    const payButton = document.getElementById("checkout-pay-button");
+    const errorEl = document.getElementById("checkout-error");
+
+    function knownRows() {
+      return window.AtelierCart.read()
+        .map((item) => ({ item, product: productsBySlug.get(item.slug) }))
+        .filter((row) => row.product);
+    }
+
+    let rows = [];
+
+    function render() {
+      rows = knownRows();
+      const subtotal = rows.reduce((total, row) => total + row.product.price * row.item.quantity, 0);
+      const shipping = rows.length > 0 ? SHIPPING_COST : 0;
+      const total = subtotal + shipping;
+
+      empty.classList.toggle("hidden", rows.length !== 0);
+      filled.classList.toggle("hidden", rows.length === 0);
+      filled.classList.toggle("grid", rows.length !== 0);
+
+      subtotalNode.textContent = formatPrice(subtotal);
+      shippingNode.textContent = formatPrice(shipping);
+      totalNode.textContent = formatPrice(total);
+
+      itemsEl.replaceChildren();
+      rows.forEach(({ item, product }) => {
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-3";
+        row.innerHTML = `
+          <div class="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(150deg,#1b1e24,#2a2f38)]">
+            <span class="font-mono text-xs font-bold text-ink">${item.quantity}×</span>
+          </div>
+          <span class="flex-1 text-sm leading-tight">${product.name}</span>
+          <span class="font-mono text-sm font-semibold">${formatPrice(product.price * item.quantity)}</span>
+        `;
+        itemsEl.appendChild(row);
+      });
+    }
+
+    document.addEventListener("atelier-cart-change", render);
+    render();
+
+    function loadWompiWidget() {
+      if (window.WidgetCheckout) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "https://checkout.wompi.co/widget.js";
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error("No se pudo cargar Wompi"));
+        document.head.appendChild(script);
+      });
+    }
+
+    function showError(message) {
+      errorEl.textContent = message;
+      errorEl.classList.remove("hidden");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      errorEl.classList.add("hidden");
+
+      if (rows.length === 0) {
+        showError("Tu carrito está vacío.");
+        return;
+      }
+
+      const data = new FormData(form);
+      const contact = {
+        fullName: String(data.get("fullName") ?? ""),
+        phone: String(data.get("phone") ?? ""),
+        email: String(data.get("email") ?? ""),
+        address: String(data.get("address") ?? ""),
+        city: String(data.get("city") ?? ""),
+      };
+
+      payButton.disabled = true;
+      payButton.textContent = "Procesando…";
+
+      try {
+        const response = await fetch("/api/wompi-signature", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            items: rows.map(({ item }) => ({ slug: item.slug, qty: item.quantity })),
+          }),
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.error ?? "No se pudo iniciar el pago");
+        }
+
+        await loadWompiWidget();
+
+        const checkout = new window.WidgetCheckout({
+          currency: result.currency,
+          amountInCents: result.amountInCents,
+          reference: result.reference,
+          publicKey: result.publicKey,
+          signature: { integrity: result.signature },
+          redirectUrl: `${window.location.origin}/checkout/confirmacion`,
+          customerData: {
+            email: contact.email,
+            fullName: contact.fullName,
+            phoneNumber: contact.phone,
+          },
+          shippingAddress: {
+            addressLine1: contact.address,
+            city: contact.city,
+            region: contact.city,
+            country: "CO",
+            phoneNumber: contact.phone,
+          },
+        });
+
+        checkout.open((result) => {
+          if (result?.transaction?.id) {
+            window.location.href = `/checkout/confirmacion?id=${result.transaction.id}`;
+          }
+        });
+      } catch (error) {
+        showError(error instanceof Error ? error.message : "Ocurrió un error al iniciar el pago.");
+      } finally {
+        payButton.disabled = false;
+        payButton.textContent = "Pagar con Wompi";
+      }
+    });
+  </script>
+
+  <style>
+    .ml-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+    .ml-scroll::-webkit-scrollbar-thumb {
+      background: #d3d3cf;
+      border-radius: 20px;
+    }
+  </style>
+</BaseLayout>

@@ -1,0 +1,51 @@
+---
+interface Job {
+  role: string;
+  type: string;
+  description: string;
+}
+
+const JOBS: Job[] = [
+  { role: "Asesor comercial", type: "Tiempo completo · Bogotá", description: "Atención en tienda y ventas al por mayor y detal." },
+  { role: "Auxiliar de bodega", type: "Tiempo completo · Bogotá", description: "Gestión de inventario, alistamiento y despachos." },
+  { role: "Community Manager", type: "Medio tiempo · Remoto", description: "Redes sociales, contenido y campañas de marca." },
+];
+
+const CV_LINK = "https://wa.me/573101234567?text=" + encodeURIComponent("Hola, quiero trabajar con MundiLujos");
+---
+
+<section id="trabaja-con-nosotros" class="bg-night py-18 text-white">
+  <div class="mx-auto max-w-screen-xl px-6">
+    <div class="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Únete al equipo</p>
+        <h2 class="font-heading text-[clamp(30px,4.4vw,50px)] font-bold italic leading-[0.95]">
+          Trabaja con <span class="text-accent">nosotros</span>
+        </h2>
+        <p class="mt-4.5 max-w-[44ch] text-base leading-relaxed text-white/68">
+          Somos una empresa que crece con el motociclismo colombiano. Si te apasionan las motos y el servicio, queremos conocerte.
+        </p>
+        <a
+          href={CV_LINK}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-heading mt-6.5 inline-block rounded-[10px] bg-ink px-7.5 py-4 text-[15px] font-bold italic text-night transition-opacity hover:opacity-90"
+        >
+          Enviar mi hoja de vida →
+        </a>
+      </div>
+      <div class="flex flex-col gap-3">
+        {JOBS.map((job) => (
+          <div class="flex items-center gap-4.5 rounded-[14px] border border-white/10 bg-white/5 px-5.5 py-5">
+            <div class="min-w-0 flex-1">
+              <h3 class="font-heading text-xl font-bold italic text-white">{job.role}</h3>
+              <p class="font-mono my-1.5 text-[11px] tracking-[0.08em] text-ink">{job.type}</p>
+              <p class="text-[13px] leading-tight text-white/60">{job.description}</p>
+            </div>
+            <span class="font-heading shrink-0 text-2xl italic text-accent">→</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

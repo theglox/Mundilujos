@@ -1,0 +1,51 @@
+---
+interface Promo {
+  tag: string;
+  title: string;
+  sub: string;
+  cta: string;
+  href: string;
+  gradient: string;
+}
+
+const PROMOS: Promo[] = [
+  {
+    tag: "Outlet MundiLujos",
+    title: "Hasta 40% OFF",
+    sub: "Repuestos y accesorios seleccionados. Stock limitado.",
+    cta: "Ver ofertas",
+    href: "/catalog",
+    gradient: "linear-gradient(120deg,#e12836,#8a1420)",
+  },
+  {
+    tag: "Nueva línea 2026",
+    title: "Iluminación LED de alto brillo",
+    sub: "Kits recién importados para tu moto.",
+    cta: "Explorar LED",
+    href: "/catalog?cat=luces",
+    gradient: "linear-gradient(120deg,#0865c5,#1eaeff)",
+  },
+];
+---
+
+<section class="mx-auto max-w-screen-xl px-6 pb-5 pt-8">
+  <div class="grid gap-4 sm:grid-cols-2">
+    {PROMOS.map((promo) => (
+      <div
+        class="relative flex min-h-[230px] flex-col justify-center overflow-hidden rounded-[18px] p-8 text-white"
+        style={`background:${promo.gradient}`}
+      >
+        <span aria-hidden="true" class="pointer-events-none absolute -bottom-8 -right-8 h-52 w-52 rounded-full border border-white/18"></span>
+        <p class="font-heading mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">{promo.tag}</p>
+        <h3 class="font-heading max-w-[14ch] text-[clamp(26px,3.4vw,38px)] font-bold italic leading-[0.95]">{promo.title}</h3>
+        <p class="relative mt-3 max-w-[34ch] text-sm text-white/82">{promo.sub}</p>
+        <a
+          href={promo.href}
+          class="font-heading relative mt-5 w-fit rounded-full bg-white px-6 py-3.5 text-[13px] font-bold italic text-night transition-opacity hover:opacity-90"
+        >
+          {promo.cta} →
+        </a>
+      </div>
+    ))}
+  </div>
+</section>

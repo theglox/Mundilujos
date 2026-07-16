@@ -120,7 +120,7 @@
     const priceEl = document.getElementById("cart-drawer-price");
     const qtyEl   = document.getElementById("cart-drawer-qty");
 
-    if (imgEl)   { imgEl.src = imgSrc; imgEl.alt = name; }
+    if (imgEl)   { imgEl.src = imgSrc ?? ""; imgEl.alt = name; imgEl.style.visibility = imgSrc ? "visible" : "hidden"; }
     if (nameEl)  nameEl.textContent  = name;
     if (catEl)   catEl.textContent   = category;
     if (priceEl) priceEl.textContent = price;

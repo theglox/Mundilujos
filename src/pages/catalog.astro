@@ -15,7 +15,15 @@ import { getProductFilters, getProducts } from "@/data/products.js";
  *   await WooCommerce.get("products/attributes/1/terms") → Marcas (attr ID = 1)
  */
 const products = await getProducts();
-const { categories: allCategories, materials: allMaterials } = getProductFilters(products);
+const { categories: allCategories, brands: allBrands } = getProductFilters(products);
+
+/** Slugs cortos usados en los links de CategoryGrid (?cat=luces) → etiqueta real de categoría */
+const CATEGORY_SLUGS: Record<string, string> = {
+  luces: "Luces LED",
+  repuestos: "Repuestos",
+  lujos: "Lujos",
+  accesorios: "Accesorios",
+};
 
 /**
  * Grupos de filtros.
@@ -29,10 +37,10 @@ const filterGroups: FilterGroup[] = [
     options: allCategories.map((c) => ({ value: c, label: c })),
   },
   {
-    id: "material",
+    id: "brand",
     label: "Marca",
     // TODO WC: options vendrán de products/attributes/{id}/terms
-    options: allMaterials.map((m) => ({ value: m, label: m })),
+    options: allBrands.map((b) => ({ value: b, label: b })),
   },
   {
     id: "price",
@@ -66,7 +74,7 @@ const filterGroups: FilterGroup[] = [
     <nav class="border-b border-line bg-base" aria-label="Breadcrumb">
       <div class="mx-auto max-w-7xl px-6 py-3.5">
         <ol class="flex items-center gap-1.5 text-xs text-faded/60">
-          <li><a href="/" class="transition-colors hover:text-faded">Home</a></li>
+          <li><a href="/" class="transition-colors hover:text-faded">Inicio</a></li>
           <li aria-hidden="true">/</li>
           <li class="font-semibold text-faded" aria-current="page">Catálogo</li>
         </ol>
@@ -129,6 +137,12 @@ const filterGroups: FilterGroup[] = [
             </label>
           </div>
 
+          <!-- Indicador de búsqueda activa -->
+          <p id="catalog-search-note" class="mb-4 hidden text-sm text-faded/70">
+            Resultados para "<span id="catalog-search-term" class="font-semibold text-faded"></span>"
+            — <a href="/catalog" class="underline underline-offset-4 hover:text-ink">quitar búsqueda</a>
+          </p>
+
           <!-- Chips de filtros activos (se genera desde JS) -->
           <div
             id="catalog-chips"
@@ -152,8 +166,9 @@ const filterGroups: FilterGroup[] = [
             {products.map((product, index) => (
               <article
                 data-catalog-item
+                data-name={product.name}
                 data-category={product.category}
-                data-material={product.material}
+                data-brand={product.brand}
                 data-price={product.price}
                 data-index={index}
               >
@@ -187,6 +202,8 @@ const filterGroups: FilterGroup[] = [
     </div>
 
   </main>
+
+  <script type="application/json" id="catalog-category-slugs" set:html={JSON.stringify(CATEGORY_SLUGS)}></script>
 
   <!-- Estilos del chip de filtro activo -->
   <style is:global>
@@ -242,16 +259,22 @@ const filterGroups: FilterGroup[] = [
 
     const ITEMS_PER_PAGE = 9;
 
-    const grid      = document.querySelector("[data-catalog-grid]");
-    const allItems  = Array.from(document.querySelectorAll("[data-catalog-item]"));
-    const countEl   = document.querySelector("[data-catalog-count]");
-    const emptyEl   = document.querySelector("[data-catalog-empty]");
-    const sortEl    = document.querySelector("[data-catalog-sort]");
-    const chipsBar  = document.getElementById("catalog-chips");
-    const clearBtn  = document.getElementById("catalog-clear-filters");
-    const prevBtn   = document.getElementById("page-prev");
-    const nextBtn   = document.getElementById("page-next");
-    const pageBtns  = document.getElementById("page-buttons");
+    const grid       = document.querySelector("[data-catalog-grid]");
+    const allItems   = Array.from(document.querySelectorAll("[data-catalog-item]"));
+    const countEl    = document.querySelector("[data-catalog-count]");
+    const emptyEl    = document.querySelector("[data-catalog-empty]");
+    const sortEl     = document.querySelector("[data-catalog-sort]");
+    const chipsBar   = document.getElementById("catalog-chips");
+    const clearBtn   = document.getElementById("catalog-clear-filters");
+    const prevBtn    = document.getElementById("page-prev");
+    const nextBtn    = document.getElementById("page-next");
+    const pageBtns   = document.getElementById("page-buttons");
+    const searchNote = document.getElementById("catalog-search-note");
+    const searchTerm = document.getElementById("catalog-search-term");
+
+    const categorySlugs = JSON.parse(document.getElementById("catalog-category-slugs").textContent);
+    const params = new URLSearchParams(window.location.search);
+    const searchQuery = (params.get("q") ?? "").trim().toLowerCase();
 
     let currentPage = 1;
 
@@ -269,13 +292,17 @@ const filterGroups: FilterGroup[] = [
 
     // ── Lógica de filtrado ───────────────────────────────────────────────────
     function matchesFilters(item, filters) {
+      if (searchQuery && !item.dataset.name.toLowerCase().includes(searchQuery)) {
+        return false;
+      }
+
       for (const [group, values] of Object.entries(filters)) {
         if (!values.length) continue;
 
         if (group === "category") {
           if (!values.includes(item.dataset.category)) return false;
-        } else if (group === "material") {
-          if (!values.includes(item.dataset.material)) return false;
+        } else if (group === "brand") {
+          if (!values.includes(item.dataset.brand)) return false;
         } else if (group === "price") {
           const p = Number(item.dataset.price);
           const matches = values.some((range) => {
@@ -428,6 +455,27 @@ const filterGroups: FilterGroup[] = [
     sidebarOpenBtn?.addEventListener("click", openSidebar);
     sidebarCloseBtn?.addEventListener("click", closeSidebar);
     backdrop?.addEventListener("click", closeSidebar);
+
+    // ── Estado inicial desde la URL (?cat=, ?brand=, ?q=) ───────────────────
+    function checkFilter(group, value) {
+      const cb = document.querySelector(`input[data-filter-group="${group}"][data-filter-value="${value}"]`);
+      if (cb) cb.checked = true;
+    }
+
+    const catParam = params.get("cat");
+    if (catParam && categorySlugs[catParam]) {
+      checkFilter("category", categorySlugs[catParam]);
+    }
+
+    const brandParam = params.get("brand");
+    if (brandParam) {
+      checkFilter("brand", brandParam);
+    }
+
+    if (searchQuery && searchNote && searchTerm) {
+      searchTerm.textContent = params.get("q");
+      searchNote.classList.remove("hidden");
+    }
 
     // Estado inicial
     applyFilters();

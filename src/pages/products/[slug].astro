@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import CartDrawer from "@/components/CartDrawer.astro";
 import ProductCard from "@/components/products/ProductCard.astro";
+import ProductImagePlaceholder from "@/components/products/ProductImagePlaceholder.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { formatPrice, getProducts, getRelated } from "@/data/products.js";
 
@@ -21,7 +22,7 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
 <BaseLayout
   title={`${product.name} — MundiLujos`}
   description={product.description.slice(0, 155)}
-  image={product.images[0]}
+  image={product.images?.[0]}
 >
   <main id="main-content">
 
@@ -44,45 +45,53 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
         <!-- Galería -->
         <div class="space-y-3 lg:col-span-7" data-product-gallery>
           <div class="relative aspect-square overflow-hidden rounded-lg bg-paper">
-            {product.badge && (
-              <span class="absolute left-4 top-4 z-10 rounded-[3px] bg-accent px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white">
-                {product.badge}
-              </span>
+            {product.images && product.images.length > 0 ? (
+              <>
+                {product.badge && (
+                  <span class="absolute left-4 top-4 z-10 rounded-[3px] bg-accent px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white">
+                    {product.badge}
+                  </span>
+                )}
+                {
+                  product.images.map((image, index) => (
+                    <div class:list={["absolute inset-0", index !== 0 && "hidden"]} data-gallery-panel={index}>
+                      <Image
+                        src={image}
+                        alt={`${product.name} — vista ${index + 1}`}
+                        width={1440}
+                        height={1440}
+                        format="webp"
+                        loading={index === 0 ? "eager" : "lazy"}
+                        class="atelier-fade-in h-full w-full object-cover"
+                      />
+                    </div>
+                  ))
+                }
+              </>
+            ) : (
+              <ProductImagePlaceholder name={product.name} badge={product.badge} size="lg" />
             )}
-            {
-              product.images.map((image, index) => (
-                <div class:list={["absolute inset-0", index !== 0 && "hidden"]} data-gallery-panel={index}>
-                  <Image
-                    src={image}
-                    alt={`${product.name} — vista ${index + 1}`}
-                    width={1440}
-                    height={1440}
-                    format="webp"
-                    loading={index === 0 ? "eager" : "lazy"}
-                    class="atelier-fade-in h-full w-full object-cover"
-                  />
-                </div>
-              ))
-            }
           </div>
-          <div class="flex gap-3">
-            {
-              product.images.map((image, index) => (
-                <button
-                  type="button"
-                  class:list={[
-                    "h-16.5 w-16.5 shrink-0 overflow-hidden rounded-lg bg-paper ring-1 transition-all",
-                    index === 0 ? "ring-ink" : "opacity-50 ring-line hover:opacity-100 hover:ring-ink/40",
-                  ]}
-                  data-gallery-thumb={index}
-                  aria-label={`Ver imagen ${index + 1}`}
-                  aria-pressed={index === 0 ? "true" : "false"}
-                >
-                  <Image src={image} alt="" width={160} height={160} format="webp" loading="lazy" class="h-full w-full object-cover" />
-                </button>
-              ))
-            }
-          </div>
+          {product.images && product.images.length > 1 && (
+            <div class="flex gap-3">
+              {
+                product.images.map((image, index) => (
+                  <button
+                    type="button"
+                    class:list={[
+                      "h-16.5 w-16.5 shrink-0 overflow-hidden rounded-lg bg-paper ring-1 transition-all",
+                      index === 0 ? "ring-ink" : "opacity-50 ring-line hover:opacity-100 hover:ring-ink/40",
+                    ]}
+                    data-gallery-thumb={index}
+                    aria-label={`Ver imagen ${index + 1}`}
+                    aria-pressed={index === 0 ? "true" : "false"}
+                  >
+                    <Image src={image} alt="" width={160} height={160} format="webp" loading="lazy" class="h-full w-full object-cover" />
+                  </button>
+                ))
+              }
+            </div>
+          )}
         </div>
 
         <!-- Info del producto -->
@@ -90,7 +99,7 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
 
           <!-- Categoría · Marca -->
           <p class="text-[11.5px] font-bold uppercase tracking-widest text-accent">
-            {product.category} · {product.material}
+            {product.category} · {product.brand}
           </p>
 
           <!-- Título -->
@@ -104,49 +113,22 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
           <!-- Descripción -->
           <p class="text-sm leading-relaxed text-faded/70">{product.description}</p>
 
-          <!-- Variantes de color — WC: product.attributes[] + /products/{id}/variations -->
-          {product.colors && product.colors.length > 0 && (
-            <div>
-              <p class="mb-3 text-[11px] font-semibold uppercase tracking-widest text-faded/50">
-                Color: <span data-color-label class="font-semibold text-faded">{product.colors[0].name}</span>
-              </p>
-              <div class="flex gap-2.5" role="group" aria-label="Seleccionar color">
-                {product.colors.map((color, i) => (
-                  <button
-                    type="button"
-                    data-color-swatch
-                    data-color-name={color.name}
-                    data-color-index={color.imageIndex}
-                    class:list={[
-                      "h-7 w-7 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ink",
-                      i === 0
-                        ? "outline-2 outline-offset-2 outline-faded"
-                        : "hover:outline-2 hover:outline-offset-2 hover:outline-faded/30",
-                    ]}
-                    style={`background-color: ${color.hex}`}
-                    aria-label={color.name}
-                    aria-pressed={i === 0 ? "true" : "false"}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
           <dl class="divide-y divide-line">
             <div class="flex justify-between py-2.5 text-sm">
+              <dt class="text-faded/60">Referencia</dt>
+              <dd class="font-mono font-medium">{product.ref}</dd>
+            </div>
+            <div class="flex justify-between py-2.5 text-sm">
               <dt class="text-faded/60">Marca</dt>
-              <dd class="font-medium">{product.material}</dd>
+              <dd class="font-medium">{product.brand}</dd>
             </div>
             <div class="flex justify-between py-2.5 text-sm">
-              <dt class="text-faded/60">Dimensiones</dt>
-              <dd class="font-medium">{product.dimensions}</dd>
+              <dt class="text-faded/60">Garantía</dt>
+              <dd class="font-medium">{product.garantia}</dd>
             </div>
             <div class="flex justify-between py-2.5 text-sm">
-              <dt class="text-faded/60">Acabado</dt>
-              <dd class="font-medium">{product.finish}</dd>
-            </div>
-            <div class="flex justify-between py-2.5 text-sm">
-              <dt class="text-faded/60">Entrega</dt>
-              <dd class="font-medium">{product.leadTime}</dd>
+              <dt class="text-faded/60">Disponibilidad</dt>
+              <dd class="font-medium text-[#16a34a]">En stock</dd>
             </div>
           </dl>
 
@@ -268,18 +250,18 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: product.images.map((image) => new URL(image.src, Astro.url.origin).href),
+    image: (product.images ?? []).map((image) => new URL(image.src, Astro.url.origin).href),
     brand: {
       "@type": "Brand",
       name: "MundiLujos",
     },
-    material: product.material,
+    brand: product.brand,
     url: productUrl,
     offers: {
       "@type": "Offer",
-      priceCurrency: "USD",
+      priceCurrency: "COP",
       price: product.price,
-      availability: "https://schema.org/PreOrder",
+      availability: "https://schema.org/InStock",
       url: productUrl,
     },
   })}></script>
@@ -304,24 +286,6 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
 
     thumbs.forEach((thumb) => {
       thumb.addEventListener("click", () => showImage(Number(thumb.dataset.galleryThumb)));
-    });
-
-    // ── Swatches de color — WC: variations[i].image ───────────────────────────
-    const swatches   = Array.from(document.querySelectorAll("[data-color-swatch]"));
-    const colorLabel = document.querySelector("[data-color-label]");
-
-    swatches.forEach((swatch) => {
-      swatch.addEventListener("click", () => {
-        swatches.forEach((s) => {
-          const active = s === swatch;
-          s.classList.toggle("outline-2",        active);
-          s.classList.toggle("outline-offset-2", active);
-          s.classList.toggle("outline-faded",    active);
-          s.setAttribute("aria-pressed", active ? "true" : "false");
-        });
-        if (colorLabel) colorLabel.textContent = swatch.dataset.colorName;
-        showImage(Number(swatch.dataset.colorIndex));
-      });
     });
 
     // ── Cantidad ──────────────────────────────────────────────────────────────

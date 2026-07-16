@@ -71,10 +71,10 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
         function updateBadges() {
           const total = count();
           document.querySelectorAll("[data-cart-count]").forEach((node) => {
-            node.textContent = `(${total})`;
+            node.textContent = String(total);
           });
           document.querySelectorAll("[data-cart-label]").forEach((node) => {
-            node.setAttribute("aria-label", `Cart, ${total} ${total === 1 ? "item" : "items"}`);
+            node.setAttribute("aria-label", `Carrito, ${total} ${total === 1 ? "producto" : "productos"}`);
           });
         }
 
@@ -115,10 +115,10 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
       })();
     </script>
   </head>
-  <body class="bg-base text-ink">
+  <body class="bg-base text-faded">
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--color-base)]"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-night focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--color-base)]"
     >
       Skip to content
     </a>

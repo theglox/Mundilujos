@@ -1,0 +1,36 @@
+---
+import { Image } from "astro:assets";
+import watermark from "@/assets/LOGO-BLUE.png";
+
+interface Props {
+  name: string;
+  badge?: string;
+  size?: "sm" | "md" | "lg";
+}
+
+const { name, badge, size = "md" } = Astro.props;
+
+const nameSize = {
+  sm: "text-base",
+  md: "text-lg",
+  lg: "text-3xl",
+}[size];
+---
+
+<div class="relative flex h-full w-full items-end overflow-hidden bg-[linear-gradient(150deg,#1b1e24,#2a2f38)] p-4">
+  {badge && (
+    <span class="absolute left-3 top-3 z-10 rounded-[3px] bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+      {badge}
+    </span>
+  )}
+  <Image
+    src={watermark}
+    alt=""
+    width={300}
+    height={300}
+    class="absolute inset-0 m-auto w-1/2 opacity-[0.16] grayscale brightness-200"
+  />
+  <span class:list={["font-heading relative max-w-[80%] font-bold uppercase italic leading-none text-white", nameSize]}>
+    {name}
+  </span>
+</div>

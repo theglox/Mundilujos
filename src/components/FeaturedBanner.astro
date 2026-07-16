@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import bannerImg from "@/assets/hero1.jpg";
+---
+
+<section class="relative mt-10 flex min-h-[380px] items-center overflow-hidden bg-night md:min-h-[440px]">
+  <Image
+    src={bannerImg}
+    alt="Local MundiLujos"
+    width={1600}
+    height={900}
+    format="webp"
+    loading="lazy"
+    class="absolute inset-0 h-full w-full object-cover opacity-50"
+  />
+  <div
+    aria-hidden="true"
+    class="absolute inset-0"
+    style="background: linear-gradient(90deg,#14161a 0%,rgba(20,22,26,0.7) 45%,rgba(20,22,26,0.15) 100%)"
+  >
+  </div>
+  <div class="relative mx-auto w-full max-w-screen-xl px-6 py-14">
+    <div class="max-w-[560px] text-white">
+      <p class="font-mono mb-4 flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-ink">
+        <span class="inline-block h-px w-8 bg-accent"></span>
+        El taller más completo de Bogotá
+      </p>
+      <h2 class="font-heading text-[clamp(30px,4.6vw,54px)] font-bold italic leading-[0.95]">
+        Más de 3.000 referencias<br /><span class="text-ink">en un solo lugar</span>
+      </h2>
+      <p class="mt-4.5 max-w-[46ch] text-base leading-relaxed text-white/72">
+        Manubrios, exhostos, luces, filtros y lujos de las mejores marcas. Ven a nuestro local o pide en línea con envío a todo el país.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3.5">
+        <a href="/catalog" class="font-heading rounded-[10px] bg-accent px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-[#b72d40]">
+          Ver todo el catálogo →
+        </a>
+        <a href="/#marcas-destacadas" class="font-heading rounded-[10px] border border-white/25 bg-white/10 px-6.5 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-white/[0.18]">
+          Ver marcas
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

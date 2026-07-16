@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import motoled from "@/assets/brands/LOGO-05.png";
+import protaper from "@/assets/brands/LOGO-03.png";
+import brembo from "@/assets/brands/LOGO-02.png";
+import kAndN from "@/assets/brands/LOGO-10.png";
+import asv from "@/assets/brands/LOGO-11.png";
+import motopro from "@/assets/brands/LOGO-06.png";
+
+const BRANDS = [
+  { name: "Motoled", logo: motoled },
+  { name: "ProTaper", logo: protaper },
+  { name: "Brembo", logo: brembo },
+  { name: "K&N", logo: kAndN },
+  { name: "ASV", logo: asv },
+  { name: "MotoPro", logo: motopro },
+];
+---
+
+<section id="marcas-destacadas" class="bg-paper py-18">
+  <div class="mx-auto max-w-screen-xl px-6">
+    <div class="mb-10 text-center">
+      <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Calidad garantizada</p>
+      <h2 class="text-2xl md:text-3xl">Marcas <span class="text-ink">destacadas</span></h2>
+    </div>
+    <div class="ml-scroll grid auto-cols-[minmax(220px,1fr)] grid-flow-col gap-4 overflow-x-auto pb-2">
+      {BRANDS.map((brand) => (
+        <a
+          href={`/catalog?brand=${encodeURIComponent(brand.name)}`}
+          class="group relative flex aspect-[3/4] flex-col items-center justify-center gap-5 overflow-hidden rounded-2xl bg-[linear-gradient(160deg,#2a2f38,#14161a)]"
+        >
+          <span aria-hidden="true" class="pointer-events-none absolute inset-0" style="background: radial-gradient(circle at 50% 38%, rgba(30,174,255,0.16), transparent 60%)"></span>
+          <span class="relative flex h-32 w-32 items-center justify-center rounded-full bg-white shadow-[0_12px_30px_rgba(0,0,0,0.35)]">
+            <Image src={brand.logo} alt={brand.name} width={140} height={140} class="max-h-[56%] max-w-[74%] object-contain" />
+          </span>
+          <span class="relative text-center">
+            <span class="font-heading block text-2xl font-bold italic text-white">{brand.name}</span>
+            <span class="font-mono text-[10px] tracking-[0.1em] text-ink">VER PRODUCTOS →</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .ml-scroll::-webkit-scrollbar {
+    height: 8px;
+  }
+  .ml-scroll::-webkit-scrollbar-thumb {
+    background: #d3d3cf;
+    border-radius: 20px;
+  }
+</style>

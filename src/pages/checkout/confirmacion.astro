@@ -1,0 +1,110 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production" : "sandbox";
+---
+
+<BaseLayout title="Confirmación de pedido — MundiLujos" noindex={true}>
+  <main id="main-content" class="mx-auto max-w-[560px] px-6 py-24 text-center">
+    <span id="wompi-env" data-value={wompiEnv} class="hidden"></span>
+
+    <div data-state="loading">
+      <p class="text-base text-faded/60">Verificando el estado de tu pago…</p>
+    </div>
+
+    <div class="hidden" data-state="approved">
+      <div class="mx-auto mb-7 flex h-20 w-20 items-center justify-center rounded-full bg-[#16a34a]">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3">
+          <path d="M20 6L9 17l-5-5" />
+        </svg>
+      </div>
+      <h1 class="font-heading text-[40px] font-bold italic">¡Pedido confirmado!</h1>
+      <p class="mt-4 text-base text-faded/80">
+        Tu pedido <strong data-order-ref></strong> fue recibido. Te enviaremos la confirmación de pago y el número de guía por WhatsApp.
+      </p>
+      <p class="font-mono mt-2 mb-8 text-sm text-faded/50">Total pagado: <span data-order-total></span></p>
+      <a href="/" class="font-heading inline-block rounded-[11px] bg-ink px-8 py-4 text-[15px] font-bold italic text-night transition-opacity hover:opacity-90">
+        Volver a la tienda
+      </a>
+    </div>
+
+    <div class="hidden" data-state="pending">
+      <h1 class="font-heading text-[32px] font-bold italic">Pago pendiente</h1>
+      <p class="mt-4 text-base text-faded/70">
+        Tu pago está siendo procesado. Te avisaremos por WhatsApp en cuanto se confirme.
+      </p>
+      <a href="/" class="font-heading mt-8 inline-block rounded-[11px] border border-line px-8 py-4 text-[15px] font-bold italic text-ink">
+        Volver a la tienda
+      </a>
+    </div>
+
+    <div class="hidden" data-state="declined">
+      <h1 class="font-heading text-[32px] font-bold italic text-accent">Pago rechazado</h1>
+      <p class="mt-4 text-base text-faded/70">
+        Tu pago no pudo procesarse. Puedes intentarlo de nuevo desde el carrito.
+      </p>
+      <a href="/cart" class="font-heading mt-8 inline-block rounded-[11px] bg-accent px-8 py-4 text-[15px] font-bold italic text-white">
+        Volver al carrito
+      </a>
+    </div>
+
+    <div class="hidden" data-state="error">
+      <h1 class="font-heading text-[32px] font-bold italic">No pudimos verificar tu pago</h1>
+      <p class="mt-4 text-base text-faded/70">
+        Si ya pagaste, no te preocupes — escríbenos por WhatsApp con tu número de transacción y lo confirmamos.
+      </p>
+      <a
+        href="https://wa.me/573101234567"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-heading mt-8 inline-block rounded-[11px] bg-[#25D366] px-8 py-4 text-[15px] font-bold italic text-white"
+      >
+        Escribir por WhatsApp
+      </a>
+    </div>
+  </main>
+
+  <script is:inline>
+    (async () => {
+      const states = ["loading", "approved", "pending", "declined", "error"];
+      function showState(state) {
+        states.forEach((s) => {
+          document.querySelector(`[data-state="${s}"]`).classList.toggle("hidden", s !== state);
+        });
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const transactionId = params.get("id");
+      if (!transactionId) {
+        showState("error");
+        return;
+      }
+
+      const env = document.getElementById("wompi-env").dataset.value;
+      const apiHost = env === "production" ? "https://production.wompi.co/v1" : "https://sandbox.wompi.co/v1";
+
+      try {
+        const response = await fetch(`${apiHost}/transactions/${transactionId}`);
+        const body = await response.json();
+        const transaction = body?.data;
+        if (!transaction) throw new Error("Sin datos de transacción");
+
+        const formatPrice = (cents) =>
+          new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(cents / 100);
+
+        if (transaction.status === "APPROVED") {
+          document.querySelector("[data-order-ref]").textContent = `#${transaction.reference}`;
+          document.querySelector("[data-order-total]").textContent = formatPrice(transaction.amount_in_cents);
+          if (window.AtelierCart) window.AtelierCart.write([]);
+          showState("approved");
+        } else if (transaction.status === "PENDING") {
+          showState("pending");
+        } else {
+          showState("declined");
+        }
+      } catch {
+        showState("error");
+      }
+    })();
+  </script>
+</BaseLayout>

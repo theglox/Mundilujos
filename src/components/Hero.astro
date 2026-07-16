@@ -1,0 +1,72 @@
+---
+import { Picture, Image } from "astro:assets";
+import heroImg from "@/assets/hero.jpg";
+
+const trust = [
+  "Venta mayorista y al detal",
+  "Envíos a todo el país",
+  "Marcas 100% originales",
+  "Local físico en Bogotá",
+];
+---
+
+<section class="relative overflow-hidden bg-night text-white">
+  <div class="absolute inset-0">
+    <Picture
+      src={heroImg}
+      alt="Tienda MundiLujos — accesorios y lujos para motos"
+      width={1600}
+      height={1280}
+      format="webp"
+      loading="eager"
+      decoding="sync"
+      class="h-full w-full object-cover object-[center_30%] md:object-center"
+    />
+    <div
+      aria-hidden="true"
+      class="absolute inset-0"
+      style="background: linear-gradient(90deg, #14161a 0%, rgba(20,22,26,0.92) 34%, rgba(20,22,26,0.4) 62%, rgba(20,22,26,0.1) 100%)"
+    >
+    </div>
+  </div>
+
+  <div class="relative mx-auto flex min-h-[420px] max-w-screen-xl flex-col justify-center px-6 py-14 md:min-h-[560px]">
+    <div class="max-w-[600px] space-y-5">
+      <p class="font-mono flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-ink">
+        <span class="inline-block h-px w-8 bg-accent"></span>
+        Importadora · Bogotá · +5 años
+      </p>
+      <h1 class="font-heading text-balance text-[clamp(38px,6.5vw,82px)] font-bold italic leading-[0.95]">
+        Todo para tu<br /><span class="text-ink">moto</span>, en un<br />solo lugar.
+      </h1>
+      <p class="max-w-[44ch] text-pretty leading-relaxed text-white/72">
+        Luces LED, repuestos, lujos y accesorios de las mejores marcas. Venta al por mayor y al detal con envíos a todo el país.
+      </p>
+      <div class="flex flex-wrap items-center gap-3.5 pt-2">
+        <a
+          href="/catalog"
+          class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-accent px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-[#b72d40]"
+        >
+          Ver catálogo
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+        <a
+          href="/#marcas-destacadas"
+          class="font-heading rounded-[10px] border border-white/20 bg-white/[0.08] px-6.5 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-white/[0.14]"
+        >
+          Explorar marcas
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="relative border-t border-white/10 bg-black/35">
+    <div class="mx-auto flex max-w-screen-xl flex-wrap justify-between gap-7 px-6 py-4">
+      {trust.map((item) => (
+        <div class="flex items-center gap-2.5 text-[13px] text-white/82">
+          <span class="text-ink">▸</span>{item}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
