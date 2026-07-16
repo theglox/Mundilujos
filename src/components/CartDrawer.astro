@@ -1,0 +1,131 @@
+---
+/**
+ * CartDrawer — drawer lateral que se activa via el evento "cart:open".
+ *
+ * Evento esperado:
+ *   document.dispatchEvent(new CustomEvent("cart:open", {
+ *     detail: { name, category, price, qty, imgSrc }
+ *   }));
+ */
+---
+
+<div
+  id="cart-backdrop"
+  class="fixed inset-0 z-50 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-300"
+  aria-hidden="true"
+></div>
+
+<aside
+  id="cart-drawer"
+  class="fixed inset-y-0 right-0 z-50 flex w-full max-w-sm translate-x-full flex-col bg-base shadow-2xl transition-transform duration-300"
+  aria-label="Carrito de compras"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+>
+  <!-- Cabecera -->
+  <div class="flex items-center justify-between border-b border-line px-5 py-4">
+    <p class="flex items-center gap-2 text-sm font-semibold">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-[#2FAE5C]" aria-hidden="true">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+      </svg>
+      Producto agregado al carrito
+    </p>
+    <button
+      type="button"
+      id="cart-drawer-close"
+      class="flex h-8 w-8 items-center justify-center rounded-md border border-line text-faded transition-colors hover:border-ink hover:text-ink"
+      aria-label="Cerrar carrito"
+    >
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <path d="M1 1l8 8M9 1l-8 8"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Producto agregado -->
+  <div class="flex gap-4 p-5">
+    <div class="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-paper">
+      <img id="cart-drawer-img" src="" alt="" class="h-full w-full object-cover" />
+    </div>
+    <div class="flex flex-col justify-center gap-1.5">
+      <p class="text-[11px] font-bold uppercase tracking-widest text-accent" id="cart-drawer-category"></p>
+      <p class="text-sm font-medium leading-snug" id="cart-drawer-name"></p>
+      <p class="text-xs text-faded/60">
+        <span id="cart-drawer-qty"></span> unidad(es) &nbsp;&middot;&nbsp;
+        <span id="cart-drawer-price" class="font-semibold text-faded"></span>
+      </p>
+    </div>
+  </div>
+
+  <div class="flex-1"></div>
+
+  <!-- Acciones -->
+  <div class="flex flex-col gap-3 border-t border-line p-5">
+    <a
+      href="/cart"
+      class="flex w-full items-center justify-center gap-2 rounded-lg bg-ink py-3.5 text-sm font-semibold text-white transition-colors hover:bg-ink/90"
+    >
+      Ver el carrito
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 12h14M12 5l7 7-7 7"/>
+      </svg>
+    </a>
+    <button
+      type="button"
+      id="cart-drawer-continue"
+      class="w-full rounded-lg border border-line py-3.5 text-sm font-medium text-faded transition-colors hover:border-ink hover:text-ink"
+    >
+      Seguir comprando
+    </button>
+  </div>
+</aside>
+
+<script>
+  const drawer      = document.getElementById("cart-drawer");
+  const backdrop    = document.getElementById("cart-backdrop");
+  const closeBtn    = document.getElementById("cart-drawer-close");
+  const continueBtn = document.getElementById("cart-drawer-continue");
+
+  function openDrawer() {
+    drawer?.classList.remove("translate-x-full");
+    backdrop?.classList.remove("opacity-0", "pointer-events-none");
+    backdrop?.classList.add("opacity-100");
+    drawer?.setAttribute("aria-hidden", "false");
+    backdrop?.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    closeBtn?.focus();
+  }
+
+  function closeDrawer() {
+    drawer?.classList.add("translate-x-full");
+    backdrop?.classList.remove("opacity-100");
+    backdrop?.classList.add("opacity-0", "pointer-events-none");
+    drawer?.setAttribute("aria-hidden", "true");
+    backdrop?.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  closeBtn?.addEventListener("click", closeDrawer);
+  continueBtn?.addEventListener("click", closeDrawer);
+  backdrop?.addEventListener("click", closeDrawer);
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeDrawer(); });
+
+  document.addEventListener("cart:open", (e) => {
+    const { name, category, price, qty, imgSrc } = (e as CustomEvent).detail;
+
+    const imgEl   = document.getElementById("cart-drawer-img") as HTMLImageElement | null;
+    const nameEl  = document.getElementById("cart-drawer-name");
+    const catEl   = document.getElementById("cart-drawer-category");
+    const priceEl = document.getElementById("cart-drawer-price");
+    const qtyEl   = document.getElementById("cart-drawer-qty");
+
+    if (imgEl)   { imgEl.src = imgSrc; imgEl.alt = name; }
+    if (nameEl)  nameEl.textContent  = name;
+    if (catEl)   catEl.textContent   = category;
+    if (priceEl) priceEl.textContent = price;
+    if (qtyEl)   qtyEl.textContent   = String(qty);
+
+    openDrawer();
+  });
+</script>
