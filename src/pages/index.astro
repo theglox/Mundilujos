@@ -15,9 +15,41 @@ import EditorialSection from "@/components/EditorialSection.astro";
 import ReviewsSection from "@/components/ReviewsSection.astro";
 import VisitSection from "@/components/VisitSection.astro";
 import CareersSection from "@/components/CareersSection.astro";
+import { getPageBySlug } from "@/lib/wordpress";
 
 const products = await getProducts();
 const newProducts = products.filter((product) => product.badge === "Nuevo").slice(0, 4);
+
+// Contenido editable desde wp-admin (página "Landing Page") — cada prop queda `undefined`
+// si el campo no está seteado en WordPress, y el componente usa su propio valor por defecto.
+const landing = await getPageBySlug("landing-page");
+const fields = landing?.fields ?? {};
+
+// Confianza, Promociones, Eventos y Empleos se modelan en ACF como campos "group" de
+// cantidad fija (promo_1/promo_2, event_1..3, job_1..3) en vez de un repeater — este
+// sitio corre ACF gratis, que no incluye el tipo de campo "repeater" (es de ACF PRO).
+type Promo = { tag: string; title: string; subtitle: string; cta_label: string; cta_url: string };
+type Event = { day: string; month: string; tag: string; name: string; place: string };
+type Job = { role: string; type: string; description: string };
+
+const heroTrustItems = [fields.trust_item_1, fields.trust_item_2, fields.trust_item_3, fields.trust_item_4].every(
+  Boolean
+)
+  ? [fields.trust_item_1, fields.trust_item_2, fields.trust_item_3, fields.trust_item_4]
+  : undefined;
+
+const wpPromos: Promo[] = [fields.promo_1, fields.promo_2].filter(Boolean);
+const promos = wpPromos.length
+  ? wpPromos.map((p) => ({ tag: p.tag, title: p.title, sub: p.subtitle, cta: p.cta_label, href: p.cta_url }))
+  : undefined;
+
+const events: Event[] | undefined = [fields.event_1, fields.event_2, fields.event_3].filter(Boolean).length
+  ? [fields.event_1, fields.event_2, fields.event_3].filter(Boolean)
+  : undefined;
+
+const jobs: Job[] | undefined = [fields.job_1, fields.job_2, fields.job_3].filter(Boolean).length
+  ? [fields.job_1, fields.job_2, fields.job_3].filter(Boolean)
+  : undefined;
 ---
 
 <BaseLayout
@@ -28,13 +60,23 @@ const newProducts = products.filter((product) => product.badge === "Nuevo").slic
   <main id="main-content">
     <h1 class="sr-only">MundiLujos — Importadora de luces, lujos y accesorios para motos en Bogotá</h1>
 
-    <Hero />
+    <Hero
+      eyebrow={fields.hero_eyebrow}
+      heading={fields.hero_heading}
+      body={fields.hero_body}
+      ctaLabel={fields.hero_cta_label}
+      ctaUrl={fields.hero_cta_url}
+      secondaryCtaLabel={fields.hero_secondary_cta_label}
+      secondaryCtaUrl={fields.hero_secondary_cta_url}
+      trustItems={heroTrustItems}
+      imageUrl={fields.hero_image}
+    />
 
     <Slider />
 
     <CategoryGrid />
 
-    <PromoBanners />
+    <PromoBanners promos={promos} />
 
     <section class="mx-auto max-w-screen-xl px-6 py-14">
       <div class="mb-9 flex flex-wrap items-end justify-between gap-5">
@@ -60,7 +102,7 @@ const newProducts = products.filter((product) => product.badge === "Nuevo").slic
 
     <BrandShowcase />
 
-    <EventsStrip />
+    <EventsStrip events={events} />
 
     <TrustBand />
 
@@ -70,7 +112,7 @@ const newProducts = products.filter((product) => product.badge === "Nuevo").slic
 
     <VisitSection />
 
-    <CareersSection />
+    <CareersSection jobs={jobs} />
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",

@@ -1,8 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import { formatPrice, getProduct } from "@/data/products.js";
+import { formatPrice, getDisplayPrice, getProduct } from "@/data/products.js";
 import logo from "@/assets/LOGO-01.png";
-import { Icon } from "astro-icon/components";
 const { currentPath = "/" } = Astro.props;
 
 const isActive = (href = "") => {
@@ -15,11 +14,13 @@ const navItems = [
   { href: "/catalog", label: "Catálogo" },
 ];
 
-const featuredProduct = await getProduct("led-u7");
+const featuredProduct = await getProduct("luz-led-u7-doble");
 
 if (!featuredProduct) {
-  throw new Error("Missing required mobile menu product: led-u7");
+  throw new Error("Missing required mobile menu product: luz-led-u7-doble");
 }
+
+const featuredPrice = getDisplayPrice(featuredProduct);
 ---
 
 <nav class="sticky top-0 z-50 border-b-[3px] border-accent bg-night text-white backdrop-blur-md" aria-label="Main navigation">
@@ -186,7 +187,7 @@ if (!featuredProduct) {
               <p class="text-sm leading-relaxed text-faded">{featuredProduct.shortDescription}</p>
             </div>
             <p class="shrink-0 pb-0.5 text-xs uppercase tracking-[0.2em] text-accent">
-              {formatPrice(featuredProduct.price)}
+              {formatPrice(featuredPrice.amount)}
             </p>
           </div>
         </a>

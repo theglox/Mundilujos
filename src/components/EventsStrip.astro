@@ -5,17 +5,19 @@ interface Event {
   tag: string;
   name: string;
   place: string;
-  gradient: string;
 }
 
-const EVENTS: Event[] = [
+interface Props {
+  events?: Event[];
+}
+
+const DEFAULT_EVENTS: Event[] = [
   {
     day: "12",
     month: "AGO",
     tag: "Feria",
     name: "Expo 2 Ruedas Colombia",
     place: "Corferias · Bogotá — Pabellón 3, stand C-14",
-    gradient: "linear-gradient(150deg,#1eaeff,#0865c5)",
   },
   {
     day: "20",
@@ -23,7 +25,6 @@ const EVENTS: Event[] = [
     tag: "Feria",
     name: "Feria de la Moto Medellín",
     place: "Plaza Mayor · Medellín — 3 días de ofertas",
-    gradient: "linear-gradient(150deg,#e12836,#8a1420)",
   },
   {
     day: "05",
@@ -31,9 +32,17 @@ const EVENTS: Event[] = [
     tag: "Evento",
     name: "Ruta MundiLujos MotoTour",
     place: "Bogotá → Villeta — cupos limitados",
-    gradient: "linear-gradient(150deg,#2b2f38,#14161a)",
   },
 ];
+
+/** Paleta de degradados asignada por posición — no viene de WordPress, es parte del estilo. */
+const GRADIENTS = [
+  "linear-gradient(150deg,#1eaeff,#0865c5)",
+  "linear-gradient(150deg,#e12836,#8a1420)",
+  "linear-gradient(150deg,#2b2f38,#14161a)",
+];
+
+const { events = DEFAULT_EVENTS } = Astro.props;
 ---
 
 <section class="relative mt-14 overflow-hidden bg-night py-16 text-white">
@@ -49,9 +58,9 @@ const EVENTS: Event[] = [
       </p>
     </div>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {EVENTS.map((event) => (
+      {events.map((event, i) => (
         <div class="flex gap-4.5 rounded-[14px] border border-white/10 bg-white/5 p-5">
-          <div class="flex w-16 shrink-0 flex-col items-center justify-center rounded-[10px] py-2.5 text-white" style={`background:${event.gradient}`}>
+          <div class="flex w-16 shrink-0 flex-col items-center justify-center rounded-[10px] py-2.5 text-white" style={`background:${GRADIENTS[i % GRADIENTS.length]}`}>
             <div class="font-heading text-[26px] font-bold italic leading-none">{event.day}</div>
             <div class="font-mono text-[11px] tracking-[0.1em]">{event.month}</div>
           </div>

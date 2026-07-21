@@ -1,10 +1,9 @@
 ---
-import { Image } from "astro:assets";
 import CartDrawer from "@/components/CartDrawer.astro";
 import ProductCard from "@/components/products/ProductCard.astro";
 import ProductImagePlaceholder from "@/components/products/ProductImagePlaceholder.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { formatPrice, getProducts, getRelated } from "@/data/products.js";
+import { formatPrice, getDisplayPrice, getProducts, getRelated } from "@/data/products.js";
 
 export async function getStaticPaths() {
   const products = await getProducts();
@@ -17,12 +16,29 @@ export async function getStaticPaths() {
 const { product, related } = Astro.props;
 const productUrl = new URL(`/products/${product.slug}`, Astro.site ?? Astro.url.origin).href;
 const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.name}. ${productUrl}`);
+
+const isVariable = product.type === "variable";
+const firstVariation = isVariable ? product.variations[0] : null;
+const displayPrice = getDisplayPrice(product);
+
+/** Mapeo visual color → hex para los swatches (no viene de WooCommerce, es solo estilo). */
+const COLOR_HEX: Record<string, string> = {
+  Negro: "#1a1a1a",
+  Dorado: "#c9a341",
+  Azul: "#1e5fae",
+  Plata: "#c7c9cc",
+};
+
+const productImages = isVariable ? (firstVariation?.images ?? []) : product.images;
+const activeRef = isVariable ? firstVariation!.ref : product.ref;
+const activeCartId = isVariable ? `${product.slug}::${firstVariation!.id}` : product.slug;
+const activePriceLabel = formatPrice(isVariable ? firstVariation!.price : product.price);
 ---
 
 <BaseLayout
   title={`${product.name} — MundiLujos`}
   description={product.description.slice(0, 155)}
-  image={product.images?.[0]}
+  image={productImages[0]}
 >
   <main id="main-content">
 
@@ -44,8 +60,8 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
 
         <!-- Galería -->
         <div class="space-y-3 lg:col-span-7" data-product-gallery>
-          <div class="relative aspect-square overflow-hidden rounded-lg bg-paper">
-            {product.images && product.images.length > 0 ? (
+          <div class="relative aspect-square overflow-hidden rounded-lg bg-paper" data-product-image-wrap>
+            {productImages.length > 0 ? (
               <>
                 {product.badge && (
                   <span class="absolute left-4 top-4 z-10 rounded-[3px] bg-accent px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide text-white">
@@ -53,16 +69,14 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
                   </span>
                 )}
                 {
-                  product.images.map((image, index) => (
+                  productImages.map((image, index) => (
                     <div class:list={["absolute inset-0", index !== 0 && "hidden"]} data-gallery-panel={index}>
-                      <Image
+                      <img
                         src={image}
                         alt={`${product.name} — vista ${index + 1}`}
-                        width={1440}
-                        height={1440}
-                        format="webp"
                         loading={index === 0 ? "eager" : "lazy"}
                         class="atelier-fade-in h-full w-full object-cover"
+                        data-gallery-image
                       />
                     </div>
                   ))
@@ -72,10 +86,10 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
               <ProductImagePlaceholder name={product.name} badge={product.badge} size="lg" />
             )}
           </div>
-          {product.images && product.images.length > 1 && (
+          {productImages.length > 1 && (
             <div class="flex gap-3">
               {
-                product.images.map((image, index) => (
+                productImages.map((image, index) => (
                   <button
                     type="button"
                     class:list={[
@@ -86,7 +100,7 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
                     aria-label={`Ver imagen ${index + 1}`}
                     aria-pressed={index === 0 ? "true" : "false"}
                   >
-                    <Image src={image} alt="" width={160} height={160} format="webp" loading="lazy" class="h-full w-full object-cover" />
+                    <img src={image} alt="" loading="lazy" class="h-full w-full object-cover" />
                   </button>
                 ))
               }
@@ -99,7 +113,7 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
 
           <!-- Categoría · Marca -->
           <p class="text-[11.5px] font-bold uppercase tracking-widest text-accent">
-            {product.category} · {product.brand}
+            {product.category}{product.brand ? ` · ${product.brand}` : ""}
           </p>
 
           <!-- Título -->
@@ -108,7 +122,39 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
           </h1>
 
           <!-- Precio -->
-          <p class="font-heading text-3xl font-bold">{formatPrice(product.price)}</p>
+          <p class="font-heading text-3xl font-bold" data-variation-price>
+            {isVariable && <span class="mr-1.5 text-base font-normal text-faded/50">Desde</span>}
+            {activePriceLabel}
+          </p>
+
+          {isVariable && (
+            <div>
+              <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-faded/50">
+                Color: <span data-color-label class="font-semibold text-faded">{firstVariation!.color}</span>
+              </p>
+              <div class="flex flex-wrap gap-2.5" role="group" aria-label="Elegir color">
+                {product.variations.map((variation, i) => (
+                  <button
+                    type="button"
+                    data-color-swatch
+                    data-color-name={variation.color}
+                    data-cart-id={`${product.slug}::${variation.id}`}
+                    data-ref={variation.ref}
+                    data-price-label={formatPrice(variation.price)}
+                    data-image={variation.images[0] ?? ""}
+                    class:list={[
+                      "h-8 w-8 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ink",
+                      i === 0 ? "outline outline-2 outline-offset-2 outline-faded" : "outline outline-1 outline-offset-2 outline-line hover:outline-2 hover:outline-faded/40",
+                    ]}
+                    style={`background-color:${COLOR_HEX[variation.color] ?? "#9a9a95"}`}
+                    aria-label={variation.color}
+                    aria-pressed={i === 0 ? "true" : "false"}
+                    title={variation.color}
+                  />
+                ))}
+              </div>
+            </div>
+          )}
 
           <!-- Descripción -->
           <p class="text-sm leading-relaxed text-faded/70">{product.description}</p>
@@ -116,12 +162,14 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
           <dl class="divide-y divide-line">
             <div class="flex justify-between py-2.5 text-sm">
               <dt class="text-faded/60">Referencia</dt>
-              <dd class="font-mono font-medium">{product.ref}</dd>
+              <dd class="font-mono font-medium" data-variation-ref>{activeRef}</dd>
             </div>
-            <div class="flex justify-between py-2.5 text-sm">
-              <dt class="text-faded/60">Marca</dt>
-              <dd class="font-medium">{product.brand}</dd>
-            </div>
+            {product.brand && (
+              <div class="flex justify-between py-2.5 text-sm">
+                <dt class="text-faded/60">Marca</dt>
+                <dd class="font-medium">{product.brand}</dd>
+              </div>
+            )}
             <div class="flex justify-between py-2.5 text-sm">
               <dt class="text-faded/60">Garantía</dt>
               <dd class="font-medium">{product.garantia}</dd>
@@ -165,10 +213,11 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
           <div class="flex gap-3">
             <button
               type="button"
-              data-add-to-cart={product.slug}
-              data-product-name={product.name}
+              data-add-to-cart={activeCartId}
+              data-product-name={isVariable ? `${product.name} — ${firstVariation!.color}` : product.name}
+              data-product-base-name={product.name}
               data-product-category={product.category}
-              data-product-price={formatPrice(product.price)}
+              data-product-price={activePriceLabel}
               class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-ink py-4 text-sm font-semibold text-white transition-colors hover:bg-ink/90 active:scale-[0.98]"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -250,17 +299,16 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: (product.images ?? []).map((image) => new URL(image.src, Astro.url.origin).href),
+    image: productImages,
     brand: {
       "@type": "Brand",
-      name: "MundiLujos",
+      name: product.brand,
     },
-    brand: product.brand,
     url: productUrl,
     offers: {
       "@type": "Offer",
       priceCurrency: "COP",
-      price: product.price,
+      price: displayPrice.amount,
       availability: "https://schema.org/InStock",
       url: productUrl,
     },
@@ -286,6 +334,48 @@ const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.n
 
     thumbs.forEach((thumb) => {
       thumb.addEventListener("click", () => showImage(Number(thumb.dataset.galleryThumb)));
+    });
+
+    // ── Swatches de color (productos variables) ────────────────────────────────
+    const swatches = Array.from(document.querySelectorAll("[data-color-swatch]"));
+    const priceEl = document.querySelector("[data-variation-price]");
+    const refEl = document.querySelector("[data-variation-ref]");
+    const colorLabelEl = document.querySelector("[data-color-label]");
+    const mainImage = document.querySelector("[data-product-image-wrap] [data-gallery-image]");
+
+    swatches.forEach((swatch) => {
+      swatch.addEventListener("click", () => {
+        swatches.forEach((s) => {
+          const active = s === swatch;
+          s.classList.toggle("outline-2", active);
+          s.classList.toggle("outline-faded", active);
+          s.classList.toggle("outline-1", !active);
+          s.classList.toggle("outline-line", !active);
+          s.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        if (colorLabelEl) colorLabelEl.textContent = swatch.dataset.colorName;
+        if (refEl) refEl.textContent = swatch.dataset.ref;
+        if (priceEl) {
+          priceEl.innerHTML = "";
+          const prefix = document.createElement("span");
+          prefix.className = "mr-1.5 text-base font-normal text-faded/50";
+          prefix.textContent = "Desde";
+          priceEl.append(prefix, document.createTextNode(" " + swatch.dataset.priceLabel));
+        }
+
+        // Si la variación tiene foto propia, reemplaza la imagen principal; si no
+        // (caso de hoy, sin fotos reales todavía), se mantiene el placeholder compartido.
+        if (mainImage && swatch.dataset.image) {
+          mainImage.src = swatch.dataset.image;
+        }
+
+        if (addButton) {
+          addButton.dataset.addToCart = swatch.dataset.cartId;
+          addButton.dataset.productPrice = swatch.dataset.priceLabel;
+          addButton.dataset.productName = `${addButton.dataset.productBaseName} — ${swatch.dataset.colorName}`;
+        }
+      });
     });
 
     // ── Cantidad ──────────────────────────────────────────────────────────────

@@ -5,11 +5,17 @@ interface Job {
   description: string;
 }
 
-const JOBS: Job[] = [
+interface Props {
+  jobs?: Job[];
+}
+
+const DEFAULT_JOBS: Job[] = [
   { role: "Asesor comercial", type: "Tiempo completo · Bogotá", description: "Atención en tienda y ventas al por mayor y detal." },
   { role: "Auxiliar de bodega", type: "Tiempo completo · Bogotá", description: "Gestión de inventario, alistamiento y despachos." },
   { role: "Community Manager", type: "Medio tiempo · Remoto", description: "Redes sociales, contenido y campañas de marca." },
 ];
+
+const { jobs = DEFAULT_JOBS } = Astro.props;
 
 const CV_LINK = "https://wa.me/573101234567?text=" + encodeURIComponent("Hola, quiero trabajar con MundiLujos");
 ---
@@ -35,7 +41,7 @@ const CV_LINK = "https://wa.me/573101234567?text=" + encodeURIComponent("Hola, q
         </a>
       </div>
       <div class="flex flex-col gap-3">
-        {JOBS.map((job) => (
+        {jobs.map((job) => (
           <div class="flex items-center gap-4.5 rounded-[14px] border border-white/10 bg-white/5 px-5.5 py-5">
             <div class="min-w-0 flex-1">
               <h3 class="font-heading text-xl font-bold italic text-white">{job.role}</h3>

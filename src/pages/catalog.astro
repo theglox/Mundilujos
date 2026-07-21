@@ -3,17 +3,8 @@ import ProductCard from "@/components/products/ProductCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CatalogSidebar from "@/components/products/CatalogSidebar.astro";
 import type { FilterGroup } from "@/components/products/CatalogSidebar.astro";
-import { getProductFilters, getProducts } from "@/data/products.js";
+import { getProductFilters, getProducts, getDisplayPrice } from "@/data/products.js";
 
-/**
- * TODO — Integración WooCommerce:
- * Reemplazar getProducts() con una llamada a la API de WC:
- *   const { data: products } = await WooCommerce.get("products", { per_page: 100 });
- *
- * Reemplazar getProductFilters() con llamadas a:
- *   await WooCommerce.get("products/categories")        → Categorías
- *   await WooCommerce.get("products/attributes/1/terms") → Marcas (attr ID = 1)
- */
 const products = await getProducts();
 const { categories: allCategories, brands: allBrands } = getProductFilters(products);
 
@@ -25,11 +16,6 @@ const CATEGORY_SLUGS: Record<string, string> = {
   accesorios: "Accesorios",
 };
 
-/**
- * Grupos de filtros.
- * Cuando se integre WC, estos arrays vendrán de la API.
- * La estructura (id, label, options) permanece igual — sólo cambia la fuente.
- */
 const filterGroups: FilterGroup[] = [
   {
     id: "category",
@@ -39,13 +25,11 @@ const filterGroups: FilterGroup[] = [
   {
     id: "brand",
     label: "Marca",
-    // TODO WC: options vendrán de products/attributes/{id}/terms
     options: allBrands.map((b) => ({ value: b, label: b })),
   },
   {
     id: "price",
     label: "Precio",
-    // Rangos en COP — cuando WC esté activo, filtrar contra el precio real del producto
     options: [
       { value: "0-50000",      label: "Menos de $50.000" },
       { value: "50000-150000", label: "$50.000 – $150.000" },
@@ -169,7 +153,7 @@ const filterGroups: FilterGroup[] = [
                 data-name={product.name}
                 data-category={product.category}
                 data-brand={product.brand}
-                data-price={product.price}
+                data-price={getDisplayPrice(product).amount}
                 data-index={index}
               >
                 <ProductCard product={product} eager={index < 3} />
@@ -249,12 +233,8 @@ const filterGroups: FilterGroup[] = [
 
   <script is:inline>
     // ─────────────────────────────────────────────────────────────────────────
-    // Catalog filter, sort & pagination
-    //
-    // TODO WC — cuando los productos vengan de la API:
-    //  1. Convertir los filtros en query params de WooCommerce
-    //  2. Re-fetchar productos del endpoint /wp-json/wc/v3/products?...
-    //  3. Re-renderizar la grilla con los nuevos datos
+    // Catalog filter, sort & pagination — todo client-side sobre el catálogo
+    // completo, que ya viene cargado desde WooCommerce en build-time.
     // ─────────────────────────────────────────────────────────────────────────
 
     const ITEMS_PER_PAGE = 9;

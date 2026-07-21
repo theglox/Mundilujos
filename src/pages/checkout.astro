@@ -1,9 +1,9 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { formatPrice, getProducts, productForJson } from "@/data/products.js";
+import { getCartCatalog, getProducts } from "@/data/products.js";
 
 const products = await getProducts();
-const cartProducts = products.map(productForJson);
+const cartCatalog = getCartCatalog(products);
 const SHIPPING_COST = 15000;
 ---
 
@@ -99,11 +99,11 @@ const SHIPPING_COST = 15000;
     </div>
   </main>
 
-  <script is:inline type="application/json" id="cart-products" set:html={JSON.stringify(cartProducts)}></script>
+  <script is:inline type="application/json" id="cart-products" set:html={JSON.stringify(cartCatalog)}></script>
 
   <script is:inline define:vars={{ SHIPPING_COST }}>
-    const productList = JSON.parse(document.getElementById("cart-products").textContent);
-    const productsBySlug = new Map(productList.map((product) => [product.slug, product]));
+    const cartCatalog = JSON.parse(document.getElementById("cart-products").textContent);
+    const productsByCartId = new Map(cartCatalog.map((entry) => [entry.cartId, entry]));
     const formatPrice = (value) =>
       new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(value);
 
@@ -119,15 +119,15 @@ const SHIPPING_COST = 15000;
 
     function knownRows() {
       return window.AtelierCart.read()
-        .map((item) => ({ item, product: productsBySlug.get(item.slug) }))
-        .filter((row) => row.product);
+        .map((item) => ({ item, entry: productsByCartId.get(item.slug) }))
+        .filter((row) => row.entry);
     }
 
     let rows = [];
 
     function render() {
       rows = knownRows();
-      const subtotal = rows.reduce((total, row) => total + row.product.price * row.item.quantity, 0);
+      const subtotal = rows.reduce((total, row) => total + row.entry.price * row.item.quantity, 0);
       const shipping = rows.length > 0 ? SHIPPING_COST : 0;
       const total = subtotal + shipping;
 
@@ -140,15 +140,15 @@ const SHIPPING_COST = 15000;
       totalNode.textContent = formatPrice(total);
 
       itemsEl.replaceChildren();
-      rows.forEach(({ item, product }) => {
+      rows.forEach(({ item, entry }) => {
         const row = document.createElement("div");
         row.className = "flex items-center gap-3";
         row.innerHTML = `
           <div class="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(150deg,#1b1e24,#2a2f38)]">
             <span class="font-mono text-xs font-bold text-ink">${item.quantity}×</span>
           </div>
-          <span class="flex-1 text-sm leading-tight">${product.name}</span>
-          <span class="font-mono text-sm font-semibold">${formatPrice(product.price * item.quantity)}</span>
+          <span class="flex-1 text-sm leading-tight">${entry.name}</span>
+          <span class="font-mono text-sm font-semibold">${formatPrice(entry.price * item.quantity)}</span>
         `;
         itemsEl.appendChild(row);
       });
@@ -199,7 +199,7 @@ const SHIPPING_COST = 15000;
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            items: rows.map(({ item }) => ({ slug: item.slug, qty: item.quantity })),
+            items: rows.map(({ item }) => ({ cartId: item.slug, qty: item.quantity })),
           }),
         });
 

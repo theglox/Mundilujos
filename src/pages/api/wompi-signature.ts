@@ -1,11 +1,11 @@
 import type { APIRoute } from "astro";
 import { createHash } from "node:crypto";
-import { getProduct } from "@/data/products.js";
+import { getCartCatalog, getProducts } from "@/data/products.js";
 
 export const prerender = false;
 
 interface CartItem {
-  slug: string;
+  cartId: string;
   qty: number;
 }
 
@@ -26,18 +26,22 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   // El monto SIEMPRE se recalcula en el servidor a partir de los precios reales —
-  // nunca se confía en un monto enviado por el cliente.
+  // nunca se confía en un monto enviado por el cliente. `cartId` puede ser el slug
+  // de un producto simple, o "slug::variationId" para una variación específica.
+  const catalog = getCartCatalog(await getProducts());
+  const catalogById = new Map(catalog.map((entry) => [entry.cartId, entry]));
+
   let subtotal = 0;
   for (const item of items) {
     const qty = Number(item.qty);
     if (!Number.isFinite(qty) || qty <= 0) {
-      return new Response(JSON.stringify({ error: `Cantidad inválida para ${item.slug}` }), { status: 400 });
+      return new Response(JSON.stringify({ error: `Cantidad inválida para ${item.cartId}` }), { status: 400 });
     }
-    const product = await getProduct(item.slug);
-    if (!product) {
-      return new Response(JSON.stringify({ error: `Producto no encontrado: ${item.slug}` }), { status: 400 });
+    const entry = catalogById.get(item.cartId);
+    if (!entry) {
+      return new Response(JSON.stringify({ error: `Producto no encontrado: ${item.cartId}` }), { status: 400 });
     }
-    subtotal += product.price * qty;
+    subtotal += entry.price * qty;
   }
 
   const total = subtotal + SHIPPING_COST;

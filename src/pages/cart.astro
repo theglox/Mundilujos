@@ -1,10 +1,10 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import watermark from "@/assets/LOGO-BLUE.png";
-import { formatPrice, getProducts, productForJson } from "@/data/products.js";
+import { formatPrice, getCartCatalog, getProducts } from "@/data/products.js";
 
 const products = await getProducts();
-const cartProducts = products.map(productForJson);
+const cartCatalog = getCartCatalog(products);
 ---
 
 <BaseLayout
@@ -57,11 +57,11 @@ const cartProducts = products.map(productForJson);
     </div>
 
     {
-      products.map((product) => (
-        <template data-product-template={product.slug}>
+      cartCatalog.map((entry) => (
+        <template data-product-template={entry.cartId}>
           <div class="flex gap-4.5 rounded-[14px] border border-line bg-base p-4">
             <a
-              href={`/products/${product.slug}`}
+              href={`/products/${entry.slug}`}
               class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[11px] bg-[linear-gradient(150deg,#1b1e24,#2a2f38)]"
             >
               <img src={watermark.src} alt="" class="w-14 opacity-20 grayscale brightness-200" />
@@ -69,28 +69,28 @@ const cartProducts = products.map(productForJson);
             <div class="flex min-w-0 flex-1 flex-col">
               <div class="flex justify-between gap-4">
                 <div>
-                  <a href={`/products/${product.slug}`} class="font-heading text-[19px] font-bold italic leading-tight hover:text-ink">
-                    {product.name}
+                  <a href={`/products/${entry.slug}`} class="font-heading text-[19px] font-bold italic leading-tight hover:text-ink">
+                    {entry.name}
                   </a>
                   <p class="font-mono mt-0.5 text-[11px] text-faded/50">
-                    {product.brand} · {product.category} · {product.ref}
+                    {entry.brand ? `${entry.brand} · ` : ""}{entry.category} · {entry.ref}
                   </p>
                 </div>
                 <span class="font-heading whitespace-nowrap text-lg font-bold" data-row-line-price>
-                  {formatPrice(product.price)}
+                  {formatPrice(entry.price)}
                 </span>
               </div>
               <div class="mt-auto flex items-center justify-between pt-3">
                 <div class="flex items-center overflow-hidden rounded-[9px] border border-line">
-                  <button type="button" class="flex h-9 w-9 items-center justify-center text-lg text-faded/70 hover:bg-paper" data-cart-action="decrease" aria-label={`Reducir cantidad de ${product.name}`}>
+                  <button type="button" class="flex h-9 w-9 items-center justify-center text-lg text-faded/70 hover:bg-paper" data-cart-action="decrease" aria-label={`Reducir cantidad de ${entry.name}`}>
                     −
                   </button>
                   <span class="font-mono w-9 text-center text-sm font-semibold" data-row-quantity>1</span>
-                  <button type="button" class="flex h-9 w-9 items-center justify-center text-lg text-faded/70 hover:bg-paper" data-cart-action="increase" aria-label={`Aumentar cantidad de ${product.name}`}>
+                  <button type="button" class="flex h-9 w-9 items-center justify-center text-lg text-faded/70 hover:bg-paper" data-cart-action="increase" aria-label={`Aumentar cantidad de ${entry.name}`}>
                     +
                   </button>
                 </div>
-                <button type="button" class="text-[11px] font-semibold uppercase tracking-widest text-faded/50 hover:text-accent" data-cart-action="remove" aria-label={`Quitar ${product.name} del carrito`}>
+                <button type="button" class="text-[11px] font-semibold uppercase tracking-widest text-faded/50 hover:text-accent" data-cart-action="remove" aria-label={`Quitar ${entry.name} del carrito`}>
                   Quitar
                 </button>
               </div>
@@ -101,11 +101,11 @@ const cartProducts = products.map(productForJson);
     }
   </main>
 
-  <script is:inline type="application/json" id="cart-products" set:html={JSON.stringify(cartProducts)}></script>
+  <script is:inline type="application/json" id="cart-products" set:html={JSON.stringify(cartCatalog)}></script>
 
   <script is:inline>
-    const productList = JSON.parse(document.getElementById("cart-products").textContent);
-    const productsBySlug = new Map(productList.map((product) => [product.slug, product]));
+    const cartCatalog = JSON.parse(document.getElementById("cart-products").textContent);
+    const productsByCartId = new Map(cartCatalog.map((entry) => [entry.cartId, entry]));
     const SHIPPING_COST = 15000;
     const formatPrice = (value) =>
       new Intl.NumberFormat("es-CO", {
@@ -123,13 +123,13 @@ const cartProducts = products.map(productForJson);
 
     function knownRows() {
       return window.AtelierCart.read()
-        .map((item) => ({ item, product: productsBySlug.get(item.slug) }))
-        .filter((row) => row.product);
+        .map((item) => ({ item, entry: productsByCartId.get(item.slug) }))
+        .filter((row) => row.entry);
     }
 
     function render() {
       const rows = knownRows();
-      const subtotal = rows.reduce((total, row) => total + row.product.price * row.item.quantity, 0);
+      const subtotal = rows.reduce((total, row) => total + row.entry.price * row.item.quantity, 0);
       const shipping = rows.length > 0 ? SHIPPING_COST : 0;
       const total = subtotal + shipping;
 
@@ -142,11 +142,11 @@ const cartProducts = products.map(productForJson);
       totalNode.textContent = formatPrice(total);
 
       list.replaceChildren();
-      rows.forEach(({ item, product }) => {
+      rows.forEach(({ item, entry }) => {
         const template = document.querySelector(`template[data-product-template="${item.slug}"]`);
         const row = template.content.firstElementChild.cloneNode(true);
         row.querySelector("[data-row-quantity]").textContent = String(item.quantity);
-        row.querySelector("[data-row-line-price]").textContent = formatPrice(product.price * item.quantity);
+        row.querySelector("[data-row-line-price]").textContent = formatPrice(entry.price * item.quantity);
         row.querySelector('[data-cart-action="decrease"]').addEventListener("click", () => window.AtelierCart.setQuantity(item.slug, item.quantity - 1));
         row.querySelector('[data-cart-action="increase"]').addEventListener("click", () => window.AtelierCart.setQuantity(item.slug, item.quantity + 1));
         row.querySelector('[data-cart-action="remove"]').addEventListener("click", () => window.AtelierCart.remove(item.slug));

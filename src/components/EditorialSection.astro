@@ -1,15 +1,20 @@
 ---
+import { getPosts } from "@/lib/wordpress";
+
 interface Article {
   category: string;
   title: string;
   readTime: string;
 }
 
-const ARTICLES: Article[] = [
+const DEFAULT_ARTICLES: Article[] = [
   { category: "Guía", title: "Cómo elegir el manubrio correcto para tu moto", readTime: "4 min de lectura" },
   { category: "Mantenimiento", title: "5 señales de que debes cambiar tu filtro de aire", readTime: "3 min de lectura" },
   { category: "Novedades", title: "Lo nuevo que traemos de la Feria 2 Ruedas", readTime: "5 min de lectura" },
 ];
+
+const wpArticles = await getPosts({ categorySlug: "blog" });
+const articles = wpArticles.length > 0 ? wpArticles : DEFAULT_ARTICLES;
 ---
 
 <section class="mx-auto max-w-screen-xl px-6 py-20">
@@ -18,7 +23,7 @@ const ARTICLES: Article[] = [
     <h2 class="text-2xl md:text-3xl">Consejos y <span class="text-ink">novedades</span></h2>
   </div>
   <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-    {ARTICLES.map((article) => (
+    {articles.map((article) => (
       <article class="overflow-hidden rounded-2xl border border-line bg-base">
         <div class="relative flex aspect-[16/10] items-end bg-[linear-gradient(150deg,#24272e,#14161a)] p-4">
           <span class="rounded-md bg-ink px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-night">

@@ -5,17 +5,19 @@ interface Promo {
   sub: string;
   cta: string;
   href: string;
-  gradient: string;
 }
 
-const PROMOS: Promo[] = [
+interface Props {
+  promos?: Promo[];
+}
+
+const DEFAULT_PROMOS: Promo[] = [
   {
     tag: "Outlet MundiLujos",
     title: "Hasta 40% OFF",
     sub: "Repuestos y accesorios seleccionados. Stock limitado.",
     cta: "Ver ofertas",
     href: "/catalog",
-    gradient: "linear-gradient(120deg,#e12836,#8a1420)",
   },
   {
     tag: "Nueva línea 2026",
@@ -23,17 +25,24 @@ const PROMOS: Promo[] = [
     sub: "Kits recién importados para tu moto.",
     cta: "Explorar LED",
     href: "/catalog?cat=luces",
-    gradient: "linear-gradient(120deg,#0865c5,#1eaeff)",
   },
 ];
+
+/** Paleta de degradados asignada por posición — no viene de WordPress, es parte del estilo. */
+const GRADIENTS = [
+  "linear-gradient(120deg,#e12836,#8a1420)",
+  "linear-gradient(120deg,#0865c5,#1eaeff)",
+];
+
+const { promos = DEFAULT_PROMOS } = Astro.props;
 ---
 
 <section class="mx-auto max-w-screen-xl px-6 pb-5 pt-8">
   <div class="grid gap-4 sm:grid-cols-2">
-    {PROMOS.map((promo) => (
+    {promos.map((promo, i) => (
       <div
         class="relative flex min-h-[230px] flex-col justify-center overflow-hidden rounded-[18px] p-8 text-white"
-        style={`background:${promo.gradient}`}
+        style={`background:${GRADIENTS[i % GRADIENTS.length]}`}
       >
         <span aria-hidden="true" class="pointer-events-none absolute -bottom-8 -right-8 h-52 w-52 rounded-full border border-white/18"></span>
         <p class="font-heading mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-white/85">{promo.tag}</p>
