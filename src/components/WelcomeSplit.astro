@@ -1,0 +1,76 @@
+---
+import { Image } from "astro:assets";
+import fallbackImg from "@/assets/hero.jpg";
+
+interface Props {
+  /** Imagen central. Viene del campo `hero_image` de WordPress cuando está seteado. */
+  imageUrl?: string;
+}
+
+const { imageUrl } = Astro.props;
+
+const WHATSAPP = "https://wa.me/573101234567?text=" + encodeURIComponent("Hola, quiero información de precios mayoristas");
+---
+
+<section class="mx-auto max-w-screen-xl px-6 py-16 lg:py-20">
+  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-8">
+    <!-- Izquierda -->
+    <div class="space-y-4">
+      <h2 class="text-xl md:text-2xl">
+        Bienvenido a <span class="text-ink">MundiLujos</span>
+      </h2>
+      <p class="text-sm leading-relaxed text-faded/70">
+        Somos una importadora de luces, lujos y accesorios para motos con más de 5 años en el mercado
+        colombiano. Trabajamos únicamente con marcas originales y despachamos a todo el país desde
+        nuestro local en Bogotá.
+      </p>
+      <a
+        href="/about"
+        class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[13px] font-medium text-faded transition-colors hover:border-night hover:text-night"
+      >
+        Conócenos →
+      </a>
+    </div>
+
+    <!-- Centro -->
+    <div class="overflow-hidden rounded-2xl bg-paper">
+      {imageUrl ? (
+        <img
+          src={imageUrl}
+          alt="Local MundiLujos en Bogotá"
+          loading="lazy"
+          class="h-full w-full object-cover"
+        />
+      ) : (
+        <Image
+          src={fallbackImg}
+          alt="Local MundiLujos en Bogotá"
+          width={900}
+          height={620}
+          format="webp"
+          loading="lazy"
+          class="h-full w-full object-cover"
+        />
+      )}
+    </div>
+
+    <!-- Derecha -->
+    <div class="space-y-4 lg:text-right">
+      <h2 class="text-xl md:text-2xl">
+        Precios <span class="text-ink">mayoristas</span>
+      </h2>
+      <p class="text-sm leading-relaxed text-faded/70">
+        ¿Tienes taller o almacén? Accede a nuestra lista mayorista y a disponibilidad prioritaria de
+        inventario. Escríbenos y te cotizamos el pedido completo el mismo día.
+      </p>
+      <a
+        href={WHATSAPP}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[13px] font-medium text-faded transition-colors hover:border-night hover:text-night"
+      >
+        Hablar con ventas →
+      </a>
+    </div>
+  </div>
+</section>

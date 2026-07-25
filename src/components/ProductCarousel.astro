@@ -1,0 +1,155 @@
+---
+import ProductImagePlaceholder from "@/components/products/ProductImagePlaceholder.astro";
+import { formatPrice, getDisplayPrice } from "@/data/products.js";
+import type { Product } from "@/data/products.js";
+
+interface Props {
+  products: Product[];
+  eyebrow?: string;
+  heading?: string;
+}
+
+const { products, eyebrow = "Recién llegados", heading = "Productos nuevos" } = Astro.props;
+---
+
+<section class="overflow-hidden bg-paper py-16 lg:py-20" data-carousel>
+  <div class="mx-auto max-w-screen-xl px-6">
+    <div class="mb-10 text-center">
+      <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
+      <h2 class="text-2xl md:text-3xl">{heading}</h2>
+    </div>
+  </div>
+
+  <!-- Carrusel: scroll-snap nativo, sin librerías -->
+  <div
+    class="ml-carousel flex snap-x snap-mandatory gap-5 overflow-x-auto  pb-6"
+    data-carousel-track
+  >
+    {products.map((product) => {
+      const { amount, isFrom } = getDisplayPrice(product);
+      const hasImage = product.images && product.images.length > 0;
+      return (
+        <a
+          href={`/products/${product.slug}`}
+          data-carousel-item
+          class="ml-carousel__item w-56 shrink-0 snap-center"
+        >
+          <div class="overflow-hidden rounded-2xl border border-line bg-base">
+            <div class="aspect-square">
+              {hasImage ? (
+                <img
+                  src={product.images[0]}
+                  alt={product.name}
+                  loading="lazy"
+                  class="h-full w-full object-cover"
+                />
+              ) : (
+                <ProductImagePlaceholder name={product.name} badge={product.badge} />
+              )}
+            </div>
+            <div class="p-4 text-center">
+              <p class="mb-1 text-[11px] font-semibold uppercase tracking-[0.05em] text-faded/40">
+                {product.category}
+              </p>
+              <h3 class="font-heading text-[15px] leading-tight">{product.name}</h3>
+              <p class="font-heading mt-2 text-lg font-bold">
+                {isFrom && <span class="mr-1 text-xs font-normal text-faded/50">Desde</span>}
+                {formatPrice(amount)}
+              </p>
+            </div>
+          </div>
+        </a>
+      );
+    })}
+  </div>
+
+  <div class="mt-4 text-center">
+    <a
+      href="/catalog"
+      class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[13px] font-medium text-faded transition-colors hover:border-night hover:text-night"
+    >
+      Ver catálogo completo →
+    </a>
+  </div>
+</section>
+
+<style>
+  .ml-carousel {
+    scrollbar-width: none;
+  }
+  .ml-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ml-carousel__item {
+    opacity: 0.5;
+    transform: scale(0.9);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  .ml-carousel__item.is-center {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Sin JS o con "menos movimiento", todas las tarjetas se ven por igual. */
+  @media (prefers-reduced-motion: reduce) {
+    .ml-carousel__item {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const track = document.querySelector("[data-carousel-track]");
+    if (!track) return;
+
+    const items = Array.from(track.querySelectorAll("[data-carousel-item]"));
+    if (!items.length) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
+      items.forEach((item) => item.classList.add("is-center"));
+      return;
+    }
+
+    let ticking = false;
+    let current = -1;
+
+    function mark() {
+      ticking = false;
+      const middle = track.scrollLeft + track.clientWidth / 2;
+      let best = 0;
+      let bestDistance = Infinity;
+
+      items.forEach((item, i) => {
+        const center = item.offsetLeft + item.offsetWidth / 2;
+        const distance = Math.abs(center - middle);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = i;
+        }
+      });
+
+      if (best === current) return;
+      if (current > -1) items[current].classList.remove("is-center");
+      items[best].classList.add("is-center");
+      current = best;
+    }
+
+    track.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(mark);
+      },
+      { passive: true }
+    );
+
+    mark();
+  })();
+</script>

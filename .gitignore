@@ -20,6 +20,9 @@ dist-ssr
 .env.*
 !.env.example
 
+# Contains local MCP server credentials (e.g. WordPress application passwords)
+.mcp.json
+
 # Wrangler / Cloudflare
 .wrangler/
 .dev.vars

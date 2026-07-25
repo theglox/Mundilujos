@@ -1,0 +1,68 @@
+{
+  "hero_eyebrow": "Importadora · Bogotá · +5 años",
+  "hero_heading": "",
+  "hero_body": "Luces LED, repuestos, lujos y accesorios de las mejores marcas. Venta al por mayor y al detal con envíos a todo el país.",
+  "hero_cta_label": "Ver catálogo",
+  "hero_cta_url": "/catalog",
+  "hero_secondary_cta_label": "Explorar marcas",
+  "hero_secondary_cta_url": "/#marcas-destacadas",
+  "hero_image": "",
+
+  "trust_item_1": "Venta mayorista y al detal",
+  "trust_item_2": "Envíos a todo el país",
+  "trust_item_3": "Marcas 100% originales",
+  "trust_item_4": "Local físico en Bogotá",
+
+  "promo_1": {
+    "tag": "Oferta",
+    "title": "Kits LED desde $89.900",
+    "subtitle": "H4, H11 y más. Stock disponible para entrega inmediata.",
+    "cta_label": "Ver luces",
+    "cta_url": "/catalog?cat=luces"
+  },
+  "promo_2": {
+    "tag": "Nuevo",
+    "title": "Línea Rizoma 2025",
+    "subtitle": "Espejos y accesorios de diseño italiano. Llegan esta semana.",
+    "cta_label": "Ver novedades",
+    "cta_url": "/catalog?cat=lujos"
+  },
+
+  "event_1": {
+    "day": "12",
+    "month": "AGO",
+    "tag": "Feria",
+    "name": "Expo 2 Ruedas Colombia",
+    "place": "Corferias · Bogotá — Pabellón 3, stand C-14"
+  },
+  "event_2": {
+    "day": "20",
+    "month": "SEP",
+    "tag": "Feria",
+    "name": "Feria de la Moto Medellín",
+    "place": "Plaza Mayor · Medellín — 3 días de ofertas"
+  },
+  "event_3": {
+    "day": "05",
+    "month": "OCT",
+    "tag": "Evento",
+    "name": "Ruta MundiLujos MotoTour",
+    "place": "Bogotá → Villeta — cupos limitados"
+  },
+
+  "job_1": {
+    "role": "Asesor comercial",
+    "type": "Tiempo completo",
+    "description": "Atención al cliente en el local y gestión de pedidos mayoristas. Experiencia en ventas de repuestos o motos."
+  },
+  "job_2": {
+    "role": "Auxiliar de bodega",
+    "type": "Tiempo completo",
+    "description": "Recepción, organización y despacho de mercancía. Disponibilidad para horario rotativo."
+  },
+  "job_3": {
+    "role": "Community Manager",
+    "type": "Medio tiempo",
+    "description": "Manejo de redes sociales, creación de contenido y campañas digitales para el sector moto."
+  }
+}

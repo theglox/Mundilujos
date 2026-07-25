@@ -1,6 +1,5 @@
 ---
-import { Picture } from "astro:assets";
-import heroImg from "@/assets/hero.jpg";
+import MotoSequence from "@/components/moto/MotoSequence.astro";
 
 interface Props {
   eyebrow?: string;
@@ -12,6 +11,7 @@ interface Props {
   secondaryCtaLabel?: string;
   secondaryCtaUrl?: string;
   trustItems?: string[];
+  /** Sin uso en el hero de despiece; lo consume WelcomeSplit como imagen central. */
   imageUrl?: string;
 }
 
@@ -29,81 +29,152 @@ const {
     "Marcas 100% originales",
     "Local físico en Bogotá",
   ],
-  imageUrl,
 } = Astro.props;
+
+const PARTS = [
+  { n: "01", label: "Luces LED", href: "/catalog?cat=luces" },
+  { n: "02", label: "Repuestos", href: "/catalog?cat=repuestos" },
+  { n: "03", label: "Lujos", href: "/catalog?cat=lujos" },
+  { n: "04", label: "Accesorios", href: "/catalog?cat=accesorios" },
+];
 ---
 
-<section class="relative overflow-hidden bg-night text-white">
-  <div class="absolute inset-0">
-    {imageUrl ? (
-      <img
-        src={imageUrl}
-        alt="Tienda MundiLujos — accesorios y lujos para motos"
-        class="h-full w-full object-cover object-[center_30%] md:object-center"
-      />
-    ) : (
-      <Picture
-        src={heroImg}
-        alt="Tienda MundiLujos — accesorios y lujos para motos"
-        width={1600}
-        height={1280}
-        format="webp"
-        loading="eager"
-        decoding="sync"
-        class="h-full w-full object-cover object-[center_30%] md:object-center"
-      />
-    )}
+<section class="relative bg-base lg:min-h-[165vh]" data-hero-explode>
+  <div class="lg:sticky lg:top-0 lg:flex lg:min-h-screen lg:items-center">
+    <!-- Banda roja: empieza en scaleY(0) desde arriba y se despliega al hacer scroll -->
     <div
       aria-hidden="true"
-      class="absolute inset-0"
-      style="background: linear-gradient(90deg, #14161a 0%, rgba(20,22,26,0.92) 34%, rgba(20,22,26,0.4) 62%, rgba(20,22,26,0.1) 100%)"
+      data-red-band
+      class="absolute inset-y-0 left-1/2 w-[78%] -translate-x-1/2 bg-accent sm:w-[46%] lg:w-[34%]"
+      style="transform-origin:top center; transform:scaleY(0); box-shadow:0 0 80px 20px rgba(225,40,54,0.35),0 0 200px 60px rgba(225,40,54,0.18);"
     >
     </div>
-  </div>
 
-  <div class="relative mx-auto flex min-h-[420px] max-w-screen-xl flex-col justify-center px-6 py-14 md:min-h-[560px]">
-    <div class="max-w-[600px] space-y-5">
-      <p class="font-mono flex items-center gap-3 text-[11px] uppercase tracking-[0.3em] text-ink">
-        <span class="inline-block h-px w-8 bg-accent"></span>
-        {eyebrow}
-      </p>
-      {heading ? (
-        <h1 class="font-heading text-balance text-[clamp(38px,6.5vw,82px)] font-bold italic leading-[0.95]">
-          {heading}
-        </h1>
-      ) : (
-        <h1 class="font-heading text-balance text-[clamp(38px,6.5vw,82px)] font-bold italic leading-[0.95]">
-          Todo para tu<br /><span class="text-ink">moto</span>, en un<br />solo lugar.
-        </h1>
-      )}
-      <p class="max-w-[44ch] text-pretty leading-relaxed text-white/72">
-        {body}
-      </p>
-      <div class="flex flex-wrap items-center gap-3.5 pt-2">
-        <a
-          href={ctaUrl}
-          class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-accent px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-[#b72d40]"
-        >
-          {ctaLabel}
-          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
-        </a>
-        <a
-          href={secondaryCtaUrl}
-          class="font-heading rounded-[10px] border border-white/20 bg-white/[0.08] px-6.5 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-white/[0.14]"
-        >
-          {secondaryCtaLabel}
-        </a>
+    <div class="relative mx-auto w-full max-w-screen-xl px-6 py-14">
+      <div class="grid items-center gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-x-8">
+        <!-- Columna izquierda -->
+        <div class="order-1 space-y-5 text-center lg:text-left">
+          <p class="font-mono flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white lg:justify-start lg:text-accent">
+            <span class="hidden h-px w-8 bg-accent lg:inline-block"></span>
+            {eyebrow}
+          </p>
+          {heading ? (
+            <h1 class="font-heading text-balance text-[clamp(34px,5vw,60px)] leading-[0.95]">{heading}</h1>
+          ) : (
+            <h1 class="font-heading text-balance text-[clamp(34px,5vw,60px)] leading-[0.95]">
+              Todo para tu<br /><span class="text-ink">moto</span>, en un<br />solo lugar.
+            </h1>
+          )}
+          <p class="mx-auto max-w-[42ch] text-pretty leading-relaxed text-faded/70 lg:mx-0">
+            {body}
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3.5 pt-1 lg:justify-start">
+            <a
+              href={ctaUrl}
+              class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-night px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-accent"
+            >
+              {ctaLabel}
+              <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+            </a>
+            <a
+              href={secondaryCtaUrl}
+              class="font-heading rounded-[10px] border border-line px-6.5 py-4 text-[15px] font-bold italic text-faded transition-colors hover:border-night hover:text-night"
+            >
+              {secondaryCtaLabel}
+            </a>
+          </div>
+        </div>
+
+        <!-- Centro: secuencia de imágenes con crossfade por scroll -->
+        <div class="order-2">
+          <MotoSequence />
+        </div>
+
+        <!-- Columna derecha: las piezas -->
+        <div class="order-3 lg:pl-2">
+          <p class="mb-4 text-center text-[11px] font-semibold uppercase tracking-[0.18em] text-faded/50 lg:text-left">
+            Cada pieza, una categoría
+          </p>
+          <ul class="mx-auto flex max-w-sm flex-col gap-2 lg:mx-0">
+            {PARTS.map((part) => (
+              <li>
+                <a
+                  href={part.href}
+                  class="group flex items-center gap-3 rounded-[10px] border border-line bg-base/80 px-4 py-3 backdrop-blur-sm transition-colors hover:border-night"
+                >
+                  <span class="font-mono text-[11px] font-bold text-accent">{part.n}</span>
+                  <span class="font-heading flex-1 text-[15px] italic">{part.label}</span>
+                  <span aria-hidden="true" class="text-faded/40 transition-transform group-hover:translate-x-0.5">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="relative border-t border-white/10 bg-black/35">
-    <div class="mx-auto flex max-w-screen-xl flex-wrap justify-between gap-7 px-6 py-4">
+  <!-- Franja de confianza -->
+  <!-- <div class="relative border-y border-line bg-paper">
+    <div class="mx-auto flex max-w-screen-xl flex-wrap justify-between gap-x-7 gap-y-2 px-6 py-4">
       {trustItems.map((item) => (
-        <div class="flex items-center gap-2.5 text-[13px] text-white/82">
-          <span class="text-ink">▸</span>{item}
+        <div class="flex items-center gap-2.5 text-[13px] text-faded/75">
+          <span class="text-accent">▸</span>{item}
         </div>
       ))}
     </div>
-  </div>
+  </div> -->
 </section>
+
+<script is:inline>
+  (() => {
+    const band = document.querySelector("[data-red-band]");
+    const section = document.querySelector("[data-hero-explode]");
+    if (!band || !section) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      band.style.transform = "scaleY(1)";
+      return;
+    }
+
+    let ticking = false;
+    let last = -1;
+
+    function apply() {
+      ticking = false;
+      const rect = section.getBoundingClientRect();
+      const viewport = window.innerHeight || 1;
+      const span = rect.height > viewport ? rect.height - viewport : rect.height * 0.8;
+      const progress = Math.min(Math.max(-rect.top / Math.max(span, 1), 0), 1);
+
+      if (Math.abs(progress - last) < 0.003) return;
+      last = progress;
+      band.style.transform = `scaleY(${progress.toFixed(3)})`;
+    }
+
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(apply);
+    }
+
+    let attached = false;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting === attached) return;
+        attached = entry.isIntersecting;
+        if (attached) {
+          window.addEventListener("scroll", onScroll, { passive: true });
+          window.addEventListener("resize", onScroll, { passive: true });
+          apply();
+        } else {
+          window.removeEventListener("scroll", onScroll);
+          window.removeEventListener("resize", onScroll);
+        }
+      },
+      { rootMargin: "200px 0px" }
+    );
+
+    observer.observe(section);
+  })();
+</script>

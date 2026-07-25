@@ -1,0 +1,62 @@
+---
+import { Image } from "astro:assets";
+import tile1 from "@/assets/hero1.jpg";
+import tile2 from "@/assets/hero.jpg";
+import tile3 from "@/assets/hero3.jpg";
+
+/**
+ * Franja de tiles con el central destacado en marco rojo (patrón de la referencia).
+ * Renderiza tantas tiles como imágenes reciba y destaca la del medio, así que
+ * escala a 5 en cuanto haya más fotos, sin tocar el componente.
+ */
+const TILES = [
+  { img: tile1, alt: "Vitrina de accesorios MundiLujos" },
+  { img: tile2, alt: "Local MundiLujos en el C.C. Moto Plaza" },
+  { img: tile3, alt: "Repuestos y lujos para moto" },
+];
+
+const middle = Math.floor(TILES.length / 2);
+---
+
+<section class="bg-night">
+  <div class="grid grid-cols-1 sm:grid-cols-3">
+    {TILES.map((tile, i) => (
+      <a
+        href="/#visita"
+        class:list={[
+          "group relative block overflow-hidden",
+          i === middle ? "z-10 sm:scale-105 sm:shadow-2xl" : "",
+        ]}
+      >
+        <div class:list={["aspect-[4/3] w-full", i === middle && "ring-4 ring-accent"]}>
+          <Image
+            src={tile.img}
+            alt={tile.alt}
+            width={640}
+            height={480}
+            format="webp"
+            loading="lazy"
+            class:list={[
+              "h-full w-full object-cover transition-all duration-500",
+              i === middle
+                ? "opacity-100"
+                : "opacity-45 grayscale group-hover:opacity-80 group-hover:grayscale-0",
+            ]}
+          />
+        </div>
+
+        <span class="font-mono absolute left-4 top-4 text-[11px] font-bold text-white/70">
+          0{i + 1}
+        </span>
+
+        {i === middle && (
+          <span class="absolute inset-0 flex items-center justify-center">
+            <span class="font-heading rounded-[10px] bg-night/80 px-6 py-3 text-[13px] font-bold italic text-white backdrop-blur-sm">
+              Visita el local →
+            </span>
+          </span>
+        )}
+      </a>
+    ))}
+  </div>
+</section>

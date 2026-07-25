@@ -1,0 +1,269 @@
+---
+import { Image } from "astro:assets";
+import motor1 from "@/assets/motor/motor.png";
+import motor2 from "@/assets/motor/motor2.png";
+import localPhoto from "@/assets/hero1.jpg";
+
+// Colores de las 3 franjas por categoría — se alternan rojo/azul
+const SLASH_COLORS = [
+  ["#E12836", "#1eaeff", "#E12836"],  // 01: rojo · azul · rojo
+  ["#1eaeff", "#E12836", "#1eaeff"],  // 02: azul · rojo · azul
+  ["#E12836", "#1eaeff", "#E12836"],  // 03
+  ["#1eaeff", "#E12836", "#1eaeff"],  // 04
+];
+
+const CATEGORIES = [
+  {
+    n: "01",
+    label: "Luces LED",
+    description: "Kits H4, barras y luces auxiliares de alto brillo y bajo consumo. Instalación sencilla y garantía real de 6 meses.",
+    href: "/catalog?cat=luces",
+    image: motor2,
+    tag: "Alta visibilidad",
+  },
+  {
+    n: "02",
+    label: "Repuestos",
+    description: "Manubrios, filtros, guayas y frenos de las marcas que sí duran: ProTaper, Brembo y K&N, todas originales.",
+    href: "/catalog?cat=repuestos",
+    image: motor1,
+    tag: "Piezas originales",
+  },
+  {
+    n: "03",
+    label: "Lujos",
+    description: "Exhaustos deportivos, palancas rebatibles y piezas de acabado para que tu moto no se parezca a ninguna otra.",
+    href: "/catalog?cat=lujos",
+    image: motor2,
+    tag: "Estilo y potencia",
+  },
+  {
+    n: "04",
+    label: "Accesorios",
+    description: "Espejos, cubre manos, extensores de placa y kits reflectivos. Lo que le falta a tu moto para el día a día.",
+    href: "/catalog?cat=accesorios",
+    image: motor1,
+    tag: "Para el día a día",
+  },
+];
+---
+
+<section class="relative overflow-hidden bg-night py-20 text-white" data-catshow>
+  <div class="mx-auto max-w-screen-xl px-6">
+    <div class="grid gap-12 lg:grid-cols-[380px_1fr] lg:items-center lg:gap-0">
+
+      <!-- ── IZQUIERDA: texto + navegación ── -->
+      <div class="relative z-10 flex flex-col gap-7">
+        <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-accent/80">
+          Compra por categoría
+        </p>
+
+        <div class="min-h-[200px]" data-text-wrap>
+          {CATEGORIES.map((cat, i) => (
+            <div data-text-panel={i} class="cat-panel space-y-4" style={i !== 0 ? "display:none" : ""}>
+              <div class="flex items-center gap-3">
+                <span class="font-mono text-[10px] font-bold text-ink">{cat.n}</span>
+                <span class="h-px max-w-[28px] flex-1 bg-white/20"></span>
+                <span class="font-mono text-[10px] uppercase tracking-widest text-white/40">{cat.tag}</span>
+              </div>
+              <h2 class="font-heading text-[clamp(30px,4vw,52px)] leading-[0.93] text-white">
+                {cat.label}
+              </h2>
+              <p class="max-w-[36ch] text-[15px] leading-relaxed text-white/60">
+                {cat.description}
+              </p>
+              <a
+                href={cat.href}
+                class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-white/10 px-7 py-3.5 text-[14px] font-bold italic text-white backdrop-blur-sm transition-colors hover:bg-accent"
+              >
+                Ver productos
+                <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            </div>
+          ))}
+        </div>
+
+        <!-- Tabs -->
+        <div class="border-t border-white/10 pt-5">
+          <div class="flex">
+            {CATEGORIES.map((cat, i) => (
+              <button type="button" data-tab={i} class="cat-tab group relative flex-1 pb-3 pt-1 text-left" aria-label={`Ver ${cat.label}`}>
+                <span class="font-mono block text-[9px] text-white/25 transition-colors group-hover:text-white/60" data-tab-n>{cat.n}</span>
+                <span class="font-heading block text-[12px] font-bold italic text-white/35 transition-colors group-hover:text-white" data-tab-label>{cat.label}</span>
+                <span class="cat-tab-line absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-accent transition-transform"></span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Flechas -->
+        <div class="flex items-center gap-3">
+          <button type="button" data-prev aria-label="Anterior"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/50 transition-colors hover:border-accent hover:text-accent">‹</button>
+          <button type="button" data-next aria-label="Siguiente"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white/50 transition-colors hover:border-accent hover:text-accent">›</button>
+          <span class="font-mono ml-1 text-[11px] text-white/25" data-counter>01 / 04</span>
+        </div>
+      </div>
+
+      <!-- ── DERECHA: tres franjas /// + foto del local + moto ── -->
+      <div class="relative min-h-[280px] lg:min-h-[400px]">
+
+        <!--
+          Tres franjas con skewX: la diagonal viene del borde del div,
+          no de clip-path, así no hay negro "perdido" dentro de cada celda.
+          La imagen interior se contra-sesga para verse recta.
+        -->
+        <div
+          class="absolute inset-y-[8%] left-[5%] right-0 flex items-stretch gap-3 lg:gap-4"
+          data-slashes
+        >
+          {[0, 1, 2].map((si) => (
+            <div
+              class="relative overflow-hidden"
+              style={`flex:${si === 1 ? '0.8' : '0.65'};transform:skewX(-16deg);`}
+            >
+              <!-- Foto del local (contra-sesgada para verse recta) -->
+              <Image
+                src={localPhoto}
+                alt=""
+                aria-hidden="true"
+                widths={[400]}
+                sizes="20vw"
+                class="absolute h-full w-full object-cover object-center"
+                style="inset:-5% -12%;width:124%;transform:skewX(16deg);"
+                loading="lazy"
+              />
+              <!-- Capa de color -->
+              <div
+                data-slash-color={si}
+                class="absolute inset-0"
+                style={`background:${SLASH_COLORS[0][si]};opacity:0.65;transition:background 0.55s ease;`}
+              ></div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Número grande decorativo -->
+        <div
+          aria-hidden="true"
+          class="absolute bottom-2 right-4 select-none font-heading text-[72px] font-bold italic leading-none text-white/[0.05]"
+          data-big-n
+        >01</div>
+
+        <!-- Imágenes de producto — flotan encima de las franjas -->
+        <div class="relative z-10 flex h-full items-center justify-center" data-img-wrap>
+          {CATEGORIES.map((cat, i) => (
+            <div
+              data-img-panel={i}
+              class="cat-img-panel w-[92%]"
+              style={i !== 0 ? "opacity:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;" : "display:flex;align-items:center;justify-content:center;"}
+            >
+              <Image
+                src={cat.image}
+                alt={cat.label}
+                widths={[480, 800]}
+                sizes="(max-width:1024px) 85vw, 48vw"
+                class="w-full object-contain drop-shadow-[0_28px_56px_rgba(0,0,0,0.75)]"
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+            </div>
+          ))}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @keyframes cat-text-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes cat-img-in {
+    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+    to   { opacity: 1; transform: translateY(0)    scale(1); }
+  }
+  .cat-panel.is-entering     { animation: cat-text-in 0.42s cubic-bezier(0.22,1,0.36,1) both; }
+  .cat-img-panel.is-entering { animation: cat-img-in  0.50s cubic-bezier(0.22,1,0.36,1) both; }
+  .cat-tab.is-active .cat-tab-line    { transform: scaleX(1); }
+  .cat-tab.is-active [data-tab-n]     { color: rgba(255,255,255,0.7); }
+  .cat-tab.is-active [data-tab-label] { color: #fff; }
+</style>
+
+<script is:inline define:vars={{ total: CATEGORIES.length, SLASH_COLORS }}>
+  (() => {
+    const root       = document.querySelector("[data-catshow]");
+    if (!root) return;
+
+    const textPanels   = root.querySelectorAll("[data-text-panel]");
+    const imgPanels    = root.querySelectorAll("[data-img-panel]");
+    const tabs         = root.querySelectorAll("[data-tab]");
+    const slashColors  = root.querySelectorAll("[data-slash-color]");
+    const counter      = root.querySelector("[data-counter]");
+    const bigN         = root.querySelector("[data-big-n]");
+
+    let current = 0, busy = false;
+    const pad = (n) => String(n + 1).padStart(2, "0");
+
+    function setTabs(idx) {
+      tabs.forEach((t, i) => t.classList.toggle("is-active", i === idx));
+    }
+
+    function updateSlashes(idx) {
+      slashColors.forEach((el, si) => {
+        el.style.background = SLASH_COLORS[idx][si];
+      });
+    }
+
+    function show(next) {
+      if (busy || next === current) return;
+      busy = true;
+
+      const outText = textPanels[current];
+      const outImg  = imgPanels[current];
+      const inText  = textPanels[next];
+      const inImg   = imgPanels[next];
+
+      // Salida
+      outText.style.transition = "opacity 180ms,transform 180ms";
+      outText.style.opacity = "0";
+      outText.style.transform = "translateY(-8px)";
+      outImg.style.transition = "opacity 180ms,transform 180ms";
+      outImg.style.opacity = "0";
+      outImg.style.transform = "translateY(-10px) scale(0.97)";
+
+      // Franjas cambian de color simultáneamente
+      updateSlashes(next);
+
+      setTimeout(() => {
+        outText.style.cssText = "display:none";
+        outImg.style.cssText = "opacity:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;";
+
+        current = next;
+
+        inText.style.display = "";
+        inText.classList.remove("is-entering");
+        void inText.offsetWidth;
+        inText.classList.add("is-entering");
+
+        inImg.style.cssText = "display:flex;align-items:center;justify-content:center;";
+        inImg.classList.remove("is-entering");
+        void inImg.offsetWidth;
+        inImg.classList.add("is-entering");
+
+        setTabs(current);
+        if (counter) counter.textContent = `${pad(current)} / ${pad(total - 1)}`;
+        if (bigN)    bigN.textContent = pad(current);
+
+        setTimeout(() => { busy = false; }, 520);
+      }, 200);
+    }
+
+    setTabs(0);
+    tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
+    root.querySelector("[data-prev]").addEventListener("click", () => show((current - 1 + total) % total));
+    root.querySelector("[data-next]").addEventListener("click", () => show((current + 1) % total));
+  })();
+</script>

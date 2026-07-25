@@ -1,0 +1,77 @@
+---
+import { Image } from "astro:assets";
+import heroImg from "@/assets/hero.jpg";
+
+interface Props {
+  heading?: string;
+  body?: string;
+  ctaLabel?: string;
+  ctaUrl?: string;
+}
+
+const {
+  heading = "Repuestos y lujos\npara tu moto",
+  body = "Más de 5 años importando las mejores marcas directamente para talleres y motociclistas en Colombia.",
+  ctaLabel = "Ver catálogo",
+  ctaUrl = "/catalog",
+} = Astro.props;
+---
+
+<section class="relative min-h-[88vh] overflow-hidden bg-night">
+  <!-- Foto de fondo -->
+  <Image
+    src={heroImg}
+    alt=""
+    aria-hidden="true"
+    widths={[800, 1280, 1920]}
+    sizes="100vw"
+    class="absolute inset-0 h-full w-full object-cover object-center"
+    loading="lazy"
+  />
+
+  <!-- Fade oscuro: capa inferior (de negro arriba a transparente al centro) -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0"
+    style="background: linear-gradient(to bottom, #14161a 0%, transparent 42%, transparent 58%, #14161a 100%);"
+  ></div>
+
+  <!-- Fade lateral izquierdo para que el texto sea legible -->
+  <div
+    aria-hidden="true"
+    class="absolute inset-0"
+    style="background: linear-gradient(to right, #14161acc 0%, #14161a88 38%, transparent 70%);"
+  ></div>
+
+  <!-- Contenido -->
+  <div class="relative mx-auto flex min-h-[88vh] max-w-screen-xl items-end px-6 pb-20 pt-32">
+    <div class="max-w-[520px] space-y-6">
+      <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-accent">
+        MundiLujos · Bogotá
+      </p>
+      <h2 class="font-heading text-balance text-[clamp(36px,5.5vw,68px)] leading-[0.93] text-white">
+        {heading.split("\n").map((line, i) => (
+          <>{i > 0 && <br />}{line}</>
+        ))}
+      </h2>
+      <p class="max-w-[38ch] text-[15px] leading-relaxed text-white/65">
+        {body}
+      </p>
+      <div class="flex flex-wrap gap-3 pt-1">
+        <a
+          href={ctaUrl}
+          class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-accent px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-red-700"
+        >
+          {ctaLabel}
+          <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
+        </a>
+        <a
+          href="/#visita"
+          class="font-heading inline-flex items-center gap-2 rounded-[10px] border border-white/20 px-6 py-4 text-[15px] font-bold italic text-white/80 backdrop-blur-sm transition-colors hover:border-white/50 hover:text-white"
+        >
+          Visítanos
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

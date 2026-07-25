@@ -237,6 +237,17 @@
   font-family: var(--font-sans);
 }
 
+/*
+ * Secciones bajo el pliegue: el navegador se salta su render (layout, paint) hasta
+ * que están cerca del viewport. `contain-intrinsic-size` reserva el alto estimado
+ * para que la barra de scroll no salte. No se aplica a secciones con ancla (#visita,
+ * #trabaja-con-nosotros) para no interferir con la navegación por fragmento.
+ */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 640px;
+}
+
 @keyframes atelier-fade-in {
   from {
     opacity: 0;

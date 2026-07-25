@@ -1,0 +1,278 @@
+---
+/**
+ * MotoExploded — despiece vectorial de una moto, dibujado a mano en SVG inline.
+ *
+ * Va inline a propósito: cero requests, cero decode de imagen, escala perfecto y
+ * pesa una fracción de lo que pesaría un PNG/render equivalente.
+ *
+ * Cada pieza es un <g class="part"> con su vector de separación en --dx/--dy.
+ * Un único custom property `--explode` (0 → armada, 1 → despiece completo) en el
+ * <svg> raíz mueve las 12 piezas: quien anima solo escribe UNA propiedad, en UN
+ * elemento, por frame. El componente no anima por sí solo — Hero.astro es quien
+ * conduce `--explode` según el scroll.
+ *
+ * Las piezas que corresponden a una categoría real de la tienda llevan un callout
+ * numerado que es un enlace de verdad al catálogo filtrado.
+ */
+
+interface Props {
+  /** Clase extra para el <svg> (tamaño/posicionamiento desde el padre). */
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+
+const CALLOUTS = [
+  { n: "01", label: "Luces LED", href: "/catalog?cat=luces" },
+  { n: "02", label: "Repuestos", href: "/catalog?cat=repuestos" },
+  { n: "03", label: "Lujos", href: "/catalog?cat=lujos" },
+  { n: "04", label: "Accesorios", href: "/catalog?cat=accesorios" },
+];
+---
+
+<svg
+  class:list={["moto", className]}
+  viewBox="-80 -120 1160 800"
+  role="img"
+  aria-label="Despiece de una moto: cada pieza corresponde a una categoría de productos MundiLujos"
+  data-moto
+>
+  <defs>
+    <!-- Rueda reutilizable, centrada en el origen -->
+    <g id="ml-wheel">
+      <circle r="126" fill="none" stroke="#14161a" stroke-width="28"></circle>
+      <circle r="133" fill="none" stroke="#2a2f38" stroke-width="12" stroke-dasharray="6 16"></circle>
+      <circle r="99" fill="#f4f2ee"></circle>
+      <circle r="94" fill="none" stroke="#c9a341" stroke-width="10"></circle>
+      <g stroke="#c9a341" stroke-width="14" stroke-linecap="round">
+        <line y1="-24" y2="-88"></line>
+        <line y1="-24" y2="-88" transform="rotate(72)"></line>
+        <line y1="-24" y2="-88" transform="rotate(144)"></line>
+        <line y1="-24" y2="-88" transform="rotate(216)"></line>
+        <line y1="-24" y2="-88" transform="rotate(288)"></line>
+      </g>
+      <circle r="62" fill="none" stroke="#14161a" stroke-width="4" opacity="0.28"></circle>
+      <circle r="26" fill="#c9a341" stroke="#14161a" stroke-width="4"></circle>
+      <circle r="9" fill="#14161a"></circle>
+    </g>
+  </defs>
+
+  <!-- Sombra de piso (no es una pieza: no se mueve) -->
+  <ellipse cx="490" cy="566" rx="360" ry="22" fill="#14161a" opacity="0.07"></ellipse>
+
+  <!-- ── Ruedas ─────────────────────────────────────────────── -->
+  <g class="part" style="--dx:-150px; --dy:92px">
+    <use href="#ml-wheel" transform="translate(215 405)"></use>
+  </g>
+  <g class="part" style="--dx:175px; --dy:92px">
+    <use href="#ml-wheel" transform="translate(760 405)"></use>
+  </g>
+
+  <!-- ── Exhosto ────────────────────────────────────────────── -->
+  <g class="part" style="--dx:130px; --dy:165px">
+    <path
+      d="M424 438 Q378 486 452 498 L640 488 Q702 482 714 452"
+      fill="none"
+      stroke="#b9bcc0"
+      stroke-width="18"
+      stroke-linecap="round"
+    ></path>
+    <path
+      d="M700 466 L774 438 Q792 430 792 412 L708 442 Z"
+      fill="#e4e2dd"
+      stroke="#14161a"
+      stroke-width="5"
+      stroke-linejoin="round"
+    ></path>
+    <g class="callout">
+      <line x1="690" y1="496" x2="716" y2="470" stroke="#14161a" stroke-width="2" opacity="0.5"></line>
+      <a href={CALLOUTS[2].href}>
+        <circle cx="666" cy="514" r="19" fill="#E12836"></circle>
+        <text class="callout-n" x="666" y="521">{CALLOUTS[2].n}</text>
+        <text class="callout-label" x="692" y="520">{CALLOUTS[2].label}</text>
+      </a>
+    </g>
+  </g>
+
+  <!-- ── Chasis (pieza ancla: no se separa) ─────────────────── -->
+  <g class="part" style="--dx:0px; --dy:0px">
+    <g fill="none" stroke="#14161a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M306 250 L556 300 L730 290"></path>
+      <path d="M306 266 L392 424 L556 414"></path>
+      <path d="M556 300 L556 414"></path>
+      <path d="M560 410 L756 405"></path>
+    </g>
+  </g>
+
+  <!-- ── Motor ──────────────────────────────────────────────── -->
+  <g class="part" style="--dx:-40px; --dy:235px">
+    <rect x="404" y="322" width="150" height="104" rx="12" fill="#e4e2dd" stroke="#14161a" stroke-width="6"></rect>
+    <g stroke="#14161a" stroke-width="5" stroke-linecap="round" opacity="0.85">
+      <line x1="418" y1="344" x2="540" y2="344"></line>
+      <line x1="418" y1="362" x2="540" y2="362"></line>
+      <line x1="418" y1="380" x2="540" y2="380"></line>
+    </g>
+    <path
+      d="M404 414 Q404 462 452 468 L520 468 Q556 462 554 420 Z"
+      fill="#d8d5cf"
+      stroke="#14161a"
+      stroke-width="6"
+      stroke-linejoin="round"
+    ></path>
+    <circle cx="478" cy="438" r="20" fill="none" stroke="#14161a" stroke-width="5"></circle>
+    <g class="callout">
+      <line x1="404" y1="404" x2="376" y2="404" stroke="#14161a" stroke-width="2" opacity="0.5"></line>
+      <a href={CALLOUTS[1].href}>
+        <circle cx="352" cy="404" r="19" fill="#1eaeff"></circle>
+        <text class="callout-n" x="352" y="411">{CALLOUTS[1].n}</text>
+        <text class="callout-label callout-label--end" x="326" y="410">{CALLOUTS[1].label}</text>
+      </a>
+    </g>
+  </g>
+
+  <!-- ── Amortiguador trasero ───────────────────────────────── -->
+  <g class="part" style="--dx:240px; --dy:-140px">
+    <line x1="616" y1="306" x2="702" y2="396" stroke="#14161a" stroke-width="12" stroke-linecap="round"></line>
+    <line x1="630" y1="322" x2="676" y2="370" stroke="#E12836" stroke-width="22" stroke-linecap="round"></line>
+  </g>
+
+  <!-- ── Horquilla delantera ────────────────────────────────── -->
+  <g class="part" style="--dx:-135px; --dy:-60px">
+    <line x1="296" y1="230" x2="215" y2="405" stroke="#14161a" stroke-width="17" stroke-linecap="round"></line>
+    <line x1="262" y1="304" x2="215" y2="405" stroke="#8d9299" stroke-width="10" stroke-linecap="round"></line>
+    <rect
+      x="272"
+      y="222"
+      width="56"
+      height="20"
+      rx="7"
+      transform="rotate(24 300 232)"
+      fill="#e4e2dd"
+      stroke="#14161a"
+      stroke-width="5"
+    ></rect>
+  </g>
+
+  <!-- ── Tanque ─────────────────────────────────────────────── -->
+  <g class="part" style="--dx:-20px; --dy:-230px">
+    <path
+      d="M336 268 Q352 224 424 216 L536 224 Q568 232 560 262 Q548 290 470 292 L372 290 Q340 288 336 268 Z"
+      fill="#f7f6f3"
+      stroke="#14161a"
+      stroke-width="6"
+      stroke-linejoin="round"
+    ></path>
+    <path d="M424 217 L536 225 Q566 232 559 258 L442 249 Z" fill="#E12836"></path>
+    <path d="M424 217 L442 249 L404 246 Z" fill="#1eaeff"></path>
+  </g>
+
+  <!-- ── Sillín ─────────────────────────────────────────────── -->
+  <g class="part" style="--dx:130px; --dy:-240px">
+    <path
+      d="M566 270 L700 258 Q744 254 750 276 Q744 290 700 290 L578 290 Q562 286 566 270 Z"
+      fill="#1c1f25"
+      stroke="#14161a"
+      stroke-width="5"
+      stroke-linejoin="round"
+    ></path>
+    <path d="M702 258 Q744 254 750 276 L708 277 Z" fill="#E12836"></path>
+  </g>
+
+  <!-- ── Manubrio ───────────────────────────────────────────── -->
+  <g class="part" style="--dx:-105px; --dy:-215px">
+    <path d="M238 194 Q300 172 322 198" fill="none" stroke="#14161a" stroke-width="13" stroke-linecap="round"></path>
+    <line x1="228" y1="190" x2="256" y2="184" stroke="#E12836" stroke-width="18" stroke-linecap="round"></line>
+  </g>
+
+  <!-- ── Espejo ─────────────────────────────────────────────── -->
+  <g class="part" style="--dx:-190px; --dy:-230px">
+    <line x1="288" y1="192" x2="274" y2="152" stroke="#14161a" stroke-width="8" stroke-linecap="round"></line>
+    <ellipse cx="268" cy="138" rx="31" ry="21" fill="#dfe6ee" stroke="#14161a" stroke-width="6"></ellipse>
+    <g class="callout">
+      <line x1="300" y1="130" x2="322" y2="124" stroke="#14161a" stroke-width="2" opacity="0.5"></line>
+      <a href={CALLOUTS[3].href}>
+        <circle cx="346" cy="120" r="19" fill="#14161a"></circle>
+        <text class="callout-n" x="346" y="127">{CALLOUTS[3].n}</text>
+        <text class="callout-label" x="372" y="126">{CALLOUTS[3].label}</text>
+      </a>
+    </g>
+  </g>
+
+  <!-- ── Faro ───────────────────────────────────────────────── -->
+  <g class="part" style="--dx:-200px; --dy:-190px">
+    <circle cx="176" cy="258" r="46" fill="#f4f2ee" stroke="#14161a" stroke-width="7"></circle>
+    <circle cx="176" cy="258" r="31" fill="#1eaeff"></circle>
+    <circle cx="167" cy="248" r="9" fill="#ffffff" opacity="0.75"></circle>
+    <g class="callout">
+      <line x1="176" y1="212" x2="176" y2="196" stroke="#14161a" stroke-width="2" opacity="0.5"></line>
+      <a href={CALLOUTS[0].href}>
+        <circle cx="176" cy="176" r="19" fill="#1eaeff"></circle>
+        <text class="callout-n" x="176" y="183">{CALLOUTS[0].n}</text>
+        <text class="callout-label" x="202" y="182">{CALLOUTS[0].label}</text>
+      </a>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .moto {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  /* Toda la animación vive aquí: una sola propiedad (--explode) mueve las 12 piezas. */
+  .moto .part {
+    transform: translate(
+      calc(var(--dx, 0px) * var(--explode, 0) * var(--k, 1)),
+      calc(var(--dy, 0px) * var(--explode, 0) * var(--k, 1))
+    );
+  }
+
+  .moto .callout {
+    opacity: calc(var(--explode, 0) * 1.6 - 0.35);
+  }
+
+  .moto .callout a {
+    cursor: pointer;
+  }
+
+  .callout-n {
+    font-family: "Oswald", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    font-style: italic;
+    fill: #ffffff;
+    text-anchor: middle;
+  }
+
+  .callout-label {
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    fill: #14161a;
+  }
+
+  .callout-label--end {
+    text-anchor: end;
+  }
+
+  /* En móvil el despiece se reduce para que ninguna pieza se salga del viewport. */
+  @media (max-width: 768px) {
+    .moto {
+      --k: 0.58;
+    }
+  }
+
+  /* Sin animación: se muestra un despiece estático y legible, con las etiquetas visibles. */
+  @media (prefers-reduced-motion: reduce) {
+    .moto {
+      --explode: 0.45;
+    }
+    .moto .callout {
+      opacity: 1;
+    }
+  }
+</style>

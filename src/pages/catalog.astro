@@ -8,7 +8,7 @@ import { getProductFilters, getProducts, getDisplayPrice } from "@/data/products
 const products = await getProducts();
 const { categories: allCategories, brands: allBrands } = getProductFilters(products);
 
-/** Slugs cortos usados en los links de CategoryGrid (?cat=luces) → etiqueta real de categoría */
+/** Slugs cortos usados en los links de categoría (?cat=luces) → etiqueta real de categoría */
 const CATEGORY_SLUGS: Record<string, string> = {
   luces: "Luces LED",
   repuestos: "Repuestos",
