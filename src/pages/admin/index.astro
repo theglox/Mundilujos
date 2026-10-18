@@ -1,0 +1,426 @@
+---
+export const prerender = false;
+
+// Auth check — also enforced by src/middleware.ts, but kept here as a failsafe.
+const cookie = Astro.cookies.get("ml_admin")?.value;
+const sessionSecret = import.meta.env.ADMIN_SESSION_SECRET;
+if (!sessionSecret || cookie !== sessionSecret) {
+  return Astro.redirect("/admin/login");
+}
+
+const wpUrl = import.meta.env.WP_API_URL as string | undefined;
+const wpUser = import.meta.env.WP_API_USERNAME as string | undefined;
+const wpPass = import.meta.env.WP_API_PASSWORD as string | undefined;
+const configured = Boolean(wpUrl && wpUser && wpPass);
+
+const page = Number(Astro.url.searchParams.get("page") ?? "1");
+const PER_PAGE = 25;
+
+type WCOrder = {
+  id: number;
+  number: string;
+  status: string;
+  currency: string;
+  date_created: string;
+  total: string;
+  billing?: { first_name?: string; last_name?: string; email?: string; phone?: string; address_1?: string; city?: string };
+  shipping?: { address_1?: string; city?: string };
+  line_items?: { name: string; quantity: number; total: string }[];
+};
+
+type FetchResult =
+  | { ok: true; data: WCOrder[]; total: number; totalPages: number }
+  | { ok: false; error: string };
+
+const MOCK_ORDERS: WCOrder[] = [
+  {
+    id: 1049,
+    number: "1049",
+    status: "processing",
+    currency: "COP",
+    date_created: "2026-08-05T14:33:20",
+    total: "285000",
+    billing: { first_name: "Carlos", last_name: "Ramírez", email: "carlos.ramirez@gmail.com", phone: "+573142345678", address_1: "Cra 7 # 45-12 Apto 301", city: "Bogotá" },
+    line_items: [{ name: "Luces LED — Par", quantity: 1, total: "285000" }],
+  },
+  {
+    id: 1048,
+    number: "1048",
+    status: "completed",
+    currency: "COP",
+    date_created: "2026-08-04T15:46:40",
+    total: "155000",
+    billing: { first_name: "María", last_name: "Pérez", email: "mariap@hotmail.com", phone: "+573101234567", address_1: "Cl 80 # 15-30", city: "Medellín" },
+    line_items: [{ name: "Espejo Rizoma 5 Puntas", quantity: 1, total: "155000" }],
+  },
+  {
+    id: 1047,
+    number: "1047",
+    status: "on-hold",
+    currency: "COP",
+    date_created: "2026-08-03T16:00:00",
+    total: "470000",
+    billing: { first_name: "Javier", last_name: "Torres", email: "javier.moto@yahoo.com", phone: "+573209876543", address_1: "Av El Dorado # 68C-61", city: "Bogotá" },
+    line_items: [{ name: "Kit de escape completo", quantity: 1, total: "470000" }],
+  },
+  {
+    id: 1046,
+    number: "1046",
+    status: "cancelled",
+    currency: "COP",
+    date_created: "2026-08-02T16:13:20",
+    total: "89000",
+    billing: { first_name: "Luisa Fernanda", last_name: "Gómez", email: "luisa.cali@gmail.com", phone: "+573157654321", address_1: "Cl 5 # 38-25", city: "Cali" },
+    line_items: [{ name: "Guaya de freno reforzada", quantity: 1, total: "89000" }],
+  },
+  {
+    id: 1045,
+    number: "1045",
+    status: "processing",
+    currency: "COP",
+    date_created: "2026-08-01T16:26:40",
+    total: "332000",
+    billing: { first_name: "Andrés", last_name: "Morales", email: "andres.bga@gmail.com", phone: "+573001112233", address_1: "Cra 33 # 42-15", city: "Bucaramanga" },
+    line_items: [{ name: "Bases para manubrio", quantity: 2, total: "332000" }],
+  },
+];
+
+async function fetchOrders(): Promise<FetchResult> {
+  if (!configured) {
+    return { ok: true, data: MOCK_ORDERS, total: MOCK_ORDERS.length, totalPages: 1 };
+  }
+  try {
+    const basicAuth = "Basic " + Buffer.from(`${wpUser}:${wpPass}`).toString("base64");
+    const res = await fetch(`${wpUrl}/wp-json/wc/v3/orders?per_page=${PER_PAGE}&page=${page}&orderby=date&order=desc`, {
+      headers: { Authorization: basicAuth },
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      return { ok: false, error: `WooCommerce respondió ${res.status}: ${body.slice(0, 200)}` };
+    }
+    const data: WCOrder[] = await res.json();
+    const total = Number(res.headers.get("x-wp-total") ?? data.length);
+    const totalPages = Number(res.headers.get("x-wp-totalpages") ?? 1) || 1;
+    return { ok: true, data, total, totalPages };
+  } catch (e) {
+    return { ok: false, error: String(e) };
+  }
+}
+
+const result = await fetchOrders();
+
+function formatCOP(value: string | number, currency = "COP") {
+  return new Intl.NumberFormat("es-CO", { style: "currency", currency, maximumFractionDigits: 0 }).format(Number(value));
+}
+
+function formatDate(iso: string) {
+  return new Intl.DateTimeFormat("es-CO", {
+    dateStyle: "short",
+    timeStyle: "short",
+    timeZone: "America/Bogota",
+  }).format(new Date(iso));
+}
+
+const STATUS_LABEL: Record<string, string> = {
+  pending: "Pendiente de pago",
+  processing: "Preparando pedido",
+  "on-hold": "En espera",
+  completed: "Entregado",
+  cancelled: "Cancelado",
+  refunded: "Reembolsado",
+  failed: "Pago fallido",
+};
+
+const EDITABLE_STATUSES = ["processing", "on-hold", "completed", "cancelled", "refunded"];
+
+const STATUS_COLOR: Record<string, string> = {
+  pending: "#facc15",
+  processing: "#f59e0b",
+  "on-hold": "#94a3b8",
+  completed: "#22c55e",
+  cancelled: "#f87171",
+  refunded: "#94a3b8",
+  failed: "#f87171",
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pedidos — Admin MundiLujos</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, sans-serif;
+        background: #0f1117;
+        color: #e8e6e1;
+        min-height: 100svh;
+      }
+      header {
+        background: #1a1d26;
+        border-bottom: 1px solid #2a2d3a;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .header-left { display: flex; align-items: center; gap: 1rem; }
+      .logo { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #E42A2A; }
+      h1 { font-size: 17px; font-weight: 600; color: #f0ede8; }
+      form.logout button {
+        font-size: 12px;
+        color: #6b7280;
+        background: none;
+        border: 1px solid #2a2d3a;
+        border-radius: 8px;
+        padding: 0.4rem 0.9rem;
+        cursor: pointer;
+        transition: color 0.15s, border-color 0.15s;
+      }
+      form.logout button:hover { color: #e8e6e1; border-color: #4b5563; }
+      main { padding: 2rem; max-width: 1400px; margin: 0 auto; }
+      .stats { display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
+      .stat {
+        background: #1a1d26;
+        border: 1px solid #2a2d3a;
+        border-radius: 12px;
+        padding: 1.25rem 1.5rem;
+        flex: 1;
+        min-width: 160px;
+      }
+      .stat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6b7280; margin-bottom: 0.5rem; }
+      .stat-value { font-size: 26px; font-weight: 700; color: #f0ede8; }
+      .error-box {
+        background: rgba(228, 42, 42, 0.08);
+        border: 1px solid rgba(228, 42, 42, 0.25);
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+      }
+      .error-box h2 { font-size: 14px; font-weight: 600; color: #f87171; margin-bottom: 0.5rem; }
+      .error-box p { font-size: 13px; color: #9ca3af; line-height: 1.5; }
+      .error-box code { font-family: monospace; font-size: 12px; color: #fb923c; }
+      .table-wrap { overflow-x: auto; background: #1a1d26; border: 1px solid #2a2d3a; border-radius: 12px; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      thead tr { border-bottom: 1px solid #2a2d3a; }
+      th {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #4b5563;
+        text-align: left;
+        padding: 0.85rem 1.25rem;
+        white-space: nowrap;
+      }
+      td { padding: 0.85rem 1.25rem; color: #d1cdc8; vertical-align: top; }
+      tbody tr { border-bottom: 1px solid #1f2230; transition: background 0.1s; }
+      tbody tr:last-child { border-bottom: none; }
+      tbody tr:hover { background: #1f2230; }
+      .ref { font-family: monospace; font-size: 11px; color: #6b7280; }
+      .name { font-weight: 500; color: #e8e6e1; }
+      .amount { font-family: monospace; font-weight: 600; color: #f0ede8; white-space: nowrap; }
+      .address { font-size: 11px; color: #6b7280; }
+      .items { font-size: 11px; color: #6b7280; line-height: 1.5; }
+      select[data-status-select] {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 5px 8px;
+        border-radius: 100px;
+        border: 1px solid #2a2d3a;
+        background: #0f1117;
+        cursor: pointer;
+      }
+      select[data-status-select]:disabled { opacity: 0.5; cursor: wait; }
+      .status-saved { font-size: 10px; color: #22c55e; margin-left: 6px; opacity: 0; transition: opacity 0.2s; }
+      .status-saved.show { opacity: 1; }
+      .pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        margin-top: 2rem;
+        flex-wrap: wrap;
+      }
+      .pagination a, .pagination span {
+        font-size: 13px;
+        padding: 0.45rem 0.9rem;
+        border-radius: 8px;
+        border: 1px solid #2a2d3a;
+        color: #9ca3af;
+        text-decoration: none;
+        transition: color 0.15s, border-color 0.15s;
+      }
+      .pagination a:hover { color: #e8e6e1; border-color: #4b5563; }
+      .pagination span.current { border-color: #E42A2A; color: #f0ede8; background: rgba(228,42,42,0.08); }
+      .empty { padding: 4rem 2rem; text-align: center; color: #4b5563; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="header-left">
+        <span class="logo">MundiLujos</span>
+        <h1>Pedidos</h1>
+      </div>
+      <form method="POST" action="/api/admin/logout" class="logout">
+        <button type="submit">Cerrar sesión</button>
+      </form>
+    </header>
+
+    <main>
+      {result.ok ? (
+        <>
+          {!configured && (
+            <div style="background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.25);border-radius:10px;padding:.75rem 1.1rem;margin-bottom:1.5rem;font-size:13px;color:#fde68a;">
+              ⚠️ Mostrando <strong>pedidos de prueba</strong>. Configura <code style="font-family:monospace;color:#fbbf24">WP_API_URL</code>, <code style="font-family:monospace;color:#fbbf24">WP_API_USERNAME</code> y <code style="font-family:monospace;color:#fbbf24">WP_API_PASSWORD</code> en .env para ver pedidos reales de WooCommerce.
+            </div>
+          )}
+          <div class="stats">
+            <div class="stat">
+              <p class="stat-label">Total pedidos</p>
+              <p class="stat-value">{result.total}</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">En esta página</p>
+              <p class="stat-value">{result.data.length}</p>
+            </div>
+            <div class="stat">
+              <p class="stat-label">Preparando / entregados</p>
+              <p class="stat-value" style="color:#22c55e">
+                {result.data.filter((o) => o.status === "processing" || o.status === "completed").length}
+              </p>
+            </div>
+          </div>
+
+          {result.data.length === 0 ? (
+            <div class="table-wrap">
+              <p class="empty">No hay pedidos aún.</p>
+            </div>
+          ) : (
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Pedido</th>
+                    <th>Cliente</th>
+                    <th>Email</th>
+                    <th>Productos</th>
+                    <th>Dirección</th>
+                    <th>Total</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {result.data.map((order) => (
+                    <tr data-order-row={order.id}>
+                      <td>
+                        <span class="ref">#{order.number}</span>
+                      </td>
+                      <td>
+                        <span class="name">{order.billing?.first_name} {order.billing?.last_name}</span>
+                        {order.billing?.phone && <><br /><span class="address">{order.billing.phone}</span></>}
+                      </td>
+                      <td>{order.billing?.email ?? "—"}</td>
+                      <td>
+                        <div class="items">
+                          {(order.line_items ?? []).map((item) => (
+                            <div>{item.quantity}× {item.name}</div>
+                          ))}
+                        </div>
+                      </td>
+                      <td>
+                        {order.shipping?.address_1 || order.billing?.address_1 ? (
+                          <span class="address">
+                            {order.shipping?.address_1 ?? order.billing?.address_1}
+                            {(order.shipping?.city ?? order.billing?.city) ? `, ${order.shipping?.city ?? order.billing?.city}` : ""}
+                          </span>
+                        ) : "—"}
+                      </td>
+                      <td>
+                        <span class="amount">{formatCOP(order.total, order.currency)}</span>
+                      </td>
+                      <td>
+                        <select
+                          data-status-select
+                          data-order-id={order.id}
+                          style={`color:${STATUS_COLOR[order.status] ?? "#94a3b8"}`}
+                          disabled={!EDITABLE_STATUSES.includes(order.status) ? true : undefined}
+                        >
+                          {!EDITABLE_STATUSES.includes(order.status) && (
+                            <option value={order.status} selected>{STATUS_LABEL[order.status] ?? order.status}</option>
+                          )}
+                          {EDITABLE_STATUSES.map((status) => (
+                            <option value={status} selected={status === order.status}>
+                              {STATUS_LABEL[status]}
+                            </option>
+                          ))}
+                        </select>
+                        <span class="status-saved" data-status-saved>✓ guardado</span>
+                      </td>
+                      <td style="white-space:nowrap">{formatDate(order.date_created)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {result.totalPages > 1 && (
+            <nav class="pagination" aria-label="Paginación">
+              {page > 1 && <a href={`/admin?page=${page - 1}`}>← Anterior</a>}
+              {Array.from({ length: result.totalPages }, (_, i) => i + 1).map((p) =>
+                p === page ? (
+                  <span class="current">{p}</span>
+                ) : (
+                  <a href={`/admin?page=${p}`}>{p}</a>
+                )
+              )}
+              {page < result.totalPages && <a href={`/admin?page=${page + 1}`}>Siguiente →</a>}
+            </nav>
+          )}
+        </>
+      ) : (
+        <div class="error-box">
+          <h2>No se pudieron cargar los pedidos</h2>
+          <p>{result.error}</p>
+        </div>
+      )}
+    </main>
+
+    <script is:inline>
+      document.querySelectorAll("[data-status-select]").forEach((select) => {
+        select.addEventListener("change", async (event) => {
+          const el = event.target;
+          const orderId = el.dataset.orderId;
+          const status = el.value;
+          el.disabled = true;
+          try {
+            const res = await fetch(`/api/admin/orders/${orderId}/status`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ status }),
+            });
+            if (!res.ok) throw new Error("failed");
+            const row = el.closest("[data-order-row]");
+            const saved = row?.querySelector("[data-status-saved]");
+            if (saved) {
+              saved.classList.add("show");
+              setTimeout(() => saved.classList.remove("show"), 1500);
+            }
+          } catch {
+            alert("No se pudo actualizar el estado del pedido.");
+          } finally {
+            el.disabled = false;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

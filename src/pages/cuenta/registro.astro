@@ -1,0 +1,67 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+const error = Astro.url.searchParams.get("error");
+---
+
+<BaseLayout title="Crear cuenta — MundiLujos" noindex={true}>
+  <main id="main-content" class="mx-auto max-w-[440px] px-6 py-16">
+    <h1 class="font-heading mb-2 text-[clamp(28px,4vw,36px)] font-bold italic leading-none">
+      Crea tu <span class="text-ink">cuenta</span>
+    </h1>
+    <p class="mb-8 text-sm text-faded/70">Regístrate para ver el historial y estado de tus pedidos.</p>
+
+    {error && (
+      <p class="mb-5 rounded-[9px] border border-accent/30 bg-accent/10 px-4 py-3 text-sm font-medium text-accent">
+        {error}
+      </p>
+    )}
+
+    <form method="POST" action="/api/customer/register" class="flex flex-col gap-3.5">
+      <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+        Nombre completo
+        <input
+          required
+          name="name"
+          type="text"
+          autocomplete="name"
+          class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+        />
+      </label>
+      <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+        Correo electrónico
+        <input
+          required
+          name="email"
+          type="email"
+          autocomplete="email"
+          class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+        />
+      </label>
+      <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+        Contraseña
+        <input
+          required
+          name="password"
+          type="password"
+          minlength="6"
+          autocomplete="new-password"
+          class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+        />
+        <span class="text-[11px] text-faded/50">Mínimo 6 caracteres</span>
+      </label>
+      <button
+        type="submit"
+        class="font-heading mt-2 w-full rounded-[11px] bg-night px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-accent"
+      >
+        Crear cuenta
+      </button>
+    </form>
+
+    <p class="mt-6 text-center text-sm text-faded/60">
+      ¿Ya tienes cuenta? <a href="/cuenta/login" class="font-medium text-ink hover:text-accent">Inicia sesión</a>
+    </p>
+  </main>
+</BaseLayout>

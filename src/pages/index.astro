@@ -4,6 +4,7 @@ import heroImg from "@/assets/hero.jpg";
 import { getProducts } from "@/data/products.js";
 import Hero from "@/components/Hero.astro";
 import HeroDark from "@/components/HeroDark.astro";
+import HeroBridge from "@/components/HeroBridge.astro";
 import WelcomeSplit from "@/components/WelcomeSplit.astro";
 import CategoryShowcase from "@/components/CategoryShowcase.astro";
 import Slider from "@/components/Slider.astro";
@@ -14,11 +15,9 @@ import FeaturedBanner from "@/components/FeaturedBanner.astro";
 import BrandShowcase from "@/components/BrandShowcase.astro";
 import EventsStrip from "@/components/EventsStrip.astro";
 import TrustBand from "@/components/TrustBand.astro";
-import EditorialSection from "@/components/EditorialSection.astro";
 import ReviewsSection from "@/components/ReviewsSection.astro";
-import VisitSection from "@/components/VisitSection.astro";
-import CareersSection from "@/components/CareersSection.astro";
 import content from "@/data/content.json";
+import feria2RuedasLogo from "@/assets/brands/LOGO-12.png";
 
 const products = await getProducts();
 // Los "Nuevo" primero y el resto detrás, para que el carrusel tenga recorrido real.
@@ -42,9 +41,11 @@ const promos = [content.promo_1, content.promo_2].map((p) => ({
   href: p.cta_url,
 }));
 
-const events = [content.event_1, content.event_2, content.event_3];
-
-const jobs = [content.job_1, content.job_2, content.job_3];
+const events = [
+  { ...content.event_1, logo: feria2RuedasLogo },
+  content.event_2,
+  content.event_3,
+];
 ---
 
 <BaseLayout
@@ -69,13 +70,15 @@ const jobs = [content.job_1, content.job_2, content.job_3];
 
     <!-- <HeroDark /> -->
 
-    <WelcomeSplit imageUrl={content.hero_image || undefined} />
+    <!-- <HeroBridge />
+
+    <WelcomeSplit imageUrl={content.hero_image || undefined} /> -->
 
     <CategoryShowcase />
 
     <Slider />
 
-    <TileStrip />
+    <!-- <TileStrip /> -->
 
     <ProductCarousel products={carouselProducts} />
 
@@ -85,17 +88,11 @@ const jobs = [content.job_1, content.job_2, content.job_3];
 
     <BrandShowcase />
 
-    <EventsStrip events={events} />
+    <!-- <EventsStrip events={events} /> -->
 
     <TrustBand />
 
-    <EditorialSection />
-
-    <ReviewsSection />
-
-    <VisitSection />
-
-    <CareersSection jobs={jobs} />
+    <!-- <ReviewsSection /> -->
 
     <script is:inline type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",

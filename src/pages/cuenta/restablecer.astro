@@ -1,0 +1,67 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+const key = Astro.url.searchParams.get("key") ?? "";
+const login = Astro.url.searchParams.get("login") ?? "";
+const error = Astro.url.searchParams.get("error");
+const linkValid = Boolean(key && login);
+---
+
+<BaseLayout title="Restablecer contraseña — MundiLujos" noindex={true}>
+  <main id="main-content" class="mx-auto max-w-[440px] px-6 py-16">
+    <h1 class="font-heading mb-2 text-[clamp(28px,4vw,36px)] font-bold italic leading-none">
+      Nueva <span class="text-ink">contraseña</span>
+    </h1>
+
+    {!linkValid ? (
+      <p class="rounded-[9px] border border-accent/30 bg-accent/10 px-4 py-3 text-sm font-medium text-accent">
+        Este enlace no es válido. Solicita uno nuevo desde
+        {" "}<a href="/cuenta/recuperar" class="underline">recuperar contraseña</a>.
+      </p>
+    ) : (
+      <>
+        <p class="mb-8 text-sm text-faded/70">Elige tu nueva contraseña.</p>
+
+        {error && (
+          <p class="mb-5 rounded-[9px] border border-accent/30 bg-accent/10 px-4 py-3 text-sm font-medium text-accent">
+            {error}
+          </p>
+        )}
+
+        <form method="POST" action="/api/customer/reset-password" class="flex flex-col gap-3.5">
+          <input type="hidden" name="key" value={key} />
+          <input type="hidden" name="login" value={login} />
+          <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+            Nueva contraseña
+            <input
+              required
+              name="newPassword"
+              type="password"
+              minlength="6"
+              autocomplete="new-password"
+              class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+            />
+          </label>
+          <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+            Confirmar nueva contraseña
+            <input
+              required
+              name="confirmPassword"
+              type="password"
+              autocomplete="new-password"
+              class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none"
+            />
+          </label>
+          <button
+            type="submit"
+            class="font-heading mt-2 w-full rounded-[11px] bg-night px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-accent"
+          >
+            Guardar nueva contraseña
+          </button>
+        </form>
+      </>
+    )}
+  </main>
+</BaseLayout>

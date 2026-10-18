@@ -1,8 +1,10 @@
 ---
 import { Image } from "astro:assets";
-import motor1 from "@/assets/motor/motor.png";
 import motor2 from "@/assets/motor/motor2.png";
 import localPhoto from "@/assets/hero1.jpg";
+import espejosImg from "@/assets/espejos.png";
+import comunicadorImg from "@/assets/motor/comunicador.png";
+import manubrioImg from "@/assets/motor/manubrio.png";
 
 // Colores de las 3 franjas por categoría — se alternan rojo/azul
 const SLASH_COLORS = [
@@ -26,7 +28,7 @@ const CATEGORIES = [
     label: "Repuestos",
     description: "Manubrios, filtros, guayas y frenos de las marcas que sí duran: ProTaper, Brembo y K&N, todas originales.",
     href: "/catalog?cat=repuestos",
-    image: motor1,
+    image: espejosImg,
     tag: "Piezas originales",
   },
   {
@@ -34,7 +36,7 @@ const CATEGORIES = [
     label: "Lujos",
     description: "Exhaustos deportivos, palancas rebatibles y piezas de acabado para que tu moto no se parezca a ninguna otra.",
     href: "/catalog?cat=lujos",
-    image: motor2,
+    image: manubrioImg,
     tag: "Estilo y potencia",
   },
   {
@@ -42,13 +44,17 @@ const CATEGORIES = [
     label: "Accesorios",
     description: "Espejos, cubre manos, extensores de placa y kits reflectivos. Lo que le falta a tu moto para el día a día.",
     href: "/catalog?cat=accesorios",
-    image: motor1,
+    image: comunicadorImg,
     tag: "Para el día a día",
   },
 ];
 ---
 
-<section class="relative overflow-hidden bg-night py-20 text-white" data-catshow>
+<section
+  class="relative overflow-hidden bg-night pb-20 text-white"
+  style="clip-path: polygon(0 72px, 50% 0, 100% 72px, 100% 100%, 0 100%); padding-top: calc(72px + 5rem);"
+  data-catshow
+>
   <div class="mx-auto max-w-screen-xl px-6">
     <div class="grid gap-12 lg:grid-cols-[380px_1fr] lg:items-center lg:gap-0">
 
@@ -107,7 +113,7 @@ const CATEGORIES = [
       </div>
 
       <!-- ── DERECHA: tres franjas /// + foto del local + moto ── -->
-      <div class="relative min-h-[280px] lg:min-h-[400px]">
+      <div class="relative h-[320px] sm:h-[360px] lg:h-[400px]">
 
         <!--
           Tres franjas con skewX: la diagonal viene del borde del div,
@@ -151,20 +157,19 @@ const CATEGORIES = [
           data-big-n
         >01</div>
 
-        <!-- Imágenes de producto — flotan encima de las franjas -->
-        <div class="relative z-10 flex h-full items-center justify-center" data-img-wrap>
+        <!-- Imágenes de producto — flotan encima de las franjas, tamaño de caja fijo -->
+        <div class="absolute inset-0 z-10 flex items-center justify-center" data-img-wrap>
           {CATEGORIES.map((cat, i) => (
             <div
               data-img-panel={i}
-              class="cat-img-panel w-[92%]"
-              style={i !== 0 ? "opacity:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;" : "display:flex;align-items:center;justify-content:center;"}
+              class:list={["cat-img-panel absolute inset-0 flex w-full items-center justify-center", i === 0 && "is-active"]}
             >
               <Image
                 src={cat.image}
                 alt={cat.label}
                 widths={[480, 800]}
                 sizes="(max-width:1024px) 85vw, 48vw"
-                class="w-full object-contain drop-shadow-[0_28px_56px_rgba(0,0,0,0.75)]"
+                class="h-full w-[92%] object-contain drop-shadow-[0_28px_56px_rgba(0,0,0,0.75)]"
                 loading={i === 0 ? "eager" : "lazy"}
               />
             </div>
@@ -181,12 +186,19 @@ const CATEGORIES = [
     from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: translateY(0); }
   }
-  @keyframes cat-img-in {
-    from { opacity: 0; transform: translateY(18px) scale(0.96); }
-    to   { opacity: 1; transform: translateY(0)    scale(1); }
+  .cat-panel.is-entering { animation: cat-text-in 0.42s cubic-bezier(0.22,1,0.36,1) both; }
+
+  .cat-img-panel {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+    pointer-events: none;
+    transition: opacity 0.45s cubic-bezier(0.22,1,0.36,1), transform 0.45s cubic-bezier(0.22,1,0.36,1);
   }
-  .cat-panel.is-entering     { animation: cat-text-in 0.42s cubic-bezier(0.22,1,0.36,1) both; }
-  .cat-img-panel.is-entering { animation: cat-img-in  0.50s cubic-bezier(0.22,1,0.36,1) both; }
+  .cat-img-panel.is-active {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
   .cat-tab.is-active .cat-tab-line    { transform: scaleX(1); }
   .cat-tab.is-active [data-tab-n]     { color: rgba(255,255,255,0.7); }
   .cat-tab.is-active [data-tab-label] { color: #fff; }
@@ -230,16 +242,13 @@ const CATEGORIES = [
       outText.style.transition = "opacity 180ms,transform 180ms";
       outText.style.opacity = "0";
       outText.style.transform = "translateY(-8px)";
-      outImg.style.transition = "opacity 180ms,transform 180ms";
-      outImg.style.opacity = "0";
-      outImg.style.transform = "translateY(-10px) scale(0.97)";
+      outImg.classList.remove("is-active");
 
       // Franjas cambian de color simultáneamente
       updateSlashes(next);
 
       setTimeout(() => {
         outText.style.cssText = "display:none";
-        outImg.style.cssText = "opacity:0;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;";
 
         current = next;
 
@@ -248,10 +257,7 @@ const CATEGORIES = [
         void inText.offsetWidth;
         inText.classList.add("is-entering");
 
-        inImg.style.cssText = "display:flex;align-items:center;justify-content:center;";
-        inImg.classList.remove("is-entering");
-        void inImg.offsetWidth;
-        inImg.classList.add("is-entering");
+        inImg.classList.add("is-active");
 
         setTabs(current);
         if (counter) counter.textContent = `${pad(current)} / ${pad(total - 1)}`;

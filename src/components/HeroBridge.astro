@@ -1,0 +1,65 @@
+---
+// Transición visual entre HeroDark y WelcomeSplit:
+// un hilo rojo→azul con punto azul que se "dibuja" al entrar en viewport,
+// sobre un gradiente de fondo oscuro→claro.
+---
+
+<div class="relative overflow-hidden" data-bridge-wrap aria-hidden="true">
+  <!-- Fondo crema igual al hero y al welcome -->
+  <div class="absolute inset-0 bg-base"></div>
+
+  <!-- Halo difuminado rojo→azul centrado -->
+  <div
+    class="absolute left-1/2 top-0 -translate-x-1/2 pointer-events-none"
+    style="width:min(760px,80%);height:200px;background:radial-gradient(60% 60% at 50% 40%,rgba(228,42,42,.22),rgba(46,166,238,.16) 55%,transparent 72%);filter:blur(28px);"
+  ></div>
+
+  <!-- Contenedor centrado del hilo + punto -->
+  <div class="relative mx-auto flex flex-col items-center py-10">
+    <!-- Hilo que crece con scroll -->
+    <div
+      data-bridge-line
+      style="width:2px;height:120px;background:linear-gradient(180deg,rgba(228,42,42,0) 0%,#E42A2A 40%,#2EA6EE 100%);border-radius:2px;transform:scaleY(0);transform-origin:top center;will-change:transform;"
+    ></div>
+
+    <!-- Punto azul al final del hilo -->
+    <span
+      data-bridge-dot
+      style="width:11px;height:11px;border-radius:50%;background:#2EA6EE;box-shadow:0 0 14px 3px rgba(46,166,238,.6);margin-top:-1px;opacity:0;transition:opacity .35s ease .55s;"
+    ></span>
+  </div>
+</div>
+
+<style>
+  [data-bridge-line].is-drawn {
+    transition: transform .65s cubic-bezier(.22,1,.36,1);
+    transform: scaleY(1) !important;
+  }
+  [data-bridge-dot].is-drawn {
+    opacity: 1 !important;
+  }
+</style>
+
+<script is:inline>
+  (() => {
+    const line = document.querySelector('[data-bridge-line]');
+    const dot  = document.querySelector('[data-bridge-dot]');
+    if (!line) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      line.classList.add('is-drawn');
+      dot?.classList.add('is-drawn');
+      return;
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        line.classList.add('is-drawn');
+        dot?.classList.add('is-drawn');
+        io.disconnect();
+      }
+    }, { threshold: 0.4 });
+
+    io.observe(line);
+  })();
+</script>

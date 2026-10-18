@@ -1,0 +1,163 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export const prerender = false;
+
+const token = Astro.cookies.get("ml_customer")?.value;
+if (!token) {
+  return Astro.redirect("/cuenta/login");
+}
+
+const wpUrl = import.meta.env.WP_API_URL;
+
+type CustomerOrder = {
+  id: number;
+  status: string;
+  statusLabel: string;
+  dateCreated: string | null;
+  total: number;
+  currency: string;
+  items: { name: string; quantity: number; total: number }[];
+  shippingAddress: string;
+};
+
+const MOCK_ORDERS: CustomerOrder[] = [
+  {
+    id: 1042,
+    status: "processing",
+    statusLabel: "Preparando pedido",
+    dateCreated: "2026-08-03T14:20:00",
+    total: 155000,
+    currency: "COP",
+    items: [{ name: "Espejo Rizoma 5 Puntas — Negro", quantity: 1, total: 155000 }],
+    shippingAddress: "Cl 80 # 15-30, Medellín",
+  },
+  {
+    id: 1031,
+    status: "completed",
+    statusLabel: "Entregado",
+    dateCreated: "2026-07-22T10:05:00",
+    total: 89000,
+    currency: "COP",
+    items: [{ name: "Guaya de Freno Reforzada", quantity: 2, total: 64000 }],
+    shippingAddress: "Cl 80 # 15-30, Medellín",
+  },
+];
+
+let orders: CustomerOrder[] = [];
+let usingFallback = false;
+
+if (!wpUrl) {
+  orders = MOCK_ORDERS;
+  usingFallback = true;
+} else {
+  try {
+    const res = await fetch(`${wpUrl}/wp-json/mundilujos/v1/customer-orders`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (res.status === 401) {
+      return Astro.redirect("/cuenta/login");
+    }
+    if (!res.ok) {
+      orders = MOCK_ORDERS;
+      usingFallback = true;
+    } else {
+      orders = await res.json();
+    }
+  } catch {
+    orders = MOCK_ORDERS;
+    usingFallback = true;
+  }
+}
+
+function formatCOP(value: number) {
+  return new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(value);
+}
+
+function formatDate(iso: string | null) {
+  if (!iso) return "—";
+  return new Intl.DateTimeFormat("es-CO", { dateStyle: "medium", timeStyle: "short", timeZone: "America/Bogota" }).format(
+    new Date(iso)
+  );
+}
+
+const STATUS_COLOR: Record<string, string> = {
+  processing: "#f59e0b",
+  "on-hold": "#94a3b8",
+  completed: "#22c55e",
+  cancelled: "#f87171",
+  refunded: "#94a3b8",
+  failed: "#f87171",
+  pending: "#facc15",
+};
+---
+
+<BaseLayout title="Mis pedidos — MundiLujos" noindex={true}>
+  <main id="main-content" class="mx-auto max-w-[820px] px-6 py-14">
+    <div class="mb-8 flex items-center justify-between gap-4">
+      <h1 class="font-heading text-[clamp(28px,4vw,36px)] font-bold italic leading-none">
+        Mis <span class="text-ink">pedidos</span>
+      </h1>
+      <div class="flex items-center gap-4">
+        <a href="/cuenta/perfil" class="text-xs font-medium text-faded/60 underline-offset-2 hover:text-ink hover:underline">
+          Mi perfil
+        </a>
+        <form method="POST" action="/api/customer/logout">
+          <button type="submit" class="text-xs font-medium text-faded/60 underline-offset-2 hover:text-ink hover:underline">
+            Cerrar sesión
+          </button>
+        </form>
+      </div>
+    </div>
+
+    {usingFallback && (
+      <p class="mb-6 rounded-[9px] border border-line bg-paper px-4 py-3 text-sm text-faded/70">
+        ⚠️ No se pudieron cargar tus pedidos en este momento — mostrando datos de ejemplo.
+      </p>
+    )}
+
+    {orders.length === 0 && (
+      <div class="rounded-2xl border border-line bg-base px-6 py-16 text-center">
+        <p class="mb-6 text-sm text-faded/60">Todavía no tienes pedidos.</p>
+        <a href="/catalog" class="font-heading inline-block rounded-[11px] bg-night px-7 py-4 text-[15px] font-bold italic text-white hover:bg-accent">
+          Explorar catálogo
+        </a>
+      </div>
+    )}
+
+    {orders.length > 0 && (
+      <div class="flex flex-col gap-4">
+        {orders.map((order) => (
+          <div class="rounded-2xl border border-line bg-base p-6">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="font-heading text-lg font-bold italic">Pedido #{order.id}</p>
+                <p class="text-xs text-faded/50">{formatDate(order.dateCreated)}</p>
+              </div>
+              <span
+                class="rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wide"
+                style={`background:${STATUS_COLOR[order.status] ?? "#94a3b8"}22;color:${STATUS_COLOR[order.status] ?? "#94a3b8"};border:1px solid ${STATUS_COLOR[order.status] ?? "#94a3b8"}44`}
+              >
+                {order.statusLabel}
+              </span>
+            </div>
+
+            <div class="flex flex-col gap-1.5 border-t border-line pt-4">
+              {order.items.map((item) => (
+                <div class="flex justify-between text-sm text-faded/80">
+                  <span>{item.quantity}× {item.name}</span>
+                  <span class="font-mono">{formatCOP(item.total)}</span>
+                </div>
+              ))}
+            </div>
+
+            <div class="mt-4 flex items-baseline justify-between border-t border-line pt-4">
+              {order.shippingAddress && <span class="text-xs text-faded/50">{order.shippingAddress}</span>}
+              <span class="font-heading ml-auto text-xl font-bold text-accent">{formatCOP(order.total)}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </main>
+</BaseLayout>

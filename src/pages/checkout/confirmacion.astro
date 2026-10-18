@@ -22,7 +22,10 @@ const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production
       <p class="mt-4 text-base text-faded/80">
         Tu pedido <strong data-order-ref></strong> fue recibido. Te enviaremos la confirmación de pago y el número de guía por WhatsApp.
       </p>
-      <p class="font-mono mt-2 mb-8 text-sm text-faded/50">Total pagado: <span data-order-total></span></p>
+      <p class="font-mono mt-2 text-sm text-faded/50">Total pagado: <span data-order-total></span></p>
+      <p class="font-mono mb-8 hidden text-sm text-faded/50" data-order-number-wrap>
+        Pedido MundiLujos: <span data-order-number></span>
+      </p>
       <a href="/" class="font-heading inline-block rounded-[11px] bg-ink px-8 py-4 text-[15px] font-bold italic text-night transition-opacity hover:opacity-90">
         Volver a la tienda
       </a>
@@ -95,6 +98,42 @@ const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production
         if (transaction.status === "APPROVED") {
           document.querySelector("[data-order-ref]").textContent = `#${transaction.reference}`;
           document.querySelector("[data-order-total]").textContent = formatPrice(transaction.amount_in_cents);
+
+          const cartItems = window.AtelierCart ? window.AtelierCart.read() : [];
+
+          let contact = null;
+          try {
+            contact = JSON.parse(localStorage.getItem("mundilujos-checkout-contact") ?? "null");
+          } catch {
+            contact = null;
+          }
+
+          try {
+            const orderResponse = await fetch("/api/orders/create", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                transactionId,
+                items: cartItems.map((item) => ({ cartId: item.slug, qty: item.quantity })),
+                contact,
+              }),
+            });
+            const orderResult = await orderResponse.json();
+            if (orderResponse.ok && orderResult.orderNumber) {
+              document.querySelector("[data-order-number]").textContent = `#${orderResult.orderNumber}`;
+              document.querySelector("[data-order-number-wrap]").classList.remove("hidden");
+            }
+          } catch {
+            // El pago ya está aprobado; si el pedido no se pudo registrar, el equipo
+            // lo revisa manualmente con la referencia de Wompi mostrada arriba.
+          }
+
+          try {
+            localStorage.removeItem("mundilujos-checkout-contact");
+          } catch {
+            // no-op
+          }
+
           if (window.AtelierCart) window.AtelierCart.write([]);
           showState("approved");
         } else if (transaction.status === "PENDING") {

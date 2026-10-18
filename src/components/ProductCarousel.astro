@@ -21,10 +21,24 @@ const { products, eyebrow = "Recién llegados", heading = "Productos nuevos" } =
   </div>
 
   <!-- Carrusel: scroll-snap nativo, sin librerías -->
-  <div
-    class="ml-carousel flex snap-x snap-mandatory gap-5 overflow-x-auto  pb-6"
-    data-carousel-track
-  >
+  <div class="relative mx-auto max-w-screen-xl">
+    <button
+      type="button"
+      data-carousel-prev
+      aria-label="Producto anterior"
+      class="absolute left-2 top-[calc(50%-1.5rem)] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-base text-faded/70 shadow-md transition-colors hover:border-night hover:text-night md:flex"
+    >‹</button>
+    <button
+      type="button"
+      data-carousel-next
+      aria-label="Siguiente producto"
+      class="absolute right-2 top-[calc(50%-1.5rem)] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-base text-faded/70 shadow-md transition-colors hover:border-night hover:text-night md:flex"
+    >›</button>
+
+    <div
+      class="ml-carousel flex snap-x snap-mandatory gap-5 overflow-x-auto  pb-6 md:px-16"
+      data-carousel-track
+    >
     {products.map((product) => {
       const { amount, isFrom } = getDisplayPrice(product);
       const hasImage = product.images && product.images.length > 0;
@@ -61,6 +75,7 @@ const { products, eyebrow = "Recién llegados", heading = "Productos nuevos" } =
         </a>
       );
     })}
+    </div>
   </div>
 
   <div class="mt-4 text-center">
@@ -109,6 +124,16 @@ const { products, eyebrow = "Recién llegados", heading = "Productos nuevos" } =
 
     const items = Array.from(track.querySelectorAll("[data-carousel-item]"));
     if (!items.length) return;
+
+    const prevBtn = document.querySelector("[data-carousel-prev]");
+    const nextBtn = document.querySelector("[data-carousel-next]");
+    const scrollByItem = (dir) => {
+      const item = items[0];
+      const gap = parseFloat(getComputedStyle(track).columnGap || "0") || 0;
+      track.scrollBy({ left: dir * (item.offsetWidth + gap), behavior: "smooth" });
+    };
+    prevBtn?.addEventListener("click", () => scrollByItem(-1));
+    nextBtn?.addEventListener("click", () => scrollByItem(1));
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) {

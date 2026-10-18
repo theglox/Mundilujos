@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CareersSection from "@/components/CareersSection.astro";
+import VisitSection from "@/components/VisitSection.astro";
+import fallbackImg from "@/assets/hero.jpg";
+import content from "@/data/content.json";
+
+const jobs = [content.job_1, content.job_2, content.job_3];
+const imageUrl = content.hero_image || undefined;
+---
+
+<BaseLayout
+  title="Nosotros — MundiLujos"
+  description="Conoce MundiLujos: importadora de luces, lujos y accesorios para motos con más de 5 años en el mercado colombiano."
+>
+  <main id="main-content">
+    <section class="relative mx-auto max-w-screen-xl px-6 py-16 lg:py-20">
+      <div aria-hidden="true" class="pointer-events-none absolute -left-[8%] -top-8 h-[420px] w-[420px] rounded-full lg:h-[520px] lg:w-[520px]"
+        style="background:radial-gradient(circle,rgba(46,166,238,.13),rgba(46,166,238,0) 68%);filter:blur(10px);"></div>
+      <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:gap-12">
+        <div class="space-y-4">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">Sobre nosotros</p>
+          <h1 class="font-heading text-[clamp(30px,4.4vw,50px)] font-bold italic leading-[0.95]">
+            Bienvenido a <span class="text-ink">MundiLujos</span>
+          </h1>
+          <p class="max-w-[52ch] text-base leading-relaxed text-faded/70">
+            Somos una importadora de luces, lujos y accesorios para motos con más de 5 años en el mercado
+            colombiano. Trabajamos únicamente con marcas originales y despachamos a todo el país desde
+            nuestro local en Bogotá.
+          </p>
+          <a
+            href="/catalog"
+            class="font-heading inline-flex items-center gap-2 rounded-[10px] bg-night px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-accent"
+          >
+            Conócenos →
+          </a>
+        </div>
+
+        <div class="overflow-hidden rounded-2xl bg-paper">
+          {imageUrl ? (
+            <img
+              src={imageUrl}
+              alt="Local MundiLujos en Bogotá"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          ) : (
+            <Image
+              src={fallbackImg}
+              alt="Local MundiLujos en Bogotá"
+              width={900}
+              height={620}
+              format="webp"
+              loading="lazy"
+              class="h-full w-full object-cover"
+            />
+          )}
+        </div>
+      </div>
+    </section>
+
+    <VisitSection />
+
+    <CareersSection jobs={jobs} />
+  </main>
+</BaseLayout>

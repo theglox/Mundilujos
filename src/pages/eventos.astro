@@ -1,0 +1,21 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import EventsStrip from "@/components/EventsStrip.astro";
+import content from "@/data/content.json";
+import feria2RuedasLogo from "@/assets/brands/LOGO-12.png";
+
+const events = [
+  { ...content.event_1, logo: feria2RuedasLogo },
+  content.event_2,
+  content.event_3,
+];
+---
+
+<BaseLayout
+  title="Eventos — MundiLujos"
+  description="Ferias, expos y rutas donde estará MundiLujos con inventario y precios especiales."
+>
+  <main id="main-content">
+    <EventsStrip events={events} />
+  </main>
+</BaseLayout>

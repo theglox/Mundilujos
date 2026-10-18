@@ -2,9 +2,36 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getCartCatalog, getProducts } from "@/data/products.js";
 
+export const prerender = false;
+
 const products = await getProducts();
 const cartCatalog = getCartCatalog(products);
 const SHIPPING_COST = 15000;
+
+// Si el cliente está logueado, se precarga el formulario con sus datos guardados
+// en /cuenta/perfil — nunca bloquea el checkout si el backend no responde.
+type CustomerMe = {
+  email: string;
+  billing: { first_name: string; last_name: string; phone: string; document: string; address_1: string; city: string; state: string; postcode: string };
+};
+
+let prefill: (CustomerMe["billing"] & { email: string }) | null = null;
+const customerToken = Astro.cookies.get("ml_customer")?.value;
+const wpUrl = import.meta.env.WP_API_URL;
+
+if (customerToken && wpUrl) {
+  try {
+    const res = await fetch(`${wpUrl}/wp-json/mundilujos/v1/customer-me`, {
+      headers: { Authorization: `Bearer ${customerToken}` },
+    });
+    if (res.ok) {
+      const me: CustomerMe = await res.json();
+      prefill = { ...me.billing, email: me.email };
+    }
+  } catch {
+    // Backend no disponible — el checkout sigue funcionando con campos vacíos.
+  }
+}
 ---
 
 <BaseLayout
@@ -35,24 +62,40 @@ const SHIPPING_COST = 15000;
           </legend>
           <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
-              Nombre completo
-              <input required name="fullName" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              Nombre
+              <input required name="firstName" value={prefill?.first_name} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+              Apellido
+              <input required name="lastName" value={prefill?.last_name} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Celular
-              <input required name="phone" type="tel" inputmode="tel" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="phone" type="tel" inputmode="tel" value={prefill?.phone} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+              Documento (NIT / Cédula)
+              <input required name="document" value={prefill?.document} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60 sm:col-span-2">
               Correo electrónico
-              <input required name="email" type="email" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="email" type="email" value={prefill?.email} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60 sm:col-span-2">
               Dirección de envío
-              <input required name="address" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="address" value={prefill?.address_1} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Ciudad
-              <input required name="city" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="city" value={prefill?.city} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+              Departamento
+              <input required name="state" value={prefill?.state} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+            </label>
+            <label class="flex flex-col gap-1.5 text-xs text-faded/60">
+              Código postal
+              <input name="postcode" value={prefill?.postcode} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Barrio / Zona
@@ -184,12 +227,26 @@ const SHIPPING_COST = 15000;
 
       const data = new FormData(form);
       const contact = {
-        fullName: String(data.get("fullName") ?? ""),
+        firstName: String(data.get("firstName") ?? ""),
+        lastName: String(data.get("lastName") ?? ""),
         phone: String(data.get("phone") ?? ""),
+        document: String(data.get("document") ?? ""),
         email: String(data.get("email") ?? ""),
         address: String(data.get("address") ?? ""),
         city: String(data.get("city") ?? ""),
+        state: String(data.get("state") ?? ""),
+        postcode: String(data.get("postcode") ?? ""),
+        zone: String(data.get("zone") ?? ""),
       };
+      const fullName = `${contact.firstName} ${contact.lastName}`.trim();
+
+      // Se guarda para que /checkout/confirmacion pueda crear el pedido real en
+      // WooCommerce con estos mismos datos una vez Wompi confirme el pago.
+      try {
+        localStorage.setItem("mundilujos-checkout-contact", JSON.stringify(contact));
+      } catch {
+        // localStorage no disponible — el pedido igual se crea con lo que Wompi devuelva.
+      }
 
       payButton.disabled = true;
       payButton.textContent = "Procesando…";
@@ -219,13 +276,13 @@ const SHIPPING_COST = 15000;
           redirectUrl: `${window.location.origin}/checkout/confirmacion`,
           customerData: {
             email: contact.email,
-            fullName: contact.fullName,
+            fullName: fullName,
             phoneNumber: contact.phone,
           },
           shippingAddress: {
             addressLine1: contact.address,
             city: contact.city,
-            region: contact.city,
+            region: contact.state,
             country: "CO",
             phoneNumber: contact.phone,
           },

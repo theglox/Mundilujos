@@ -1,0 +1,75 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const SECTIONS = [
+  {
+    n: "01",
+    title: "Pedidos y envíos nacionales",
+    items: [
+      "Para pedidos nacionales contamos con el servicio de envío a través de empresas transportadoras.",
+      "El valor total del pedido debe estar cancelado en su totalidad para proceder con el despacho.",
+      "El cliente puede elegir la transportadora de su confianza para el envío de su pedido.",
+      "El valor del flete es asumido y pagado por el cliente al momento de recibir el pedido.",
+      "Los pedidos con pago confirmado antes del mediodía se despachan el mismo día.",
+      "Los pedidos con pago confirmado después del mediodía se despachan a más tardar al día siguiente.",
+    ],
+  },
+  {
+    n: "02",
+    title: "Garantías por defectos de fabricación",
+    items: [
+      "Para todo reclamo o garantía, ofrecemos un plazo de 24 horas una vez se entregue el producto, ya sea por reparto zonal o nacional. Dentro de este plazo se debe informar cualquier novedad; de lo contrario, se entenderá que el producto fue recibido en perfecto estado.",
+      "Las garantías se efectúan únicamente sobre productos con defectos de fabricación. No se cubren daños ocasionados por desgaste natural, uso inadecuado o deterioro derivado de la utilización del producto.",
+      "Para efectos de garantía — Clientes en Bogotá: deben entregar el producto directamente en el almacén. Clientes a nivel nacional: deben enviar el producto al almacén que corresponda.",
+      "El cliente asume el costo de envío del producto hacia nuestro almacén (1 flete). Una vez revisada y aprobada la garantía, Mundilujos asume el costo del envío de regreso al cliente.",
+      "Si el cliente tiene un pedido pendiente por despachar, la garantía puede adjuntarse a dicho envío.",
+    ],
+  },
+  {
+    n: "03",
+    title: "Reembolsos",
+    items: [
+      "Garantía aprobada sin posibilidad de cambio: si un producto con defecto de fabricación no puede repararse ni cambiarse por uno nuevo, se reintegra al cliente el valor pagado por dicho producto.",
+      "Medio de reembolso: el reembolso se realiza por el mismo medio de pago utilizado en la compra original.",
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Política de Garantías — MundiLujos"
+  description="Condiciones de despacho, garantías por defectos de fabricación y reembolsos para pedidos a nivel nacional en MundiLujos."
+  noindex={false}
+>
+  <main id="main-content">
+    <section class="mx-auto max-w-screen-lg px-6 py-16 lg:py-20">
+      <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">MundiLujos</p>
+      <h1 class="font-heading text-[clamp(28px,4vw,44px)] font-bold italic leading-[0.95]">
+        Política de <span class="text-ink">Garantías y Reembolsos</span>
+      </h1>
+      <p class="mt-5 max-w-[62ch] text-base leading-relaxed text-faded/70">
+        En Mundilujos queremos que cada compra sea confiable y transparente. A continuación,
+        encontrarás nuestras condiciones de despacho, garantías y reembolsos para pedidos a nivel nacional.
+      </p>
+
+      <div class="mt-12 space-y-12">
+        {SECTIONS.map((section) => (
+          <div class="border-t border-line pt-8">
+            <div class="mb-4 flex items-center gap-3">
+              <span class="font-mono text-[11px] font-bold text-accent">{section.n}</span>
+              <h2 class="font-heading text-xl font-bold italic">{section.title}</h2>
+            </div>
+            <ul class="space-y-3">
+              {section.items.map((item) => (
+                <li class="flex gap-3 text-[15px] leading-relaxed text-faded/80">
+                  <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ink"></span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

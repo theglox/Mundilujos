@@ -12,7 +12,12 @@ const { imageUrl } = Astro.props;
 const WHATSAPP = "https://wa.me/573101234567?text=" + encodeURIComponent("Hola, quiero información de precios mayoristas");
 ---
 
-<section class="mx-auto max-w-screen-xl px-6 py-16 lg:py-20">
+<section class="relative mx-auto max-w-screen-xl px-6 py-16 lg:py-20">
+  <!-- Glows azules de ambiente -->
+  <div aria-hidden="true" class="pointer-events-none absolute -left-[8%] -top-8 h-[420px] w-[420px] rounded-full lg:h-[520px] lg:w-[520px]"
+    style="background:radial-gradient(circle,rgba(46,166,238,.13),rgba(46,166,238,0) 68%);filter:blur(10px);"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute -bottom-10 -right-[6%] h-[340px] w-[340px] rounded-full lg:h-[420px] lg:w-[420px]"
+    style="background:radial-gradient(circle,rgba(46,166,238,.10),rgba(46,166,238,0) 68%);filter:blur(10px);"></div>
   <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_minmax(0,1fr)] lg:gap-8">
     <!-- Izquierda -->
     <div class="space-y-4">

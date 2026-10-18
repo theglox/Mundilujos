@@ -29,24 +29,24 @@
   },
 
   "event_1": {
-    "day": "12",
-    "month": "AGO",
+    "day": "21",
+    "month": "MAY",
     "tag": "Feria",
-    "name": "Expo 2 Ruedas Colombia",
-    "place": "Corferias · Bogotá — Pabellón 3, stand C-14"
+    "name": "F2R 2027",
+    "place": "Plaza Mayor · Medellín — 21 al 24 de mayo"
   },
   "event_2": {
     "day": "20",
     "month": "SEP",
     "tag": "Feria",
-    "name": "Feria de la Moto Medellín",
+    "name": "Feria de la Moto",
     "place": "Plaza Mayor · Medellín — 3 días de ofertas"
   },
   "event_3": {
     "day": "05",
     "month": "OCT",
     "tag": "Evento",
-    "name": "Ruta MundiLujos MotoTour",
+    "name": "Ruta MundiLujos",
     "place": "Bogotá → Villeta — cupos limitados"
   },
 
