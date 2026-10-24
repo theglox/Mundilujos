@@ -1,13 +1,12 @@
 import type { APIRoute } from "astro";
+import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-session";
 
 export const prerender = false;
 
 const EDITABLE_STATUSES = new Set(["processing", "on-hold", "completed", "cancelled", "refunded"]);
 
 export const POST: APIRoute = async ({ params, request, cookies }) => {
-  const cookie = cookies.get("ml_admin")?.value;
-  const sessionSecret = import.meta.env.ADMIN_SESSION_SECRET;
-  if (!sessionSecret || cookie !== sessionSecret) {
+  if (!verifyAdminToken(cookies.get(ADMIN_COOKIE)?.value)) {
     return new Response(JSON.stringify({ error: "No autorizado" }), { status: 401 });
   }
 

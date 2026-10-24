@@ -1,4 +1,5 @@
 import { defineMiddleware } from "astro:middleware";
+import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-session";
 
 export const onRequest = defineMiddleware(async (context, next) => {
   const { pathname } = new URL(context.request.url);
@@ -6,10 +7,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (!pathname.startsWith("/admin")) return next();
   if (pathname === "/admin/login") return next();
 
-  const cookie = context.cookies.get("ml_admin")?.value;
-  const secret = import.meta.env.ADMIN_SESSION_SECRET;
-
-  if (!secret || cookie !== secret) {
+  if (!verifyAdminToken(context.cookies.get(ADMIN_COOKIE)?.value)) {
     return context.redirect("/admin/login");
   }
 

@@ -1,7 +1,9 @@
 ---
 export const prerender = false;
 
-const error = Astro.url.searchParams.get("error") === "1";
+const errorParam = Astro.url.searchParams.get("error");
+const error = errorParam === "1";
+const rateLimited = errorParam === "rate";
 ---
 
 <!doctype html>
@@ -98,6 +100,9 @@ const error = Astro.url.searchParams.get("error") === "1";
 
       {error && (
         <div class="error">Contraseña incorrecta. Intenta de nuevo.</div>
+      )}
+      {rateLimited && (
+        <div class="error">Demasiados intentos. Espera unos minutos e intenta de nuevo.</div>
       )}
 
       <form method="POST" action="/api/admin/auth">

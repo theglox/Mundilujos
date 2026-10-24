@@ -1,6 +1,8 @@
 import type { APIRoute } from "astro";
 import { createHash } from "node:crypto";
 import { getCartCatalog, getProducts } from "@/data/products.js";
+import { buildReference, lookupWholesale, priceLines, WholesaleLookupError } from "@/lib/wholesale";
+import { rateLimited } from "@/lib/rate-limit";
 
 export const prerender = false;
 
@@ -12,11 +14,28 @@ interface CartItem {
 const SHIPPING_COST = 15000;
 const CURRENCY = "COP";
 
-export const POST: APIRoute = async ({ request }) => {
+export const POST: APIRoute = async ({ request, clientAddress }) => {
+  let ip = "unknown";
+  try {
+    ip = clientAddress;
+  } catch {
+    // clientAddress no está disponible en todos los entornos.
+  }
+  // Cada firma puede disparar una consulta al registro de mayoristas en WordPress: se limita por origen.
+  if (rateLimited(`signature:${ip}`, 30)) {
+    return new Response(JSON.stringify({ error: "Demasiados intentos. Espera unos minutos e intenta de nuevo." }), {
+      status: 429,
+    });
+  }
+
   let items: CartItem[];
+  let document: string | undefined;
+  let email: string | undefined;
   try {
     const body = await request.json();
     items = Array.isArray(body?.items) ? body.items : [];
+    document = typeof body?.document === "string" ? body.document : undefined;
+    email = typeof body?.email === "string" ? body.email : undefined;
   } catch {
     return new Response(JSON.stringify({ error: "JSON inválido" }), { status: 400 });
   }
@@ -31,7 +50,7 @@ export const POST: APIRoute = async ({ request }) => {
   const catalog = getCartCatalog(await getProducts());
   const catalogById = new Map(catalog.map((entry) => [entry.cartId, entry]));
 
-  let subtotal = 0;
+  const lines: { entry: NonNullable<ReturnType<typeof catalogById.get>>; qty: number }[] = [];
   for (const item of items) {
     const qty = Number(item.qty);
     if (!Number.isFinite(qty) || qty <= 0) {
@@ -41,12 +60,29 @@ export const POST: APIRoute = async ({ request }) => {
     if (!entry) {
       return new Response(JSON.stringify({ error: `Producto no encontrado: ${item.cartId}` }), { status: 400 });
     }
-    subtotal += entry.price * qty;
+    lines.push({ entry, qty });
   }
 
+  // Precio mayorista: se valida de nuevo aquí (documento + correo contra el registro de
+  // mayoristas), sin confiar en lo que haya mostrado el navegador. Si el registro no responde
+  // no se cobra precio normal en silencio a un posible mayorista.
+  let wholesale;
+  try {
+    wholesale = await lookupWholesale(document, email, lines.map((l) => l.entry.cartId));
+  } catch (error) {
+    if (error instanceof WholesaleLookupError) {
+      return new Response(
+        JSON.stringify({ error: "No pudimos validar tu registro mayorista en este momento. Intenta de nuevo." }),
+        { status: 503 }
+      );
+    }
+    throw error;
+  }
+
+  const { subtotal } = priceLines(lines, wholesale.prices);
   const total = subtotal + SHIPPING_COST;
   const amountInCents = Math.round(total * 100);
-  const reference = `ML-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  const reference = buildReference(wholesale.wholesale ? wholesale.customerId : 0);
 
   const integritySecret = import.meta.env.WOMPI_INTEGRITY_SECRET;
   const publicKey = import.meta.env.PUBLIC_WOMPI_PUBLIC_KEY;

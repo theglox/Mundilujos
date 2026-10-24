@@ -1,0 +1,91 @@
+---
+import LegalPage from "@/components/LegalPage.astro";
+
+const sections = [
+  {
+    title: "Aceptación de los términos",
+    paragraphs: [
+      "Estos términos y condiciones regulan el acceso y uso del sitio web de MUNDILUJOS S.A.S. («Mundilujos») y las compras realizadas a través de él. Al navegar o realizar un pedido, usted declara haberlos leído y aceptado.",
+    ],
+  },
+  {
+    title: "Información de la empresa",
+    items: [
+      "Razón social: MUNDILUJOS S.A.S.",
+      "Dirección: Carrera 16 # 15-50, Centro Comercial Moto Plaza, Local 114, Bogotá D.C., Colombia.",
+      "Correo electrónico: info@mundilujos.com",
+      "Actividad: importación y comercialización de luces, lujos, repuestos y accesorios para motocicletas, al por mayor y al detal.",
+    ],
+  },
+  {
+    title: "Uso del sitio y seguimiento de pedidos",
+    items: [
+      "Para comprar debe ser mayor de edad y tener capacidad legal para contratar.",
+      "La información que suministre debe ser veraz, completa y actualizada.",
+      "No es necesario crear una cuenta para comprar. Al finalizar su compra recibirá en su correo un número de seguimiento (ML-XXXXXXXX) con el cual puede consultar el estado de su pedido en la página de Seguimiento.",
+      "Usted es responsable de la confidencialidad de su número de seguimiento y de que el correo registrado en la compra sea correcto.",
+      "Mundilujos podrá cancelar pedidos ante uso fraudulento, suministro de información falsa o incumplimiento de estos términos.",
+    ],
+  },
+  {
+    title: "Productos, precios y disponibilidad",
+    items: [
+      "Las imágenes y descripciones son de referencia; pueden existir diferencias menores de color o presentación.",
+      "Los precios se expresan en pesos colombianos (COP) e incluyen los impuestos aplicables, salvo que se indique lo contrario. El costo de envío se informa durante la compra o es asumido por el cliente según la Política de Garantías.",
+      "La disponibilidad está sujeta a inventario. Si un producto no está disponible tras confirmarse el pedido, se le informará y podrá elegir un cambio o el reembolso total de lo pagado.",
+      "Mundilujos puede corregir errores evidentes de precio o información; en ese caso se le contactará antes de procesar el pedido.",
+      "Los precios mayoristas aplican únicamente a clientes registrados como mayoristas en Mundilujos, verificados con el documento y el correo registrados al momento de la compra. Mundilujos podrá revisar los pedidos con precio mayorista antes de despacharlos y, si no corresponden a un cliente mayorista registrado, ajustarlos o cancelarlos con el reembolso correspondiente.",
+    ],
+  },
+  {
+    title: "Proceso de compra y pago",
+    items: [
+      "El pedido se entiende confirmado cuando el pago es aprobado por la pasarela de pagos.",
+      "Los pagos se procesan de forma segura a través de Wompi, con los medios que allí se habiliten (Nequi, PSE, tarjetas y Bancolombia, entre otros). Mundilujos no almacena datos de tarjetas ni de cuentas bancarias.",
+      "El valor total del pedido debe estar pagado para proceder con el despacho.",
+      "Para ventas mayoristas pueden aplicar condiciones comerciales particulares, acordadas con el cliente.",
+    ],
+  },
+  {
+    title: "Envíos, garantías y retracto",
+    paragraphs: [
+      "Las condiciones de despacho, garantías por defectos de fabricación y reembolsos se encuentran en nuestra Política de Garantías y Reembolsos. El ejercicio del derecho de retracto y las devoluciones se rigen por la página de Retracto y Devoluciones. Ambas hacen parte integral de estos términos.",
+    ],
+  },
+  {
+    title: "Propiedad intelectual",
+    paragraphs: [
+      "Los logos, marcas, diseños, imágenes, textos y demás contenidos del sitio son de Mundilujos o de sus respectivos titulares y están protegidos por las normas de propiedad intelectual. Las marcas de terceros pertenecen a sus propietarios. No está permitido reproducir, distribuir o modificar estos contenidos sin autorización previa y escrita.",
+    ],
+  },
+  {
+    title: "Limitación de responsabilidad",
+    paragraphs: [
+      "Mundilujos procura que el sitio funcione de forma continua y sin errores, pero no garantiza la disponibilidad ininterrumpida del servicio ni se responsabiliza por fallas de terceros (pasarela de pagos, transportadoras, proveedores de internet) ni por el uso inadecuado de los productos. Esto no limita los derechos que el Estatuto del Consumidor reconoce a los consumidores.",
+    ],
+  },
+  {
+    title: "Protección de datos",
+    paragraphs: [
+      "El tratamiento de sus datos personales se rige por nuestra Política de Tratamiento de Datos Personales y nuestra Política de Cookies.",
+    ],
+  },
+  {
+    title: "Ley aplicable y contacto",
+    paragraphs: [
+      "Estos términos se rigen por las leyes de la República de Colombia, en particular la Ley 1480 de 2011 (Estatuto del Consumidor). Cualquier controversia se someterá a los jueces competentes de Bogotá D.C., sin perjuicio de las acciones que el consumidor pueda adelantar ante la Superintendencia de Industria y Comercio.",
+      "Para peticiones, quejas, reclamos o sugerencias escríbanos a info@mundilujos.com. Mundilujos podrá actualizar estos términos; la versión vigente es la publicada en este sitio.",
+    ],
+  },
+];
+---
+
+<LegalPage
+  title="Términos y Condiciones"
+  heading="Términos y"
+  headingAccent="condiciones"
+  description="Condiciones de uso del sitio web y de compra en MundiLujos."
+  intro="Estas son las reglas que aplican al uso de nuestro sitio y a tus compras en MundiLujos. Te recomendamos leerlas antes de realizar un pedido."
+  sections={sections}
+  updated="Octubre de 2026"
+/>

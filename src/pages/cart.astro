@@ -40,6 +40,9 @@ const cartCatalog = getCartCatalog(products);
         >
           Continuar al pago →
         </a>
+        <p class="mt-3 text-center text-xs leading-relaxed text-faded/50">
+          ¿Eres cliente mayorista? En el siguiente paso ingresa tu documento y el correo registrado para ver tu precio mayorista.
+        </p>
         <a href="/catalog" class="mt-3.5 block w-full text-center text-sm text-faded/60 transition-colors hover:text-ink">
           Seguir comprando
         </a>
@@ -153,6 +156,12 @@ const cartCatalog = getCartCatalog(products);
         list.appendChild(row);
       });
     }
+
+    // Elimina del almacenamiento productos que ya no existen en el catálogo, para que el
+    // contador del header coincida con lo que realmente se ve en el carrito.
+    const storedItems = window.AtelierCart.read();
+    const validItems = storedItems.filter((item) => productsByCartId.has(item.slug));
+    if (validItems.length !== storedItems.length) window.AtelierCart.write(validItems);
 
     document.addEventListener("atelier-cart-change", render);
     render();

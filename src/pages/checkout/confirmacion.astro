@@ -1,12 +1,19 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { WOMPI_MOCK } from "@/lib/wompi-mock";
 
 const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production" : "sandbox";
+// Con PUBLIC_WOMPI_MOCK=true (solo en desarrollo) las transacciones se leen del Wompi simulado.
+const apiHost = WOMPI_MOCK
+  ? "/api/mock-wompi"
+  : wompiEnv === "production"
+    ? "https://production.wompi.co/v1"
+    : "https://sandbox.wompi.co/v1";
 ---
 
 <BaseLayout title="Confirmación de pedido — MundiLujos" noindex={true}>
   <main id="main-content" class="mx-auto max-w-[560px] px-6 py-24 text-center">
-    <span id="wompi-env" data-value={wompiEnv} class="hidden"></span>
+    <span id="wompi-env" data-value={wompiEnv} data-api={apiHost} class="hidden"></span>
 
     <div data-state="loading">
       <p class="text-base text-faded/60">Verificando el estado de tu pago…</p>
@@ -20,12 +27,19 @@ const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production
       </div>
       <h1 class="font-heading text-[40px] font-bold italic">¡Pedido confirmado!</h1>
       <p class="mt-4 text-base text-faded/80">
-        Tu pedido <strong data-order-ref></strong> fue recibido. Te enviaremos la confirmación de pago y el número de guía por WhatsApp.
+        Tu pedido <strong data-order-ref></strong> fue recibido. Te enviamos la confirmación y tu número de seguimiento al correo.
       </p>
       <p class="font-mono mt-2 text-sm text-faded/50">Total pagado: <span data-order-total></span></p>
-      <p class="font-mono mb-8 hidden text-sm text-faded/50" data-order-number-wrap>
+      <p class="font-mono mb-6 hidden text-sm text-faded/50" data-order-number-wrap>
         Pedido MundiLujos: <span data-order-number></span>
       </p>
+      <div class="mx-auto mb-8 mt-6 hidden max-w-[360px] rounded-2xl border border-line bg-paper px-6 py-5" data-tracking-wrap>
+        <p class="text-xs text-faded/60">Tu número de seguimiento</p>
+        <p class="font-mono mt-1 text-2xl font-bold tracking-[0.15em]" data-tracking-code></p>
+        <a href="/seguimiento" class="mt-3 inline-block text-sm font-medium text-ink hover:text-accent" data-tracking-link>
+          Ver estado de mi pedido →
+        </a>
+      </div>
       <a href="/" class="font-heading inline-block rounded-[11px] bg-ink px-8 py-4 text-[15px] font-bold italic text-night transition-opacity hover:opacity-90">
         Volver a la tienda
       </a>
@@ -34,8 +48,9 @@ const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production
     <div class="hidden" data-state="pending">
       <h1 class="font-heading text-[32px] font-bold italic">Pago pendiente</h1>
       <p class="mt-4 text-base text-faded/70">
-        Tu pago está siendo procesado. Te avisaremos por WhatsApp en cuanto se confirme.
+        Tu pago está pendiente de confirmación. Cuando se confirme te enviaremos un correo con la información de tu compra.
       </p>
+      <p class="font-mono mt-3 text-sm text-faded/50">Referencia de tu pago: <span data-pending-ref></span></p>
       <a href="/" class="font-heading mt-8 inline-block rounded-[11px] border border-line px-8 py-4 text-[15px] font-bold italic text-ink">
         Volver a la tienda
       </a>
@@ -83,8 +98,7 @@ const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production
         return;
       }
 
-      const env = document.getElementById("wompi-env").dataset.value;
-      const apiHost = env === "production" ? "https://production.wompi.co/v1" : "https://sandbox.wompi.co/v1";
+      const apiHost = document.getElementById("wompi-env").dataset.api;
 
       try {
         const response = await fetch(`${apiHost}/transactions/${transactionId}`);
@@ -123,6 +137,12 @@ const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production
               document.querySelector("[data-order-number]").textContent = `#${orderResult.orderNumber}`;
               document.querySelector("[data-order-number-wrap]").classList.remove("hidden");
             }
+            if (orderResponse.ok && orderResult.trackingCode) {
+              document.querySelector("[data-tracking-code]").textContent = orderResult.trackingCode;
+              document.querySelector("[data-tracking-link]").href =
+                "/seguimiento?codigo=" + encodeURIComponent(orderResult.trackingCode);
+              document.querySelector("[data-tracking-wrap]").classList.remove("hidden");
+            }
           } catch {
             // El pago ya está aprobado; si el pedido no se pudo registrar, el equipo
             // lo revisa manualmente con la referencia de Wompi mostrada arriba.
@@ -137,6 +157,8 @@ const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production
           if (window.AtelierCart) window.AtelierCart.write([]);
           showState("approved");
         } else if (transaction.status === "PENDING") {
+          // No se crea pedido todavía: solo se muestra la referencia del pago.
+          document.querySelector("[data-pending-ref]").textContent = transaction.reference;
           showState("pending");
         } else {
           showState("declined");

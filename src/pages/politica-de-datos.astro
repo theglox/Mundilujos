@@ -1,0 +1,102 @@
+---
+import LegalPage from "@/components/LegalPage.astro";
+
+const sections = [
+  {
+    title: "Responsable del tratamiento",
+    paragraphs: [
+      "MUNDILUJOS S.A.S. (en adelante, «Mundilujos») es el responsable del tratamiento de los datos personales recolectados a través de este sitio web, de su tienda física y de sus canales de atención.",
+    ],
+    items: [
+      "Dirección: Carrera 16 # 15-50, Centro Comercial Moto Plaza, Local 114, Bogotá D.C., Colombia.",
+      "Correo electrónico: info@mundilujos.com",
+      "Horario de atención: lunes a viernes, 9:00 a.m. a 6:00 p.m.",
+    ],
+  },
+  {
+    title: "Marco legal",
+    paragraphs: [
+      "Esta política se expide en cumplimiento del artículo 15 de la Constitución Política de Colombia, la Ley Estatutaria 1581 de 2012, el Decreto 1377 de 2013 (compilado en el Decreto 1074 de 2015) y demás normas que las modifiquen o complementen.",
+    ],
+  },
+  {
+    title: "Datos que recolectamos",
+    items: [
+      "Datos de identificación y contacto: nombre, apellido, documento de identidad o NIT, correo electrónico y teléfono.",
+      "Datos de envío y facturación: dirección, ciudad, departamento y código postal.",
+      "Datos del pedido: productos comprados, valor, estado del pedido y número de seguimiento.",
+      "Datos de la transacción: referencia de pago y estado del pago. Los datos de tarjetas o cuentas bancarias son procesados directamente por Wompi y no se almacenan en nuestros servidores.",
+      "Datos de navegación: información técnica mínima y datos guardados en su dispositivo, descritos en nuestra Política de Cookies.",
+    ],
+  },
+  {
+    title: "Finalidades del tratamiento",
+    items: [
+      "Gestionar la compra, el pago, el despacho y la entrega de los pedidos.",
+      "Enviarle por correo la confirmación de su pedido y su número de seguimiento, y permitirle consultar el estado del pedido sin necesidad de crear una cuenta.",
+      "Atender consultas, reclamos, solicitudes de garantía y derecho de retracto.",
+      "Emitir facturas y cumplir obligaciones contables, tributarias y legales.",
+      "Gestionar la relación comercial con clientes mayoristas, incluyendo cotizaciones y listas de precios.",
+      "Verificar, con el documento y el correo que usted digita en la compra, si es cliente mayorista registrado para aplicarle el precio mayorista correspondiente. Esta verificación es automática y no se usa para ninguna otra finalidad.",
+      "Enviar comunicaciones sobre el estado de sus pedidos y, solo si usted lo autoriza, información comercial y promocional.",
+      "Prevenir fraudes y garantizar la seguridad de las transacciones y del sitio.",
+    ],
+  },
+  {
+    title: "Autorización",
+    paragraphs: [
+      "El tratamiento de sus datos se realiza con su autorización previa, expresa e informada, que se entiende otorgada cuando usted diligencia voluntariamente los formularios del sitio o realiza una compra, luego de haber tenido acceso a esta política.",
+      "No recolectamos datos sensibles ni datos de niños, niñas y adolescentes. Si usted es menor de edad, debe contar con la autorización de sus padres o representantes legales para usar este sitio.",
+    ],
+  },
+  {
+    title: "Derechos del titular",
+    paragraphs: ["Como titular de los datos personales, usted tiene derecho a:"],
+    items: [
+      "Conocer, actualizar y rectificar sus datos personales.",
+      "Solicitar prueba de la autorización otorgada, salvo cuando la ley exceptúe este requisito.",
+      "Ser informado, previa solicitud, sobre el uso que se ha dado a sus datos.",
+      "Presentar quejas ante la Superintendencia de Industria y Comercio por infracciones a la normativa de protección de datos.",
+      "Revocar la autorización y/o solicitar la supresión de sus datos cuando no se respeten los principios, derechos y garantías legales, y no exista un deber legal o contractual de conservarlos.",
+      "Acceder en forma gratuita a sus datos personales que hayan sido objeto de tratamiento.",
+    ],
+  },
+  {
+    title: "Procedimiento para consultas y reclamos",
+    paragraphs: [
+      "Para ejercer sus derechos puede escribir a info@mundilujos.com o acercarse a nuestra tienda, indicando su nombre completo, documento de identidad, la solicitud concreta y los datos de contacto para la respuesta.",
+      "Las consultas serán atendidas en un máximo de diez (10) días hábiles y los reclamos en un máximo de quince (15) días hábiles, contados desde el día siguiente a la recepción de la solicitud. Si no fuera posible responder en ese plazo, le informaremos los motivos y la nueva fecha de respuesta, que no excederá de cinco (5) días hábiles adicionales para consultas y ocho (8) días hábiles adicionales para reclamos.",
+    ],
+  },
+  {
+    title: "Transferencia y transmisión de datos",
+    paragraphs: [
+      "Mundilujos podrá compartir sus datos con terceros que actúan como encargados del tratamiento y que son necesarios para prestar el servicio: la pasarela de pagos Wompi, las empresas transportadoras elegidas para su envío, y los proveedores de alojamiento y tecnología del sitio. Estos terceros solo podrán usar los datos para las finalidades indicadas y bajo obligaciones de confidencialidad y seguridad.",
+      "Algunos de estos proveedores pueden estar ubicados fuera de Colombia. En esos casos se adoptarán las medidas exigidas por la ley para garantizar un nivel adecuado de protección.",
+    ],
+  },
+  {
+    title: "Seguridad de la información",
+    paragraphs: [
+      "Aplicamos medidas técnicas, humanas y administrativas razonables para proteger sus datos contra pérdida, acceso no autorizado, uso o adulteración, incluyendo conexiones cifradas, códigos de seguimiento no predecibles con límite de intentos de consulta, y control de acceso a la información.",
+    ],
+  },
+  {
+    title: "Vigencia y conservación",
+    paragraphs: [
+      "Sus datos serán conservados durante el tiempo que dure la relación comercial y el necesario para cumplir obligaciones legales, contables y tributarias. Una vez cumplidas las finalidades, los datos serán suprimidos o anonimizados, salvo que exista un deber legal de conservarlos.",
+      "Mundilujos podrá modificar esta política. Cualquier cambio sustancial será publicado en este sitio y la fecha de actualización será ajustada.",
+    ],
+  },
+];
+---
+
+<LegalPage
+  title="Política de Tratamiento de Datos Personales"
+  heading="Política de tratamiento de"
+  headingAccent="datos personales"
+  description="Cómo MundiLujos recolecta, usa y protege tus datos personales conforme a la Ley 1581 de 2012."
+  intro="En Mundilujos respetamos tu privacidad. Esta política explica qué datos personales recolectamos, para qué los usamos y cómo puedes ejercer tus derechos como titular, conforme a la Ley 1581 de 2012."
+  sections={sections}
+  updated="Octubre de 2026"
+/>

@@ -1,10 +1,10 @@
 ---
+import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/admin-session";
+
 export const prerender = false;
 
 // Auth check — also enforced by src/middleware.ts, but kept here as a failsafe.
-const cookie = Astro.cookies.get("ml_admin")?.value;
-const sessionSecret = import.meta.env.ADMIN_SESSION_SECRET;
-if (!sessionSecret || cookie !== sessionSecret) {
+if (!verifyAdminToken(Astro.cookies.get(ADMIN_COOKIE)?.value)) {
   return Astro.redirect("/admin/login");
 }
 
@@ -26,7 +26,10 @@ type WCOrder = {
   billing?: { first_name?: string; last_name?: string; email?: string; phone?: string; address_1?: string; city?: string };
   shipping?: { address_1?: string; city?: string };
   line_items?: { name: string; quantity: number; total: string }[];
+  meta_data?: { key: string; value: unknown }[];
 };
+
+const isWholesale = (order: WCOrder) => (order.meta_data ?? []).some((m) => m.key === "_ml_wholesale" && String(m.value) === "1");
 
 type FetchResult =
   | { ok: true; data: WCOrder[]; total: number; totalPages: number }
@@ -222,6 +225,7 @@ const STATUS_COLOR: Record<string, string> = {
       tbody tr:last-child { border-bottom: none; }
       tbody tr:hover { background: #1f2230; }
       .ref { font-family: monospace; font-size: 11px; color: #6b7280; }
+      .badge-wholesale { display: inline-block; margin-top: 4px; padding: 1px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: .06em; color: #0c0a0a; background: #1eaeff; }
       .name { font-weight: 500; color: #e8e6e1; }
       .amount { font-family: monospace; font-weight: 600; color: #f0ede8; white-space: nowrap; }
       .address { font-size: 11px; color: #6b7280; }
@@ -322,6 +326,7 @@ const STATUS_COLOR: Record<string, string> = {
                     <tr data-order-row={order.id}>
                       <td>
                         <span class="ref">#{order.number}</span>
+                        {isWholesale(order) && <><br /><span class="badge-wholesale" title="Precio mayorista aplicado — verificar antes de despachar">MAYORISTA</span></>}
                       </td>
                       <td>
                         <span class="name">{order.billing?.first_name} {order.billing?.last_name}</span>

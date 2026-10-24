@@ -1,37 +1,13 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getCartCatalog, getProducts } from "@/data/products.js";
-
-export const prerender = false;
+import { WOMPI_MOCK } from "@/lib/wompi-mock";
 
 const products = await getProducts();
 const cartCatalog = getCartCatalog(products);
 const SHIPPING_COST = 15000;
-
-// Si el cliente está logueado, se precarga el formulario con sus datos guardados
-// en /cuenta/perfil — nunca bloquea el checkout si el backend no responde.
-type CustomerMe = {
-  email: string;
-  billing: { first_name: string; last_name: string; phone: string; document: string; address_1: string; city: string; state: string; postcode: string };
-};
-
-let prefill: (CustomerMe["billing"] & { email: string }) | null = null;
-const customerToken = Astro.cookies.get("ml_customer")?.value;
-const wpUrl = import.meta.env.WP_API_URL;
-
-if (customerToken && wpUrl) {
-  try {
-    const res = await fetch(`${wpUrl}/wp-json/mundilujos/v1/customer-me`, {
-      headers: { Authorization: `Bearer ${customerToken}` },
-    });
-    if (res.ok) {
-      const me: CustomerMe = await res.json();
-      prefill = { ...me.billing, email: me.email };
-    }
-  } catch {
-    // Backend no disponible — el checkout sigue funcionando con campos vacíos.
-  }
-}
+// Con PUBLIC_WOMPI_MOCK=true (solo en desarrollo) se carga el widget simulado en lugar del real.
+const WIDGET_SRC = WOMPI_MOCK ? "/api/mock-wompi/widget.js" : "https://checkout.wompi.co/widget.js";
 ---
 
 <BaseLayout
@@ -63,39 +39,47 @@ if (customerToken && wpUrl) {
           <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Nombre
-              <input required name="firstName" value={prefill?.first_name} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="firstName" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Apellido
-              <input required name="lastName" value={prefill?.last_name} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="lastName" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Celular
-              <input required name="phone" type="tel" inputmode="tel" value={prefill?.phone} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="phone" type="tel" inputmode="tel" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Documento (NIT / Cédula)
-              <input required name="document" value={prefill?.document} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="document" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60 sm:col-span-2">
               Correo electrónico
-              <input required name="email" type="email" value={prefill?.email} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="email" type="email" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
+            <p class="text-xs leading-relaxed text-faded/50 sm:col-span-2" data-wholesale-hint>
+              ¿Eres cliente mayorista? Ingresa tu documento y el correo registrado para ver tu precio mayorista.
+            </p>
+            <p
+              class="hidden rounded-[9px] border border-[#16a34a]/30 bg-[#16a34a]/10 px-4 py-3 text-sm font-medium text-[#15803d] sm:col-span-2"
+              role="status"
+              data-wholesale-status
+            ></p>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60 sm:col-span-2">
               Dirección de envío
-              <input required name="address" value={prefill?.address_1} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="address" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Ciudad
-              <input required name="city" value={prefill?.city} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="city" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Departamento
-              <input required name="state" value={prefill?.state} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input required name="state" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Código postal
-              <input name="postcode" value={prefill?.postcode} class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
+              <input name="postcode" class="rounded-[9px] border border-line px-3 py-2.5 text-sm text-ink focus:border-ink focus:outline-none" />
             </label>
             <label class="flex flex-col gap-1.5 text-xs text-faded/60">
               Barrio / Zona
@@ -130,6 +114,10 @@ if (customerToken && wpUrl) {
           <span>Subtotal</span>
           <span class="font-mono" data-checkout-subtotal>$0</span>
         </div>
+        <div class="hidden justify-between py-2 text-sm font-medium text-[#15803d]" data-checkout-savings-row>
+          <span>Ahorro mayorista</span>
+          <span class="font-mono" data-checkout-savings>-$0</span>
+        </div>
         <div class="flex justify-between py-2 text-sm text-faded/80">
           <span>Envío</span>
           <span class="font-mono" data-checkout-shipping>$0</span>
@@ -144,7 +132,7 @@ if (customerToken && wpUrl) {
 
   <script is:inline type="application/json" id="cart-products" set:html={JSON.stringify(cartCatalog)}></script>
 
-  <script is:inline define:vars={{ SHIPPING_COST }}>
+  <script is:inline define:vars={{ SHIPPING_COST, WIDGET_SRC }}>
     const cartCatalog = JSON.parse(document.getElementById("cart-products").textContent);
     const productsByCartId = new Map(cartCatalog.map((entry) => [entry.cartId, entry]));
     const formatPrice = (value) =>
@@ -167,10 +155,25 @@ if (customerToken && wpUrl) {
     }
 
     let rows = [];
+    // cartId → precio mayorista unitario (solo si el servidor validó documento + correo).
+    // Es solo para MOSTRAR: el cobro real se recalcula en el servidor al firmar el pago.
+    let wholesalePrices = {};
+
+    const savingsRow = document.querySelector("[data-checkout-savings-row]");
+    const savingsNode = document.querySelector("[data-checkout-savings]");
+    const wholesaleStatus = document.querySelector("[data-wholesale-status]");
+    const wholesaleHint = document.querySelector("[data-wholesale-hint]");
+
+    function unitPrice(entry) {
+      const w = Number(wholesalePrices[entry.cartId]);
+      return Number.isFinite(w) && w > 0 && w < entry.price ? w : entry.price;
+    }
 
     function render() {
       rows = knownRows();
-      const subtotal = rows.reduce((total, row) => total + row.entry.price * row.item.quantity, 0);
+      const subtotal = rows.reduce((total, row) => total + unitPrice(row.entry) * row.item.quantity, 0);
+      const regularSubtotal = rows.reduce((total, row) => total + row.entry.price * row.item.quantity, 0);
+      const savings = regularSubtotal - subtotal;
       const shipping = rows.length > 0 ? SHIPPING_COST : 0;
       const total = subtotal + shipping;
 
@@ -181,30 +184,146 @@ if (customerToken && wpUrl) {
       subtotalNode.textContent = formatPrice(subtotal);
       shippingNode.textContent = formatPrice(shipping);
       totalNode.textContent = formatPrice(total);
+      savingsRow.classList.toggle("hidden", savings <= 0);
+      savingsRow.classList.toggle("flex", savings > 0);
+      savingsNode.textContent = "-" + formatPrice(savings);
 
       itemsEl.replaceChildren();
       rows.forEach(({ item, entry }) => {
+        const unit = unitPrice(entry);
+        const discounted = unit < entry.price;
         const row = document.createElement("div");
         row.className = "flex items-center gap-3";
-        row.innerHTML = `
-          <div class="flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(150deg,#1b1e24,#2a2f38)]">
-            <span class="font-mono text-xs font-bold text-ink">${item.quantity}×</span>
-          </div>
-          <span class="flex-1 text-sm leading-tight">${entry.name}</span>
-          <span class="font-mono text-sm font-semibold">${formatPrice(entry.price * item.quantity)}</span>
-        `;
+
+        const qty = document.createElement("div");
+        qty.className = "flex h-11.5 w-11.5 shrink-0 items-center justify-center rounded-lg bg-[linear-gradient(150deg,#1b1e24,#2a2f38)]";
+        const qtyText = document.createElement("span");
+        qtyText.className = "font-mono text-xs font-bold text-ink";
+        qtyText.textContent = `${item.quantity}×`;
+        qty.append(qtyText);
+
+        const name = document.createElement("span");
+        name.className = "flex-1 text-sm leading-tight";
+        name.textContent = entry.name;
+
+        const price = document.createElement("span");
+        price.className = "flex flex-col items-end font-mono text-sm font-semibold";
+        if (discounted) {
+          const old = document.createElement("span");
+          old.className = "text-[11px] font-normal text-faded/40 line-through";
+          old.textContent = formatPrice(entry.price * item.quantity);
+          price.append(old);
+        }
+        const current = document.createElement("span");
+        current.className = discounted ? "text-[#15803d]" : "";
+        current.textContent = formatPrice(unit * item.quantity);
+        price.append(current);
+
+        row.append(qty, name, price);
         itemsEl.appendChild(row);
       });
     }
 
-    document.addEventListener("atelier-cart-change", render);
+    document.addEventListener("atelier-cart-change", () => {
+      render();
+      scheduleWholesaleLookup();
+    });
     render();
+
+    // ── Precio mayorista: al digitar documento + correo se consulta al servidor ──────────
+    const documentInput = form.elements.namedItem("document");
+    const emailInput = form.elements.namedItem("email");
+    let lookupTimer;
+    let lookupSeq = 0;
+
+    function showWholesale(message) {
+      if (!message) {
+        wholesaleStatus.classList.add("hidden");
+        wholesaleHint.classList.remove("hidden");
+        return;
+      }
+      wholesaleStatus.textContent = message;
+      wholesaleStatus.classList.remove("hidden");
+      wholesaleHint.classList.add("hidden");
+    }
+
+    function clearWholesale() {
+      if (Object.keys(wholesalePrices).length === 0 && wholesaleStatus.classList.contains("hidden")) return;
+      wholesalePrices = {};
+      showWholesale("");
+      render();
+    }
+
+    async function lookupWholesale() {
+      const documentValue = documentInput.value.trim();
+      const emailValue = emailInput.value.trim();
+      const digits = documentValue.replace(/\D/g, "");
+      if (digits.length < 5 || !emailInput.validity.valid || !emailValue || rows.length === 0) {
+        clearWholesale();
+        return;
+      }
+
+      const seq = ++lookupSeq;
+      try {
+        const response = await fetch("/api/wholesale/lookup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            document: documentValue,
+            email: emailValue,
+            cartIds: rows.map(({ item }) => item.slug),
+          }),
+        });
+        if (seq !== lookupSeq) return; // llegó una consulta más reciente
+        const result = await response.json().catch(() => ({}));
+        if (response.status === 429 || response.status === 503) {
+          wholesalePrices = {};
+          showWholesale("");
+          render();
+          return;
+        }
+        if (!response.ok || !result.wholesale) {
+          clearWholesale();
+          return;
+        }
+        wholesalePrices = result.prices ?? {};
+        const count = Object.keys(wholesalePrices).length;
+        showWholesale(
+          count > 0
+            ? "✓ Cliente mayorista: aplicamos tu precio mayorista a " + count + (count === 1 ? " producto." : " productos.")
+            : "✓ Cliente mayorista verificado. Los productos de tu carrito no tienen precio mayorista."
+        );
+        render();
+      } catch {
+        // Sin conexión con el servidor: se sigue con precios normales (el cobro lo valida el servidor).
+      }
+    }
+
+    function scheduleWholesaleLookup() {
+      window.clearTimeout(lookupTimer);
+      lookupTimer = window.setTimeout(lookupWholesale, 600);
+    }
+
+    [documentInput, emailInput].forEach((input) => {
+      input.addEventListener("input", () => {
+        // Mientras se edita, los precios mayoristas dejan de mostrarse hasta confirmar de nuevo.
+        window.clearTimeout(lookupTimer);
+        if (Object.keys(wholesalePrices).length > 0) {
+          wholesalePrices = {};
+          showWholesale("");
+          render();
+        }
+      });
+      // Se consulta al confirmar el campo (al salir de él), no en cada tecla: así no se gasta
+      // el límite de intentos y se evita saturar el registro de mayoristas.
+      input.addEventListener("change", lookupWholesale);
+    });
 
     function loadWompiWidget() {
       if (window.WidgetCheckout) return Promise.resolve();
       return new Promise((resolve, reject) => {
         const script = document.createElement("script");
-        script.src = "https://checkout.wompi.co/widget.js";
+        script.src = WIDGET_SRC;
         script.onload = () => resolve();
         script.onerror = () => reject(new Error("No se pudo cargar Wompi"));
         document.head.appendChild(script);
@@ -257,6 +376,9 @@ if (customerToken && wpUrl) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             items: rows.map(({ item }) => ({ cartId: item.slug, qty: item.quantity })),
+            // El servidor revalida documento + correo y recalcula el monto con el precio que corresponda.
+            document: contact.document,
+            email: contact.email,
           }),
         });
 

@@ -14,6 +14,7 @@ const navItems = [
   { href: "/catalog", label: "Catálogo" },
   { href: "/eventos", label: "Eventos" },
   { href: "/nosotros", label: "Nosotros" },
+  { href: "/seguimiento", label: "Seguimiento" },
 ];
 
 const featuredProduct = await getProduct("luz-led-u7-doble");
@@ -61,37 +62,7 @@ const featuredPrice = getDisplayPrice(featuredProduct);
 
     <div class="flex-1 md:hidden"></div>
 
-    <a
-      href="https://wa.me/573101234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20precios%20mayoristas"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="hidden items-center gap-1.5 text-[13px] font-medium text-white/70 transition-colors hover:text-white lg:flex"
-    >
-      Mayoristas
-    </a>
 
-    <div class="relative hidden lg:block" data-account-menu>
-      <button
-        type="button"
-        class="flex h-11 w-11 items-center justify-center rounded-[10px] border border-white/15 text-white transition-colors hover:border-white/40"
-        aria-haspopup="true"
-        aria-expanded="false"
-        aria-label="Cuenta"
-        data-account-toggle
-      >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
-        </svg>
-      </button>
-      <div class="absolute right-0 top-[calc(100%+10px)] hidden w-52 overflow-hidden rounded-[10px] border border-line bg-base py-1.5 shadow-xl" data-account-panel>
-        <a href="/cuenta" class="font-heading block px-4 py-2.5 text-[13px] font-semibold text-ink transition-colors hover:bg-paper">
-          Mi cuenta
-        </a>
-        <a href="/admin" class="font-heading hidden px-4 py-2.5 text-[13px] font-semibold text-faded transition-colors hover:bg-paper hover:text-ink" data-admin-link>
-          Panel admin
-        </a>
-      </div>
-    </div>
 
     <a
       href="/cart"
@@ -193,21 +164,6 @@ const featuredPrice = getDisplayPrice(featuredProduct);
             Carrito
             (<span class="font-mono tabular-nums" data-cart-count>0</span>)
           </a>
-          <a
-            href="/cuenta"
-            class="inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-faded transition-colors hover:text-ink"
-            data-mobile-menu-link
-          >
-            Mi cuenta
-          </a>
-          <a
-            href="/admin"
-            class="hidden items-center gap-2 text-sm uppercase tracking-[0.2em] text-faded transition-colors hover:text-ink"
-            data-mobile-menu-link
-            data-admin-link-mobile
-          >
-            Panel admin
-          </a>
         </div>
 
         <a
@@ -232,68 +188,11 @@ const featuredPrice = getDisplayPrice(featuredProduct);
           </div>
         </a>
 
-        <a
-          href="https://wa.me/573101234567?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20precios%20mayoristas"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="mt-auto text-sm font-semibold text-accent"
-          data-mobile-menu-link
-        >
-          Mayoristas →
-        </a>
       </div>
     </div>
   </div>
 
 <script is:inline>
-  let mundilujosAdminStatusChecked = false;
-  function mundilujosCheckAdminStatus() {
-    if (mundilujosAdminStatusChecked) return;
-    mundilujosAdminStatusChecked = true;
-    fetch("/api/admin/session-status")
-      .then((res) => (res.ok ? res.json() : { loggedIn: false }))
-      .then(({ loggedIn }) => {
-        if (!loggedIn) return;
-        document.querySelectorAll("[data-admin-link]").forEach((el) => el.classList.remove("hidden"));
-        const mobileLink = document.querySelector("[data-admin-link-mobile]");
-        if (mobileLink) {
-          mobileLink.classList.remove("hidden");
-          mobileLink.classList.add("inline-flex");
-        }
-      })
-      .catch(() => {});
-  }
-
-  (() => {
-    const accountMenu = document.querySelector("[data-account-menu]");
-    const accountToggle = document.querySelector("[data-account-toggle]");
-    const accountPanel = document.querySelector("[data-account-panel]");
-
-    if (accountMenu && accountToggle && accountPanel) {
-      const closeAccountMenu = () => {
-        accountPanel.classList.add("hidden");
-        accountToggle.setAttribute("aria-expanded", "false");
-      };
-      accountToggle.addEventListener("click", (event) => {
-        event.stopPropagation();
-        const isOpen = !accountPanel.classList.contains("hidden");
-        if (isOpen) {
-          closeAccountMenu();
-        } else {
-          accountPanel.classList.remove("hidden");
-          accountToggle.setAttribute("aria-expanded", "true");
-          mundilujosCheckAdminStatus();
-        }
-      });
-      document.addEventListener("click", (event) => {
-        if (!accountMenu.contains(event.target)) closeAccountMenu();
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeAccountMenu();
-      });
-    }
-  })();
-
   (() => {
     const menu = document.querySelector("[data-mobile-menu]");
     const openButton = document.querySelector("[data-mobile-menu-open]");
@@ -347,7 +246,6 @@ const featuredPrice = getDisplayPrice(featuredProduct);
 
     openButton.addEventListener("click", () => {
       openMenu();
-      mundilujosCheckAdminStatus();
     });
     closeButton.addEventListener("click", () => closeMenu());
 

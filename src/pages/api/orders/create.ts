@@ -1,6 +1,12 @@
 import type { APIRoute } from "astro";
-import { jwtVerify } from "jose";
 import { getCartCatalog, getProducts, type CartCatalogEntry } from "@/data/products.js";
+import { WOMPI_MOCK } from "@/lib/wompi-mock";
+import {
+  lookupWholesaleByCustomerId,
+  priceLines,
+  WholesaleLookupError,
+  wholesaleCustomerFromReference,
+} from "@/lib/wholesale";
 
 export const prerender = false;
 
@@ -15,20 +21,8 @@ function json(data: unknown, status: number) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
 }
 
-/**
- * Verifica el JWT (HS256) emitido por el plugin "JWT Authentication for WP REST API"
- * usando el mismo secreto configurado como JWT_AUTH_SECRET_KEY en wp-config.php.
- */
-async function verifyCustomerToken(token: string | undefined, secret: string): Promise<number | null> {
-  if (!token) return null;
-  try {
-    const { payload } = await jwtVerify(token, new TextEncoder().encode(secret));
-    const uid = (payload as any)?.data?.user?.id;
-    return uid ? Number(uid) : null;
-  } catch {
-    return null;
-  }
-}
+const formatCop = (value: number) =>
+  new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(value);
 
 interface CheckoutContact {
   firstName?: string;
@@ -42,7 +36,7 @@ interface CheckoutContact {
   postcode?: string;
 }
 
-export const POST: APIRoute = async ({ request, cookies }) => {
+export const POST: APIRoute = async ({ request }) => {
   let body: { transactionId?: string; items?: CartItem[]; contact?: CheckoutContact };
   try {
     body = await request.json();
@@ -60,31 +54,15 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   // un lookup de idempotencia aparte.
   if (items.length === 0) return json({ error: "El carrito está vacío" }, 400);
 
-  // 1. Recalcular el total server-side — nunca confiar en lo que mande el cliente.
-  const catalog = getCartCatalog(await getProducts());
-  const catalogById = new Map(catalog.map((entry) => [entry.cartId, entry]));
-
-  let subtotal = 0;
-  const resolvedItems: { entry: CartCatalogEntry; qty: number }[] = [];
-  for (const item of items) {
-    const qty = Number(item.qty);
-    if (!Number.isFinite(qty) || qty <= 0) {
-      return json({ error: `Cantidad inválida para ${item.cartId}` }, 400);
-    }
-    const entry = catalogById.get(item.cartId);
-    if (!entry) {
-      return json({ error: `Producto no encontrado: ${item.cartId}` }, 400);
-    }
-    subtotal += entry.price * qty;
-    resolvedItems.push({ entry, qty });
-  }
-  const total = subtotal + SHIPPING_COST;
-  const amountInCents = Math.round(total * 100);
-
-  // 2. Verificar la transacción directamente contra Wompi — el cliente ya la
+  // 1. Verificar la transacción directamente contra Wompi — el cliente ya la
   // verificó en confirmacion.astro, pero eso no es de fiar por sí solo.
   const wompiEnv = import.meta.env.PUBLIC_WOMPI_ENV === "production" ? "production" : "sandbox";
-  const wompiHost = wompiEnv === "production" ? "https://production.wompi.co/v1" : "https://sandbox.wompi.co/v1";
+  // Con PUBLIC_WOMPI_MOCK=true (solo en desarrollo) se verifica contra el Wompi simulado local.
+  const wompiHost = WOMPI_MOCK
+    ? `${new URL(request.url).origin}/api/mock-wompi`
+    : wompiEnv === "production"
+      ? "https://production.wompi.co/v1"
+      : "https://sandbox.wompi.co/v1";
 
   let transaction: any;
   try {
@@ -97,6 +75,47 @@ export const POST: APIRoute = async ({ request, cookies }) => {
 
   if (!transaction) return json({ error: "Transacción no encontrada" }, 404);
   if (transaction.status !== "APPROVED") return json({ error: "El pago no está aprobado" }, 400);
+
+  // 2. Recalcular el total server-side — nunca confiar en lo que mande el cliente.
+  const catalog = getCartCatalog(await getProducts());
+  const catalogById = new Map(catalog.map((entry) => [entry.cartId, entry]));
+
+  const resolvedItems: { entry: CartCatalogEntry; qty: number }[] = [];
+  for (const item of items) {
+    const qty = Number(item.qty);
+    if (!Number.isFinite(qty) || qty <= 0) {
+      return json({ error: `Cantidad inválida para ${item.cartId}` }, 400);
+    }
+    const entry = catalogById.get(item.cartId);
+    if (!entry) {
+      return json({ error: `Producto no encontrado: ${item.cartId}` }, 400);
+    }
+    resolvedItems.push({ entry, qty });
+  }
+
+  // Si el cobro fue mayorista, la referencia (que solo genera y firma nuestro servidor)
+  // trae el id del mayorista; los precios se vuelven a pedir al registro, no al navegador.
+  const wholesaleCustomerId = wholesaleCustomerFromReference(transaction.reference);
+  let wholesalePrices: Record<string, number> = {};
+  if (wholesaleCustomerId > 0) {
+    try {
+      const result = await lookupWholesaleByCustomerId(
+        wholesaleCustomerId,
+        resolvedItems.map((l) => l.entry.cartId)
+      );
+      wholesalePrices = result.wholesale ? result.prices : {};
+    } catch (error) {
+      if (error instanceof WholesaleLookupError) {
+        return json({ error: "No se pudo validar el precio mayorista del pedido" }, 502);
+      }
+      throw error;
+    }
+  }
+
+  const priced = priceLines(resolvedItems, wholesalePrices);
+  const total = priced.subtotal + SHIPPING_COST;
+  const amountInCents = Math.round(total * 100);
+
   if (transaction.amount_in_cents !== amountInCents) {
     return json({ error: "El monto de la transacción no coincide con el carrito" }, 400);
   }
@@ -110,6 +129,40 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   }
 
   const basicAuth = "Basic " + Buffer.from(`${wpUser}:${wpPass}`).toString("base64");
+
+  // Un pago solo puede generar UN pedido: antes de crear nada se reserva la transacción de forma
+  // atómica en WordPress. Sin esto, alguien podría pagar una vez y repetir esta llamada para crear
+  // pedidos gratis; si la transacción ya estaba reservada se devuelve el pedido existente.
+  async function claimTransaction(action: "claim" | "complete" | "release", orderId?: number) {
+    const res = await fetch(`${wpUrl}/wp-json/mundilujos/v1/transaction-claim`, {
+      method: "POST",
+      headers: { Authorization: basicAuth, "Content-Type": "application/json" },
+      body: JSON.stringify({ transactionId, action, orderId }),
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return (await res.json()) as {
+      claimed?: boolean;
+      inProgress?: boolean;
+      orderId?: number;
+      number?: string;
+      trackingCode?: string;
+    };
+  }
+
+  let claim: Awaited<ReturnType<typeof claimTransaction>>;
+  try {
+    claim = await claimTransaction("claim");
+  } catch {
+    return json({ error: "No se pudo reservar la transacción en WooCommerce" }, 502);
+  }
+  if (!claim.claimed) {
+    if (claim.orderId) {
+      return json({ orderId: claim.orderId, orderNumber: claim.number ?? claim.orderId, trackingCode: claim.trackingCode ?? null }, 200);
+    }
+    return json({ error: "Este pago ya se está procesando. Intenta de nuevo en unos segundos." }, 409);
+  }
+  // Si algo falla a partir de aquí, se libera la reserva para poder reintentar.
+  const releaseClaim = () => claimTransaction("release").catch(() => undefined);
 
   // 3. Resolver product_id (y variation_id) reales de WooCommerce por slug.
   const productIdCache = new Map<string, number>();
@@ -125,9 +178,11 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   }
 
   const lineItems = [];
-  for (const { entry, qty } of resolvedItems) {
+  for (const line of priced.lines) {
+    const { entry, qty } = line;
     const productId = await resolveProductId(entry.slug);
     if (!productId) {
+      await releaseClaim();
       return json({ error: `Producto no encontrado en WooCommerce: ${entry.slug}` }, 400);
     }
     const variationId = entry.cartId.includes("::") ? Number(entry.cartId.split("::")[1]) : undefined;
@@ -135,15 +190,11 @@ export const POST: APIRoute = async ({ request, cookies }) => {
       product_id: productId,
       ...(variationId ? { variation_id: variationId } : {}),
       quantity: qty,
-      subtotal: String(entry.price * qty),
-      total: String(entry.price * qty),
+      // subtotal = precio normal, total = lo realmente cobrado: WooCommerce muestra el descuento.
+      subtotal: String(line.regularPrice * qty),
+      total: String(line.unitPrice * qty),
     });
   }
-
-  // 4. Si hay un cliente logueado (cookie ml_customer), asociar el pedido a su cuenta.
-  const jwtSecret = import.meta.env.JWT_AUTH_SECRET_KEY as string | undefined;
-  const customerToken = cookies.get("ml_customer")?.value;
-  const customerId = jwtSecret ? await verifyCustomerToken(customerToken, jwtSecret) : null;
 
   // Los datos de contacto vienen del formulario de checkout (guardado en localStorage
   // justo antes de abrir el widget de Wompi) — trae más detalle que lo que Wompi
@@ -171,9 +222,13 @@ export const POST: APIRoute = async ({ request, cookies }) => {
   const state = contact?.state ?? "";
   const postcode = contact?.postcode ?? "";
 
+  const isWholesaleOrder = wholesaleCustomerId > 0;
+
   const orderPayload = {
-    status: "processing",
-    customer_id: customerId ?? 0,
+    // Primer estado tras un pago aprobado: "En espera" (el equipo lo pasa luego a "Preparando pedido").
+    status: "on-hold",
+    // Un pedido mayorista queda asociado al usuario mayorista en WooCommerce.
+    ...(isWholesaleOrder ? { customer_id: wholesaleCustomerId } : {}),
     transaction_id: transactionId,
     billing: {
       first_name: firstName,
@@ -200,10 +255,17 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     meta_data: [
       { key: "_wompi_reference", value: transaction.reference },
       ...(contact?.document ? [{ key: "_billing_document", value: contact.document }] : []),
+      ...(isWholesaleOrder
+        ? [
+            { key: "_ml_wholesale", value: "1" },
+            { key: "_ml_wholesale_customer_id", value: String(wholesaleCustomerId) },
+            { key: "_ml_wholesale_savings", value: String(priced.savings) },
+          ]
+        : []),
     ],
   };
 
-  // 5. Crear el pedido en WooCommerce.
+  // 4. Crear el pedido en WooCommerce.
   let order: any;
   try {
     const res = await fetch(`${wpUrl}/wp-json/wc/v3/orders`, {
@@ -213,11 +275,41 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     });
     order = await res.json();
     if (!res.ok) {
+      // WooCommerce rechazó el pedido explícitamente: se libera la reserva para poder reintentar.
+      await releaseClaim();
       return json({ error: order?.message ?? "WooCommerce rechazó el pedido" }, 502);
     }
   } catch {
+    // Error de red: no se sabe si el pedido llegó a crearse, así que NO se libera la reserva
+    // (evita duplicados; vence sola a los 10 minutos y se puede reintentar).
     return json({ error: "No se pudo crear el pedido en WooCommerce" }, 502);
   }
 
-  return json({ orderId: order.id, orderNumber: order.number ?? order.id }, 201);
+  // Se asocia el pedido creado a la transacción (los reintentos devolverán este mismo pedido).
+  await claimTransaction("complete", order.id).catch(() => undefined);
+
+  // 5. Nota interna para el equipo: pedido mayorista, para revisarlo (documento/correo).
+  if (isWholesaleOrder) {
+    const discounted = priced.lines.filter((l) => l.wholesaleApplied).length;
+    const note =
+      `PEDIDO MAYORISTA — precio mayorista aplicado a ${discounted} de ${priced.lines.length} producto(s). ` +
+      `Ahorro: ${formatCop(priced.savings)}. Cliente mayorista #${wholesaleCustomerId}` +
+      (contact?.document ? `, documento ${contact.document}` : "") +
+      (email ? `, correo ${email}` : "") +
+      ". Verificar antes de despachar.";
+    try {
+      await fetch(`${wpUrl}/wp-json/wc/v3/orders/${order.id}/notes`, {
+        method: "POST",
+        headers: { Authorization: basicAuth, "Content-Type": "application/json" },
+        body: JSON.stringify({ note, customer_note: false }),
+      });
+    } catch {
+      // La nota es informativa; el pedido ya está creado.
+    }
+  }
+
+  return json(
+    { orderId: order.id, orderNumber: order.number ?? order.id, trackingCode: order.tracking_code ?? null },
+    201
+  );
 };

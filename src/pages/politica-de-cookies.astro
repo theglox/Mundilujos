@@ -1,0 +1,57 @@
+---
+import LegalPage from "@/components/LegalPage.astro";
+
+const sections = [
+  {
+    title: "¿Qué son las cookies?",
+    paragraphs: [
+      "Las cookies son pequeños archivos que un sitio web guarda en su navegador para recordar información. Junto con tecnologías similares, como el almacenamiento local del navegador (localStorage), permiten que el sitio funcione correctamente y recuerde sus preferencias.",
+    ],
+  },
+  {
+    title: "Qué usamos en este sitio",
+    paragraphs: [
+      "Actualmente este sitio utiliza únicamente almacenamiento estrictamente necesario para su funcionamiento. No es necesario iniciar sesión para comprar. No usamos cookies de analítica, publicidad ni seguimiento propias.",
+    ],
+    items: [
+      "Sesión de administración (cookies «ml_admin» y «ml_admin_hint»): solo se crean para el personal autorizado que accede al panel de administración. Los visitantes y clientes no reciben estas cookies.",
+      "Carrito de compras (almacenamiento local «atelier-ko-cart»): guarda los productos y cantidades que usted agrega al carrito en su propio dispositivo.",
+      "Datos de contacto del pago (almacenamiento local «mundilujos-checkout-contact»): guarda temporalmente los datos del formulario de compra mientras se completa el pago y se elimina al confirmarse.",
+    ],
+  },
+  {
+    title: "Servicios de terceros",
+    paragraphs: [
+      "Algunas funciones incorporan servicios de terceros que pueden establecer sus propias cookies o recibir información técnica como su dirección IP, de acuerdo con sus propias políticas:",
+    ],
+    items: [
+      "Wompi: pasarela de pagos que se carga durante el proceso de pago.",
+      "Google Maps: mapa de ubicación de nuestro local, incorporado en algunas páginas.",
+      "Google Fonts: tipografías del sitio.",
+    ],
+  },
+  {
+    title: "Cómo gestionar las cookies",
+    paragraphs: [
+      "Puede bloquear o eliminar las cookies desde la configuración de su navegador. Tenga en cuenta que, si bloquea las cookies o el almacenamiento local necesarios, algunas funciones como el carrito de compras pueden dejar de funcionar.",
+      "Puede consultar cómo hacerlo en la ayuda de su navegador (Chrome, Firefox, Safari o Edge).",
+    ],
+  },
+  {
+    title: "Cambios y contacto",
+    paragraphs: [
+      "Si en el futuro incorporamos cookies de analítica o publicidad, actualizaremos esta política y solicitaremos su consentimiento cuando corresponda. Para cualquier duda puede escribirnos a info@mundilujos.com. Más información sobre el manejo de sus datos en nuestra Política de Tratamiento de Datos Personales.",
+    ],
+  },
+];
+---
+
+<LegalPage
+  title="Política de Cookies"
+  heading="Política de"
+  headingAccent="cookies"
+  description="Información sobre las cookies y el almacenamiento local que utiliza el sitio web de MundiLujos."
+  intro="Te explicamos qué cookies y tecnologías similares utilizamos en este sitio, para qué sirven y cómo puedes controlarlas."
+  sections={sections}
+  updated="Octubre de 2026"
+/>

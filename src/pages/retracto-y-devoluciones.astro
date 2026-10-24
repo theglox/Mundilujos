@@ -1,0 +1,58 @@
+---
+import LegalPage from "@/components/LegalPage.astro";
+
+const sections = [
+  {
+    title: "Derecho de retracto",
+    paragraphs: [
+      "De acuerdo con el artículo 47 de la Ley 1480 de 2011 (Estatuto del Consumidor), cuando la compra se realiza por medios no tradicionales o a distancia, como este sitio web, el consumidor puede retractarse de la compra dentro de los cinco (5) días hábiles siguientes a la entrega del producto, siempre que lo solicite por escrito y el producto cumpla las condiciones indicadas a continuación.",
+    ],
+  },
+  {
+    title: "Condiciones para ejercerlo",
+    items: [
+      "El producto debe estar sin uso, en perfecto estado y con su empaque, accesorios y documentos originales.",
+      "Debe solicitarse por escrito a info@mundilujos.com dentro del plazo indicado, con el número del pedido y los datos del comprador.",
+      "El cliente debe devolver el producto a nuestro almacén; el costo del transporte de la devolución es asumido por el cliente.",
+    ],
+  },
+  {
+    title: "Excepciones",
+    paragraphs: ["Conforme a la ley, el derecho de retracto no aplica en los siguientes casos:"],
+    items: [
+      "Productos personalizados o fabricados conforme a especificaciones del consumidor.",
+      "Productos que, por su naturaleza, no puedan ser devueltos o puedan deteriorarse o caducar con rapidez.",
+      "Productos de uso personal que hayan sido instalados o usados, o a los que se haya retirado el empaque o los sellos de seguridad.",
+      "Compras realizadas en nuestra tienda física, que no son ventas a distancia.",
+    ],
+  },
+  {
+    title: "Devolución del dinero",
+    paragraphs: [
+      "Una vez recibido el producto y verificado su estado, Mundilujos reembolsará el valor pagado por el producto en un plazo máximo de treinta (30) días calendario, por el mismo medio de pago utilizado en la compra original. El valor del flete de envío inicial no será reembolsable cuando haya sido pagado por el cliente a la transportadora.",
+    ],
+  },
+  {
+    title: "Productos con defectos o errores en el pedido",
+    paragraphs: [
+      "Si el producto presenta defectos de fabricación aplica la garantía descrita en nuestra Política de Garantías y Reembolsos, que exige informar cualquier novedad dentro de las 24 horas siguientes a la entrega. Si recibió un producto distinto al pedido, escríbanos de inmediato a info@mundilujos.com y lo corregiremos sin costo para usted.",
+    ],
+  },
+  {
+    title: "Contacto",
+    paragraphs: [
+      "Para ejercer el derecho de retracto o resolver dudas, escríbanos a info@mundilujos.com o visite nuestra tienda en Carrera 16 # 15-50, Centro Comercial Moto Plaza, Local 114, Bogotá.",
+    ],
+  },
+];
+---
+
+<LegalPage
+  title="Retracto y Devoluciones"
+  heading="Retracto y"
+  headingAccent="devoluciones"
+  description="Cómo ejercer el derecho de retracto y solicitar devoluciones en compras a distancia en MundiLujos."
+  intro="Si compraste en nuestro sitio web, la ley te permite retractarte de la compra en ciertos casos. Aquí te explicamos cómo hacerlo."
+  sections={sections}
+  updated="Octubre de 2026"
+/>

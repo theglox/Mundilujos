@@ -1,0 +1,198 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Seguimiento de pedido — MundiLujos"
+  description="Consulta el estado de tu pedido en MundiLujos con el número de seguimiento que recibiste en tu correo."
+>
+  <main id="main-content" class="mx-auto max-w-[640px] px-6 py-16 lg:py-20">
+    <p class="mb-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">Tu pedido</p>
+    <h1 class="font-heading text-[clamp(28px,4vw,40px)] font-bold italic leading-[0.95]">
+      Seguimiento de <span class="text-ink">pedido</span>
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-faded/70">
+      Ingresa el número de seguimiento que te enviamos al correo cuando realizaste tu compra
+      (por ejemplo <span class="font-mono">ML-ABCD2345</span>).
+    </p>
+
+    <form id="track-form" class="mt-8 flex flex-col gap-3 sm:flex-row" novalidate>
+      <label class="sr-only" for="track-code">Número de seguimiento</label>
+      <input
+        id="track-code"
+        name="code"
+        type="text"
+        autocomplete="off"
+        autocapitalize="characters"
+        spellcheck="false"
+        maxlength="14"
+        placeholder="ML-XXXXXXXX"
+        class="font-mono flex-1 rounded-[9px] border border-line px-4 py-3 text-sm uppercase tracking-[0.1em] text-ink focus:border-ink focus:outline-none"
+      />
+      <button
+        id="track-submit"
+        type="submit"
+        class="font-heading rounded-[11px] bg-night px-7 py-3 text-[15px] font-bold italic text-white transition-colors hover:bg-accent disabled:opacity-60"
+      >
+        Consultar
+      </button>
+    </form>
+
+    <p id="track-error" class="mt-5 hidden rounded-[9px] border border-accent/30 bg-accent/10 px-4 py-3 text-sm font-medium text-accent" role="alert"></p>
+
+    <section id="track-result" class="mt-10 hidden" aria-live="polite">
+      <div class="rounded-2xl border border-line bg-paper p-6">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-faded/50">Pedido <span id="res-order"></span></p>
+            <p id="res-date" class="mt-1 text-sm text-faded/60"></p>
+          </div>
+          <span id="res-status" class="font-heading rounded-full bg-night px-4 py-1.5 text-[13px] font-bold italic text-white"></span>
+        </div>
+
+        <ol id="res-steps" class="mt-8 grid grid-cols-3 gap-2"></ol>
+        <p id="res-alert" class="mt-6 hidden rounded-[9px] border border-accent/30 bg-accent/10 px-4 py-3 text-sm font-medium text-accent"></p>
+
+        <div class="mt-8 border-t border-line pt-5">
+          <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-faded/50">Productos</p>
+          <ul id="res-items" class="space-y-2 text-sm text-faded/80"></ul>
+          <p class="mt-5 flex items-center justify-between border-t border-line pt-4 text-sm">
+            <span class="text-faded/60">Total</span>
+            <strong id="res-total" class="font-heading text-lg"></strong>
+          </p>
+        </div>
+      </div>
+      <p class="mt-6 text-center text-sm text-faded/60">
+        ¿Dudas con tu pedido? Escríbenos por
+        <a href="https://wa.me/573101234567" target="_blank" rel="noopener noreferrer" class="font-medium text-ink hover:text-accent">WhatsApp</a>.
+      </p>
+    </section>
+  </main>
+
+  <script is:inline>
+    (() => {
+      const form = document.getElementById("track-form");
+      const input = document.getElementById("track-code");
+      const submit = document.getElementById("track-submit");
+      const errorEl = document.getElementById("track-error");
+      const result = document.getElementById("track-result");
+
+      const STEPS = [
+        { key: "received", label: "Pedido recibido" },
+        { key: "processing", label: "Preparando pedido" },
+        { key: "completed", label: "Entregado" },
+      ];
+      // "En espera" es el primer estado tras el pago: pedido recibido, aún sin empezar a prepararse.
+      const STEP_INDEX = { pending: 0, "on-hold": 0, processing: 1, completed: 2 };
+      const ALERTS = {
+        cancelled: "Este pedido fue cancelado.",
+        refunded: "Este pedido fue reembolsado.",
+        failed: "El pago de este pedido falló. Si ya pagaste, escríbenos por WhatsApp.",
+        "on-hold": "Recibimos tu pedido y tu pago. Pronto comenzaremos a prepararlo.",
+        pending: "Estamos esperando la confirmación de tu pago.",
+      };
+
+      const fmtMoney = (v) =>
+        new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(v);
+      const fmtDate = (iso) =>
+        iso ? new Date(iso).toLocaleDateString("es-CO", { day: "numeric", month: "long", year: "numeric" }) : "";
+
+      function showError(message) {
+        result.classList.add("hidden");
+        errorEl.textContent = message;
+        errorEl.classList.remove("hidden");
+      }
+
+      function render(data) {
+        errorEl.classList.add("hidden");
+        document.getElementById("res-order").textContent = "#" + data.orderNumber;
+        document.getElementById("res-date").textContent = "Realizado el " + fmtDate(data.dateCreated);
+        document.getElementById("res-status").textContent = data.statusLabel;
+        document.getElementById("res-total").textContent = fmtMoney(data.total);
+
+        const failed = ["cancelled", "refunded", "failed"].includes(data.status);
+        const current = failed ? -1 : (STEP_INDEX[data.status] ?? 0);
+        const steps = document.getElementById("res-steps");
+        steps.replaceChildren();
+        steps.classList.toggle("hidden", failed);
+        STEPS.forEach((step, i) => {
+          const done = i <= current;
+          const li = document.createElement("li");
+          li.className = "flex flex-col items-center gap-2 text-center";
+          const dot = document.createElement("span");
+          dot.className =
+            "flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold " +
+            (done ? "bg-accent text-white" : "border border-line bg-base text-faded/40");
+          dot.textContent = done ? "✓" : String(i + 1);
+          const label = document.createElement("span");
+          label.className = "text-xs " + (done ? "font-semibold text-faded" : "text-faded/40");
+          label.textContent = step.label;
+          li.append(dot, label);
+          steps.append(li);
+        });
+
+        const alertEl = document.getElementById("res-alert");
+        const alertText = ALERTS[data.status];
+        alertEl.textContent = alertText ?? "";
+        alertEl.classList.toggle("hidden", !alertText);
+
+        const items = document.getElementById("res-items");
+        items.replaceChildren();
+        (data.items ?? []).forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "flex justify-between gap-4";
+          const name = document.createElement("span");
+          name.textContent = item.name;
+          const qty = document.createElement("span");
+          qty.className = "font-mono text-faded/50";
+          qty.textContent = "x" + item.quantity;
+          li.append(name, qty);
+          items.append(li);
+        });
+
+        result.classList.remove("hidden");
+      }
+
+      async function lookup(rawCode) {
+        const code = rawCode.trim().toUpperCase();
+        if (!code) {
+          showError("Ingresa tu número de seguimiento.");
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = "Consultando…";
+        try {
+          const res = await fetch("/api/orders/track?code=" + encodeURIComponent(code));
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            showError(data.error || "No pudimos consultar el pedido. Intenta de nuevo.");
+            return;
+          }
+          render(data);
+        } catch {
+          showError("No pudimos consultar el pedido. Revisa tu conexión e intenta de nuevo.");
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Consultar";
+        }
+      }
+
+      input.addEventListener("input", () => {
+        input.value = input.value.toUpperCase();
+      });
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        lookup(input.value);
+        const url = new URL(window.location.href);
+        url.searchParams.set("codigo", input.value.trim().toUpperCase());
+        window.history.replaceState({}, "", url);
+      });
+
+      const initial = new URLSearchParams(window.location.search).get("codigo");
+      if (initial) {
+        input.value = initial.toUpperCase();
+        lookup(initial);
+      }
+    })();
+  </script>
+</BaseLayout>
