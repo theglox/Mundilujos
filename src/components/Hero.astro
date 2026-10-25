@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import bikerImg from "@/assets/biker3.png";
 import biker2Img from "@/assets/biker2.png";
+import motoproLogo from "@/assets/brands/motopro-logo.png";
 
 interface Props {
   eyebrow?: string;
@@ -41,7 +42,13 @@ const PARTS = [
 ];
 ---
 
-<section class="relative bg-base" data-hero-explode>
+<!-- Fondo: resplandor rojo arriba al centro que se funde en el negro de la página.
+     -mt/pt del alto del header (74px + 3px de borde) para que el resplandor quede detrás del header transparente. -->
+<section
+  class="relative -mt-[77px] pt-[77px]"
+  style="background: radial-gradient(ellipse 85vw 95vh at 50% 0%, #e01a24 0%, #b0101a 28%, #5a080d 55%, rgb(26 3 4 / 0.6) 78%, transparent 100%);"
+  data-hero-explode
+>
   <!--
     Contenedor max-w-screen-xl también como bloque posicionante de la banda y el biker.
     En pantallas > 1280px ambos quedan contenidos y no siguen creciendo.
@@ -98,7 +105,7 @@ const PARTS = [
       loading="eager"
       decoding="async"
     /> -->
-       <Image
+    <!-- <Image
       src={bikerImg}
       alt="Motociclista MundiLujos"
       widths={[480, 800, 1200]}
@@ -106,16 +113,27 @@ const PARTS = [
       class="pointer-events-none absolute -bottom-20 z-10 hidden lg:right-[10%] lg:block lg:w-[76%] object-contain drop-shadow-2xl"
       loading="eager"
       decoding="async"
+    /> -->
+
+    <!-- Logo MotoPro (en lugar del biker): centrado sobre la carretera, a ~60% de la altura -->
+    <Image
+      src={motoproLogo}
+      alt="MotoPro — Designed for motorcycle racing"
+      widths={[480, 963]}
+      sizes="(max-width:1280px) 46vw, 590px"
+      class="pointer-events-none absolute left-1/2 top-[60%] z-10 hidden w-[46%] -translate-x-1/2 -translate-y-1/2 object-contain drop-shadow-[0_18px_36px_rgba(0,0,0,0.6)] lg:block"
+      loading="eager"
+      decoding="async"
     />
 
-    <!-- Mobile: imagen con franja integrada, visible solo en < lg -->
-    <div class="lg:hidden -mx-0 w-full" aria-hidden="false">
+    <!-- Mobile: logo MotoPro, visible solo en < lg (antes: biker2Img con franja integrada) -->
+    <div class="w-full px-8 pb-8 lg:hidden">
       <Image
-        src={biker2Img}
-        alt="Motociclista MundiLujos"
-        widths={[480, 768, 1024]}
+        src={motoproLogo}
+        alt="MotoPro — Designed for motorcycle racing"
+        widths={[480, 963]}
         sizes="100vw"
-        class="w-full object-cover"
+        class="mx-auto w-full max-w-[480px] object-contain drop-shadow-[0_12px_24px_rgba(0,0,0,0.6)]"
         loading="eager"
         decoding="async"
       />
@@ -125,8 +143,8 @@ const PARTS = [
       <div class="grid items-center gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-x-8">
         <!-- Columna izquierda -->
         <div class="order-1 space-y-5 text-center lg:text-left">
-          <p class="font-mono flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white lg:justify-start lg:text-accent">
-            <span class="hidden h-px w-8 bg-accent lg:inline-block"></span>
+          <p class="font-mono flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white/80 lg:justify-start">
+            <span class="hidden h-px w-8 bg-white/60 lg:inline-block"></span>
             {eyebrow}
           </p>
           {heading ? (
@@ -142,14 +160,14 @@ const PARTS = [
           <div class="flex flex-wrap items-center justify-center gap-3.5 pt-1 lg:justify-start">
             <a
               href={ctaUrl}
-              class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-night px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-accent"
+              class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-accent px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-[#b72d40]"
             >
               {ctaLabel}
               <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
             </a>
             <a
               href={secondaryCtaUrl}
-              class="font-heading rounded-[10px] border border-line px-6.5 py-4 text-[15px] font-bold italic text-faded transition-colors hover:border-night hover:text-night"
+              class="font-heading rounded-[10px] border border-line px-6.5 py-4 text-[15px] font-bold italic text-faded transition-colors hover:border-white hover:text-white"
             >
               {secondaryCtaLabel}
             </a>
@@ -169,7 +187,7 @@ const PARTS = [
               <li>
                 <a
                   href={part.href}
-                  class="group flex items-center gap-3 rounded-[10px] border border-line bg-base/80 px-4 py-3 backdrop-blur-sm transition-colors hover:border-night"
+                  class="group flex items-center gap-3 rounded-[10px] border border-line bg-night/80 px-4 py-3 backdrop-blur-sm transition-colors hover:border-white"
                 >
                   <span class="font-mono text-[11px] font-bold text-accent">{part.n}</span>
                   <span class="font-heading flex-1 text-[15px] italic">{part.label}</span>

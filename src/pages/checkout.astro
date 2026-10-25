@@ -61,7 +61,7 @@ const WIDGET_SRC = WOMPI_MOCK ? "/api/mock-wompi/widget.js" : "https://checkout.
               ¿Eres cliente mayorista? Ingresa tu documento y el correo registrado para ver tu precio mayorista.
             </p>
             <p
-              class="hidden rounded-[9px] border border-[#16a34a]/30 bg-[#16a34a]/10 px-4 py-3 text-sm font-medium text-[#15803d] sm:col-span-2"
+              class="hidden rounded-[9px] border border-[#16a34a]/30 bg-[#16a34a]/10 px-4 py-3 text-sm font-medium text-[#4ade80] sm:col-span-2"
               role="status"
               data-wholesale-status
             ></p>
@@ -107,14 +107,14 @@ const WIDGET_SRC = WOMPI_MOCK ? "/api/mock-wompi/widget.js" : "https://checkout.
         </fieldset>
       </form>
 
-      <aside class="rounded-2xl border border-line bg-base p-6.5 lg:sticky lg:top-24">
+      <aside class="rounded-2xl border border-line bg-surface p-6.5 lg:sticky lg:top-24">
         <h2 class="mb-4.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-faded/60">Tu pedido</h2>
         <div class="ml-scroll mb-4 flex max-h-[240px] flex-col gap-3 overflow-auto" data-checkout-items></div>
         <div class="flex justify-between border-t border-line py-2 text-sm text-faded/80">
           <span>Subtotal</span>
           <span class="font-mono" data-checkout-subtotal>$0</span>
         </div>
-        <div class="hidden justify-between py-2 text-sm font-medium text-[#15803d]" data-checkout-savings-row>
+        <div class="hidden justify-between py-2 text-sm font-medium text-[#4ade80]" data-checkout-savings-row>
           <span>Ahorro mayorista</span>
           <span class="font-mono" data-checkout-savings>-$0</span>
         </div>
@@ -215,7 +215,7 @@ const WIDGET_SRC = WOMPI_MOCK ? "/api/mock-wompi/widget.js" : "https://checkout.
           price.append(old);
         }
         const current = document.createElement("span");
-        current.className = discounted ? "text-[#15803d]" : "";
+        current.className = discounted ? "text-[#4ade80]" : "";
         current.textContent = formatPrice(unit * item.quantity);
         price.append(current);
 

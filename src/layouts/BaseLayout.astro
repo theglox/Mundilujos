@@ -123,7 +123,7 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
       })();
     </script>
   </head>
-  <body class="overflow-x-hidden bg-base text-faded">
+  <body class="overflow-x-hidden text-faded">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-night focus:px-4 focus:py-2 focus:text-sm focus:text-[var(--color-base)]"
@@ -136,5 +136,24 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
     </div>
     {includeFooter && <SiteFooter />}
     <WhatsAppButton />
+    <script is:inline>
+      // Fondo: el negro se vuelve rojo al bajar — publica el progreso de scroll (0–1) en --scroll-p
+      (() => {
+        const root = document.documentElement;
+        let queued = false;
+        const update = () => {
+          queued = false;
+          const max = root.scrollHeight - window.innerHeight;
+          const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          root.style.setProperty("--scroll-p", p.toFixed(3));
+        };
+        const onScroll = () => {
+          if (!queued) { queued = true; requestAnimationFrame(update); }
+        };
+        update();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onScroll);
+      })();
+    </script>
   </body>
 </html>

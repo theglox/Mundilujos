@@ -54,7 +54,7 @@ const total = events.length;
 const mapHref = (place: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place)}`;
 ---
 
-<section class="relative overflow-hidden bg-base py-20" data-evshow>
+<section class="relative overflow-hidden py-20" data-evshow>
   <span aria-hidden="true" class="pointer-events-none absolute -right-10 -top-10 h-[300px] w-[300px] rounded-full border-[40px] border-ink/[0.05]"></span>
   <div class="mx-auto max-w-screen-xl px-6">
     <div class="grid gap-12 lg:grid-cols-[380px_1fr] lg:items-center lg:gap-0">
@@ -83,7 +83,7 @@ const mapHref = (place: string) => `https://www.google.com/maps/search/?api=1&qu
                 href={mapHref(ev.place)}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-night px-7 py-3.5 text-[14px] font-bold italic text-white backdrop-blur-sm transition-colors hover:bg-accent"
+                class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-accent px-7 py-3.5 text-[14px] font-bold italic text-white backdrop-blur-sm transition-colors hover:bg-[#b72d40]"
               >
                 Ver ubicación
                 <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>

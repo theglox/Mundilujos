@@ -26,13 +26,13 @@ const { products, eyebrow = "Recién llegados", heading = "Productos nuevos" } =
       type="button"
       data-carousel-prev
       aria-label="Producto anterior"
-      class="absolute left-2 top-[calc(50%-1.5rem)] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-base text-faded/70 shadow-md transition-colors hover:border-night hover:text-night md:flex"
+      class="absolute left-2 top-[calc(50%-1.5rem)] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-faded/70 shadow-md transition-colors hover:border-white hover:text-white md:flex"
     >‹</button>
     <button
       type="button"
       data-carousel-next
       aria-label="Siguiente producto"
-      class="absolute right-2 top-[calc(50%-1.5rem)] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-base text-faded/70 shadow-md transition-colors hover:border-night hover:text-night md:flex"
+      class="absolute right-2 top-[calc(50%-1.5rem)] z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-line bg-surface text-faded/70 shadow-md transition-colors hover:border-white hover:text-white md:flex"
     >›</button>
 
     <div
@@ -48,7 +48,7 @@ const { products, eyebrow = "Recién llegados", heading = "Productos nuevos" } =
           data-carousel-item
           class="ml-carousel__item w-56 shrink-0 snap-center"
         >
-          <div class="overflow-hidden rounded-2xl border border-line bg-base">
+          <div class="overflow-hidden rounded-2xl border border-line bg-surface">
             <div class="aspect-square">
               {hasImage ? (
                 <img
@@ -81,7 +81,7 @@ const { products, eyebrow = "Recién llegados", heading = "Productos nuevos" } =
   <div class="mt-4 text-center">
     <a
       href="/catalog"
-      class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[13px] font-medium text-faded transition-colors hover:border-night hover:text-night"
+      class="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3 text-[13px] font-medium text-faded transition-colors hover:border-white hover:text-white"
     >
       Ver catálogo completo →
     </a>

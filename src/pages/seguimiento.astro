@@ -32,7 +32,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       <button
         id="track-submit"
         type="submit"
-        class="font-heading rounded-[11px] bg-night px-7 py-3 text-[15px] font-bold italic text-white transition-colors hover:bg-accent disabled:opacity-60"
+        class="font-heading rounded-[11px] bg-accent px-7 py-3 text-[15px] font-bold italic text-white transition-colors hover:bg-[#b72d40] disabled:opacity-60"
       >
         Consultar
       </button>
@@ -47,7 +47,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-faded/50">Pedido <span id="res-order"></span></p>
             <p id="res-date" class="mt-1 text-sm text-faded/60"></p>
           </div>
-          <span id="res-status" class="font-heading rounded-full bg-night px-4 py-1.5 text-[13px] font-bold italic text-white"></span>
+          <span id="res-status" class="font-heading rounded-full bg-white/10 px-4 py-1.5 text-[13px] font-bold italic text-white"></span>
         </div>
 
         <ol id="res-steps" class="mt-8 grid grid-cols-3 gap-2"></ol>
@@ -122,7 +122,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           const dot = document.createElement("span");
           dot.className =
             "flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold " +
-            (done ? "bg-accent text-white" : "border border-line bg-base text-faded/40");
+            (done ? "bg-accent text-white" : "border border-line bg-surface text-faded/40");
           dot.textContent = done ? "✓" : String(i + 1);
           const label = document.createElement("span");
           label.className = "text-xs " + (done ? "font-semibold text-faded" : "text-faded/40");

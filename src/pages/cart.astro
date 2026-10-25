@@ -20,7 +20,7 @@ const cartCatalog = getCartCatalog(products);
     <div class="mt-10 hidden grid-cols-1 items-start gap-9 lg:grid-cols-[1fr_380px]" data-cart-filled>
       <div class="flex flex-col gap-3.5" data-cart-list></div>
 
-      <aside class="rounded-2xl border border-line bg-base p-6.5 lg:sticky lg:top-24">
+      <aside class="rounded-2xl border border-line bg-surface p-6.5 lg:sticky lg:top-24">
         <h2 class="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-faded/60">Resumen</h2>
         <div class="flex justify-between py-2 text-sm text-faded/80">
           <span>Subtotal</span>
@@ -36,7 +36,7 @@ const cartCatalog = getCartCatalog(products);
         </div>
         <a
           href="/checkout"
-          class="font-heading block w-full rounded-[11px] bg-night py-4 text-center text-[15px] font-bold italic text-white transition-opacity hover:opacity-90"
+          class="font-heading block w-full rounded-[11px] bg-accent py-4 text-center text-[15px] font-bold italic text-white transition-opacity hover:opacity-90"
         >
           Continuar al pago →
         </a>
@@ -62,7 +62,7 @@ const cartCatalog = getCartCatalog(products);
     {
       cartCatalog.map((entry) => (
         <template data-product-template={entry.cartId}>
-          <div class="flex gap-4.5 rounded-[14px] border border-line bg-base p-4">
+          <div class="flex gap-4.5 rounded-[14px] border border-line bg-surface p-4">
             <a
               href={`/products/${entry.slug}`}
               class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[11px] bg-[linear-gradient(150deg,#1b1e24,#2a2f38)]"
