@@ -11,7 +11,6 @@ interface CartItem {
   qty: number;
 }
 
-const SHIPPING_COST = 15000;
 const CURRENCY = "COP";
 
 export const POST: APIRoute = async ({ request, clientAddress }) => {
@@ -47,7 +46,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   // El monto SIEMPRE se recalcula en el servidor a partir de los precios reales —
   // nunca se confía en un monto enviado por el cliente. `cartId` puede ser el slug
   // de un producto simple, o "slug::variationId" para una variación específica.
-  const catalog = getCartCatalog(await getProducts());
+  const catalog = getCartCatalog(await getProducts({ fresh: true }));
   const catalogById = new Map(catalog.map((entry) => [entry.cartId, entry]));
 
   const lines: { entry: NonNullable<ReturnType<typeof catalogById.get>>; qty: number }[] = [];
@@ -59,6 +58,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
     const entry = catalogById.get(item.cartId);
     if (!entry) {
       return new Response(JSON.stringify({ error: `Producto no encontrado: ${item.cartId}` }), { status: 400 });
+    }
+    // Se avisa antes de cobrar: un pago aprobado de algo agotado ya no se puede deshacer aquí.
+    if (entry.inStock === false) {
+      return new Response(JSON.stringify({ error: `${entry.name} está agotado. Quítalo del carrito para continuar.` }), { status: 409 });
     }
     lines.push({ entry, qty });
   }
@@ -80,7 +83,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const { subtotal } = priceLines(lines, wholesale.prices);
-  const total = subtotal + SHIPPING_COST;
+  const total = subtotal;
   const amountInCents = Math.round(total * 100);
   const reference = buildReference(wholesale.wholesale ? wholesale.customerId : 0);
 

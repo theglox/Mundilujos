@@ -1,19 +1,31 @@
 ---
+export const prerender = false;
 import ProductCard from "@/components/products/ProductCard.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import CatalogSidebar from "@/components/products/CatalogSidebar.astro";
 import type { FilterGroup } from "@/components/products/CatalogSidebar.astro";
 import { getProductFilters, getProducts, getDisplayPrice } from "@/data/products.js";
 
+// Stock en vivo: se consulta en cada visita (copia de 30 s en memoria y CDN).
+Astro.response.headers.set("Cache-Control", "public, s-maxage=30, stale-while-revalidate=120");
 const products = await getProducts();
 const { categories: allCategories, brands: allBrands } = getProductFilters(products);
 
 /** Slugs cortos usados en los links de categoría (?cat=luces) → etiqueta real de categoría */
 const CATEGORY_SLUGS: Record<string, string> = {
-  luces: "Luces LED",
-  repuestos: "Repuestos",
-  lujos: "Lujos",
+  iluminacion: "Iluminación",
+  "iluminacion-auxiliar": "Iluminación auxiliar",
   accesorios: "Accesorios",
+  racing: "Línea racing",
+  espejos: "Espejos",
+  lujos: "Lujos",
+  manubrio: "Manubrio",
+  manilares: "Manilares",
+  tornillos: "Tornillos",
+  merchandising: "Merchandising",
+  // Enlaces anteriores del sitio (menú, hero, banners) → categorías del portafolio.
+  luces: "Iluminación",
+  repuestos: "Línea racing",
 };
 
 const filterGroups: FilterGroup[] = [
@@ -50,12 +62,12 @@ const filterGroups: FilterGroup[] = [
 
 <BaseLayout
   title="Catálogo — MundiLujos"
-  description="Luces LED, repuestos, lujos y accesorios para motos. Compra al por mayor y al detal en MundiLujos, Bogotá."
+  description="Iluminación, línea racing, lujos y accesorios para motos. Compra al por mayor y al detal en MundiLujos, Bogotá."
 >
   <main id="main-content">
 
     <!-- Breadcrumb -->
-    <nav class="border-b border-line bg-base" aria-label="Breadcrumb">
+    <nav class="border-b border-line" aria-label="Breadcrumb">
       <div class="mx-auto max-w-7xl px-6 py-3.5">
         <ol class="flex items-center gap-1.5 text-xs text-faded/60">
           <li><a href="/" class="transition-colors hover:text-faded">Inicio</a></li>
@@ -110,7 +122,7 @@ const filterGroups: FilterGroup[] = [
             <label class="flex items-center gap-2 text-xs uppercase tracking-wider text-faded/60">
               Ordenar
               <select
-                class="rounded-md border border-line bg-base px-3 py-2 text-xs font-normal normal-case tracking-normal text-faded focus:border-ink focus:outline-none"
+                class="rounded-md border border-line bg-surface px-3 py-2 text-xs font-normal normal-case tracking-normal text-faded focus:border-ink focus:outline-none"
                 data-catalog-sort
               >
                 <option value="featured">Relevancia</option>
@@ -219,7 +231,7 @@ const filterGroups: FilterGroup[] = [
       border: 1px solid var(--color-line);
       font-size: 0.875rem;
       color: var(--faded);
-      background: var(--base);
+      background: var(--surface);
       cursor: pointer;
       transition: border-color 150ms, color 150ms;
     }

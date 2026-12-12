@@ -17,17 +17,17 @@ const SLASH_COLORS = [
 const CATEGORIES = [
   {
     n: "01",
-    label: "Luces LED",
-    description: "Kits H4, barras y luces auxiliares de alto brillo y bajo consumo. Instalación sencilla y garantía real de 6 meses.",
-    href: "/catalog?cat=luces",
+    label: "Iluminación",
+    description: "Direccionales, stops, proyectores, kits LED y luces auxiliares de alto brillo y bajo consumo. Instalación sencilla.",
+    href: "/catalog?cat=iluminacion",
     image: motor2,
     tag: "Alta visibilidad",
   },
   {
     n: "02",
-    label: "Repuestos",
-    description: "Manubrios, filtros, guayas y frenos de las marcas que sí duran: ProTaper, Brembo y K&N, todas originales.",
-    href: "/catalog?cat=repuestos",
+    label: "Línea racing",
+    description: "Filtros, bobinas, cables de alta, carburadores y líneas de freno para sacarle más rendimiento a tu moto.",
+    href: "/catalog?cat=racing",
     image: manubrioImg,
     tag: "Piezas originales",
   },
@@ -51,16 +51,25 @@ const CATEGORIES = [
 ---
 
 <section
-  class="relative overflow-hidden bg-night pb-20 text-white"
+  class="catshow is-blue relative overflow-hidden pb-20 text-white"
   style="clip-path: polygon(0 72px, 50% 0, 100% 72px, 100% 100%, 0 100%); padding-top: calc(72px + 5rem);"
   data-catshow
 >
+  <!-- Temporal: alterna fondo azul / rojo / oscuro para comparar -->
+  <button
+    type="button"
+    data-bg-toggle
+    class="font-mono absolute right-6 top-[88px] z-20 rounded-full border border-white/30 bg-black/25 px-4 py-2 text-[11px] uppercase tracking-widest text-white backdrop-blur-sm transition-colors hover:bg-black/40"
+  >
+    Fondo: azul
+  </button>
+
   <div class="mx-auto max-w-screen-xl px-6">
     <div class="grid gap-12 lg:grid-cols-[380px_1fr] lg:items-center lg:gap-0">
 
       <!-- ── IZQUIERDA: texto + navegación ── -->
       <div class="relative z-10 flex flex-col gap-7">
-        <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-accent/80">
+        <p class="font-mono text-[11px] uppercase tracking-[0.3em] text-accent/80" data-cat-eyebrow>
           Compra por categoría
         </p>
 
@@ -68,7 +77,7 @@ const CATEGORIES = [
           {CATEGORIES.map((cat, i) => (
             <div data-text-panel={i} class="cat-panel space-y-4" style={i !== 0 ? "display:none" : ""}>
               <div class="flex items-center gap-3">
-                <span class="font-mono text-[10px] font-bold text-ink">{cat.n}</span>
+                <span class="font-mono text-[10px] font-bold text-ink" data-cat-n>{cat.n}</span>
                 <span class="h-px max-w-[28px] flex-1 bg-white/20"></span>
                 <span class="font-mono text-[10px] uppercase tracking-widest text-white/40">{cat.tag}</span>
               </div>
@@ -80,6 +89,7 @@ const CATEGORIES = [
               </p>
               <a
                 href={cat.href}
+                data-cat-cta
                 class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-white/10 px-7 py-3.5 text-[14px] font-bold italic text-white backdrop-blur-sm transition-colors hover:bg-accent"
               >
                 Ver productos
@@ -182,6 +192,18 @@ const CATEGORIES = [
 </section>
 
 <style>
+  .catshow         { background: var(--night); transition: background 0.4s ease; }
+  .catshow.is-blue { background: linear-gradient(to right, var(--ink), #0865c5); }
+  /* El número 01–04 es azul: sobre el degradado pasa a oscuro para seguir visible */
+  .catshow.is-blue [data-cat-n] { color: var(--night); }
+  .catshow.is-red  { background: linear-gradient(to right, var(--accent), #8a1420); }
+  /* Sobre rojo, los acentos rojos (etiqueta, subrayado de tabs, hovers) pasan a blanco */
+  .catshow.is-red [data-cat-eyebrow] { color: rgba(255,255,255,0.8); }
+  .catshow.is-red .cat-tab-line      { background: #fff; }
+  .catshow.is-red [data-cat-cta]:hover { background: var(--night); }
+  .catshow.is-red [data-prev]:hover,
+  .catshow.is-red [data-next]:hover  { border-color: #fff; color: #fff; }
+
   @keyframes cat-text-in {
     from { opacity: 0; transform: translateY(12px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -266,6 +288,21 @@ const CATEGORIES = [
         setTimeout(() => { busy = false; }, 520);
       }, 200);
     }
+
+    const bgToggle = root.querySelector("[data-bg-toggle]");
+    const BG_MODES = [
+      { cls: "is-blue", label: "Fondo: azul" },
+      { cls: "is-red",  label: "Fondo: rojo" },
+      { cls: null,      label: "Fondo: oscuro" },
+    ];
+    let bgMode = 0;
+    bgToggle?.addEventListener("click", () => {
+      bgMode = (bgMode + 1) % BG_MODES.length;
+      root.classList.remove("is-blue", "is-red");
+      const mode = BG_MODES[bgMode];
+      if (mode.cls) root.classList.add(mode.cls);
+      bgToggle.textContent = mode.label;
+    });
 
     setTabs(0);
     tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));

@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import heroImg from "@/assets/hero.jpg";
 import { getProducts } from "@/data/products.js";
@@ -19,6 +20,7 @@ import ReviewsSection from "@/components/ReviewsSection.astro";
 import content from "@/data/content.json";
 import feria2RuedasLogo from "@/assets/brands/LOGO-12.png";
 
+Astro.response.headers.set("Cache-Control", "public, s-maxage=30, stale-while-revalidate=120");
 const products = await getProducts();
 // Los "Nuevo" primero y el resto detrás, para que el carrusel tenga recorrido real.
 const carouselProducts = [
@@ -76,7 +78,7 @@ const events = [
 
     <CategoryShowcase />
 
-    <Slider />
+    <!-- <Slider /> -->
 
     <!-- <TileStrip /> -->
 
@@ -86,7 +88,7 @@ const events = [
 
     <FeaturedBanner />
 
-    <BrandShowcase />
+    <!-- <BrandShowcase /> -->
 
     <!-- <EventsStrip events={events} /> -->
 

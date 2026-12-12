@@ -1,6 +1,5 @@
 ---
 import { Image } from "astro:assets";
-import { formatPrice, getDisplayPrice, getProduct } from "@/data/products.js";
 import logo from "@/assets/LOGO-01.png";
 const { currentPath = "/" } = Astro.props;
 
@@ -16,17 +15,9 @@ const navItems = [
   { href: "/nosotros", label: "Nosotros" },
   { href: "/seguimiento", label: "Seguimiento" },
 ];
-
-const featuredProduct = await getProduct("luz-led-u7-doble");
-
-if (!featuredProduct) {
-  throw new Error("Missing required mobile menu product: luz-led-u7-doble");
-}
-
-const featuredPrice = getDisplayPrice(featuredProduct);
 ---
 
-<nav class="sticky top-0 z-50 border-b-[3px] border-accent bg-night text-white backdrop-blur-md" aria-label="Main navigation">
+<nav class="sticky top-0 z-50 border-b-[3px] border-transparent text-white transition-[background-color,border-color] duration-300" aria-label="Main navigation" data-site-nav>
   <div class="mx-auto flex h-[74px] max-w-screen-xl items-center gap-7 px-6">
     <a href="/" class="flex items-center" aria-label="MundiLujos home">
       <Image src={logo} alt="MundiLujos" height={44} />
@@ -37,8 +28,8 @@ const featuredPrice = getDisplayPrice(featuredProduct);
           <a
             href={item.href}
             class:list={[
-              "font-heading rounded-md px-3 py-2 text-[15px] font-bold italic transition-colors hover:text-ink",
-              isActive(item.href) ? "text-ink" : "text-white",
+              "font-heading rounded-md px-3 py-2 text-[15px] font-bold italic text-white transition-colors hover:text-white/70",
+              isActive(item.href) && "underline decoration-white decoration-[3px] underline-offset-8",
             ]}
             aria-current={isActive(item.href) ? "page" : undefined}
           >
@@ -48,15 +39,15 @@ const featuredPrice = getDisplayPrice(featuredProduct);
       }
     </div>
 
-    <form action="/catalog" method="get" class="hidden min-w-[180px] flex-1 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.07] px-3 py-2 md:flex">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7d828b" stroke-width="2" aria-hidden="true">
+    <form action="/catalog" method="get" class="hidden min-w-[180px] flex-1 items-center gap-2 rounded-lg border border-white/25 bg-white/15 px-3 py-2 md:flex">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="2" aria-hidden="true">
         <circle cx="11" cy="11" r="7" /><path d="M21 21l-4-4" />
       </svg>
       <input
         type="search"
         name="q"
         placeholder="Buscar repuestos…"
-        class="w-full bg-transparent text-[13px] text-white placeholder:text-[#7d828b] focus:outline-none"
+        class="w-full bg-transparent text-[13px] text-white placeholder:text-white/75 focus:outline-none"
       />
     </form>
 
@@ -68,18 +59,18 @@ const featuredPrice = getDisplayPrice(featuredProduct);
       href="/cart"
       data-cart-label
       aria-label="Carrito, 0 productos"
-      class="relative flex h-11 w-11 items-center justify-center rounded-[10px] bg-accent text-white transition-colors hover:bg-[#b72d40]"
+      class="relative flex h-11 w-11 items-center justify-center rounded-[10px] bg-ink text-white transition-colors hover:bg-[#0865c5]"
     >
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="9" cy="21" r="1" /><circle cx="20" cy="21" r="1" />
         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
       </svg>
-      <span class="font-mono absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-night bg-ink px-1 text-[11px] font-bold text-night" data-cart-count>0</span>
+      <span class="font-mono absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-night bg-white px-1 text-[11px] font-bold text-night" data-cart-count>0</span>
     </a>
 
     <button
       type="button"
-      class="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:text-ink md:hidden"
+      class="flex h-10 w-10 items-center justify-center rounded-full text-white transition-colors hover:text-white/70 md:hidden"
       aria-label="Abrir menú"
       aria-controls="mobile-menu"
       aria-expanded="false"
@@ -97,7 +88,7 @@ const featuredPrice = getDisplayPrice(featuredProduct);
 
 <div
   id="mobile-menu"
-  class="fixed inset-0 z-[60] hidden h-dvh overflow-hidden bg-base text-ink md:hidden"
+  class="fixed inset-0 z-[60] hidden h-dvh overflow-hidden bg-surface text-ink md:hidden"
   role="dialog"
   aria-modal="true"
   aria-label="Menú móvil"
@@ -165,34 +156,25 @@ const featuredPrice = getDisplayPrice(featuredProduct);
             (<span class="font-mono tabular-nums" data-cart-count>0</span>)
           </a>
         </div>
-
-        <a
-          href={`/products/${featuredProduct.slug}`}
-          class="group block border-y border-line py-4"
-          data-mobile-menu-link
-        >
-          <div class="aspect-[16/10] max-h-[32dvh] overflow-hidden rounded-md bg-[linear-gradient(150deg,#1b1e24,#2a2f38)]">
-            <div class="flex h-full items-end p-4">
-              <span class="font-heading text-2xl font-bold italic text-white">{featuredProduct.name}</span>
-            </div>
-          </div>
-          <div class="mt-3 flex items-end justify-between gap-4">
-            <div class="min-w-0 space-y-1.5">
-              <p class="text-[10px] uppercase tracking-[0.3em] text-faded">Producto destacado</p>
-              <p class="font-heading text-2xl leading-none">{featuredProduct.name}</p>
-              <p class="text-sm leading-relaxed text-faded">{featuredProduct.shortDescription}</p>
-            </div>
-            <p class="shrink-0 pb-0.5 text-xs uppercase tracking-[0.2em] text-accent">
-              {formatPrice(featuredPrice.amount)}
-            </p>
-          </div>
-        </a>
-
       </div>
     </div>
   </div>
 
 <script is:inline>
+  // Header transparente arriba (deja ver el fondo del hero); al hacer scroll pasa a negro difuminado
+  (() => {
+    const nav = document.querySelector("[data-site-nav]");
+    if (!nav) return;
+    const SCROLLED = ["bg-black/70", "backdrop-blur-md", "border-ink"];
+    const update = () => {
+      const scrolled = window.scrollY > 10;
+      SCROLLED.forEach((c) => nav.classList.toggle(c, scrolled));
+      nav.classList.toggle("border-transparent", !scrolled);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+  })();
+
   (() => {
     const menu = document.querySelector("[data-mobile-menu]");
     const openButton = document.querySelector("[data-mobile-menu-open]");

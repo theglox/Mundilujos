@@ -1,19 +1,17 @@
 ---
+export const prerender = false;
 import CartDrawer from "@/components/CartDrawer.astro";
 import ProductCard from "@/components/products/ProductCard.astro";
 import ProductImagePlaceholder from "@/components/products/ProductImagePlaceholder.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { formatPrice, getDisplayPrice, getProducts, getRelated } from "@/data/products.js";
 
-export async function getStaticPaths() {
-  const products = await getProducts();
-  return products.map((product) => ({
-    params: { slug: product.slug },
-    props: { product, related: getRelated(products, product.slug) },
-  }));
-}
-
-const { product, related } = Astro.props;
+// Stock en vivo: la página se genera en cada visita (copia de 15 s en el CDN).
+Astro.response.headers.set("Cache-Control", "public, s-maxage=15, stale-while-revalidate=60");
+const products = await getProducts();
+const product = products.find((p) => p.slug === Astro.params.slug);
+if (!product) return new Response(null, { status: 404, statusText: "Not Found" });
+const related = getRelated(products, product.slug);
 const productUrl = new URL(`/products/${product.slug}`, Astro.site ?? Astro.url.origin).href;
 const waMessage = encodeURIComponent(`Hola, me interesa el producto: ${product.name}. ${productUrl}`);
 
@@ -21,18 +19,68 @@ const isVariable = product.type === "variable";
 const firstVariation = isVariable ? product.variations[0] : null;
 const displayPrice = getDisplayPrice(product);
 
-/** Mapeo visual color → hex para los swatches (no viene de WooCommerce, es solo estilo). */
+/** Mapeo visual color → estilo del swatch (no viene de WooCommerce, es solo estilo). */
 const COLOR_HEX: Record<string, string> = {
-  Negro: "#1a1a1a",
-  Dorado: "#c9a341",
-  Azul: "#1e5fae",
-  Plata: "#c7c9cc",
+  negro: "#1a1a1a",
+  blanco: "#f4f4f2",
+  dorado: "#c9a341",
+  azul: "#1e5fae",
+  "azul claro": "#5fb3e8",
+  plata: "#c7c9cc",
+  rojo: "#d52a36",
+  morado: "#7a3fb0",
+  violeta: "#8a4fd0",
+  verde: "#2f9e57",
+  "verde neon": "#39ff6a",
+  amarillo: "#f2c81c",
+  naranja: "#f08a1c",
+  fucsia: "#d6288f",
+  rosado: "#f4a6c0",
+  gris: "#8a8d93",
+  humo: "#4a4d52",
+  transparente: "#dfe9ee",
+  perlado: "#ece6dc",
 };
+const TORNASOL = "conic-gradient(#3fa9f5, #b66be0, #f06fb0, #f5c04a, #5fd3a5, #3fa9f5)";
 
-const productImages = isVariable ? (firstVariation?.images ?? []) : product.images;
-const activeRef = isVariable ? firstVariation!.ref : product.ref;
-const activeCartId = isVariable ? `${product.slug}::${firstVariation!.id}` : product.slug;
-const activePriceLabel = formatPrice(isVariable ? firstVariation!.price : product.price);
+function swatchStyle(name: string): string {
+  const n = name
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\(.*\)/g, "")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+  if (n.includes("tornasol") || n.includes("cameleon")) return `background:${TORNASOL}`;
+  const exact = COLOR_HEX[n] ?? COLOR_HEX[n.split(" ")[0]];
+  return `background-color:${exact ?? "#9a9a95"}`;
+}
+
+// Opciones elegibles (color / talla) y tabla de variaciones para el script de selección.
+const variationList = isVariable
+  ? product.variations.map((v) => ({
+      id: v.id,
+      color: v.color,
+      size: v.size ?? "",
+      price: v.price,
+      priceLabel: formatPrice(v.price),
+      ref: v.ref,
+      image: v.images[0] ?? "",
+      inStock: v.inStock !== false,
+      cartId: `${product.slug}::${v.id}`,
+    }))
+  : [];
+const colorOptions = [...new Set(variationList.map((v) => v.color).filter(Boolean))];
+const sizeOptions = [...new Set(variationList.map((v) => v.size).filter(Boolean))];
+const initialVariation = isVariable ? (variationList.find((v) => v.inStock) ?? variationList[0]) : null;
+const hasInfo = (variation: { color: string; size: string } | null) =>
+  [variation?.color, variation?.size].filter(Boolean).join(" · ");
+
+const productImages = isVariable ? (initialVariation?.image ? [initialVariation.image] : (firstVariation?.images ?? [])) : product.images;
+const activeRef = isVariable ? initialVariation!.ref : product.ref;
+const activeCartId = isVariable ? initialVariation!.cartId : product.slug;
+const activePriceLabel = formatPrice(isVariable ? initialVariation!.price : product.price);
+const activeInStock = isVariable ? initialVariation!.inStock : product.inStock !== false;
 ---
 
 <BaseLayout
@@ -43,7 +91,7 @@ const activePriceLabel = formatPrice(isVariable ? firstVariation!.price : produc
   <main id="main-content">
 
     <!-- Breadcrumb -->
-    <nav class="border-b border-line bg-base" aria-label="Breadcrumb">
+    <nav class="border-b border-line" aria-label="Breadcrumb">
       <div class="mx-auto max-w-7xl px-6 py-3.5">
         <ol class="flex items-center gap-1.5 text-xs text-faded/60">
           <li><a href="/" class="transition-colors hover:text-faded">Home</a></li>
@@ -127,34 +175,48 @@ const activePriceLabel = formatPrice(isVariable ? firstVariation!.price : produc
             {activePriceLabel}
           </p>
 
-          {isVariable && (
+          {isVariable && colorOptions.length > 0 && (
             <div>
               <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-faded/50">
-                Color: <span data-color-label class="font-semibold text-faded">{firstVariation!.color}</span>
+                Color: <span data-color-label class="font-semibold text-faded">{initialVariation!.color}</span>
               </p>
               <div class="flex flex-wrap gap-2.5" role="group" aria-label="Elegir color">
-                {product.variations.map((variation, i) => (
+                {colorOptions.map((color) => (
                   <button
                     type="button"
-                    data-color-swatch
-                    data-color-name={variation.color}
-                    data-cart-id={`${product.slug}::${variation.id}`}
-                    data-ref={variation.ref}
-                    data-price-label={formatPrice(variation.price)}
-                    data-image={variation.images[0] ?? ""}
-                    class:list={[
-                      "h-8 w-8 rounded-full transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-ink",
-                      i === 0 ? "outline outline-2 outline-offset-2 outline-faded" : "outline outline-1 outline-offset-2 outline-line hover:outline-2 hover:outline-faded/40",
-                    ]}
-                    style={`background-color:${COLOR_HEX[variation.color] ?? "#9a9a95"}`}
-                    aria-label={variation.color}
-                    aria-pressed={i === 0 ? "true" : "false"}
-                    title={variation.color}
+                    data-color-option={color}
+                    class="h-8 w-8 rounded-full outline outline-1 outline-offset-2 outline-line transition-all hover:outline-2 hover:outline-faded/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                    style={swatchStyle(color)}
+                    aria-label={color}
+                    aria-pressed="false"
+                    title={color}
                   />
                 ))}
               </div>
             </div>
           )}
+
+          {isVariable && sizeOptions.length > 0 && (
+            <div>
+              <p class="mb-2.5 text-[11px] font-semibold uppercase tracking-widest text-faded/50">
+                Talla: <span data-size-label class="font-semibold text-faded">{initialVariation!.size}</span>
+              </p>
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Elegir talla">
+                {sizeOptions.map((size) => (
+                  <button
+                    type="button"
+                    data-size-option={size}
+                    class="min-w-11 rounded-lg border border-line px-3.5 py-2 text-sm font-semibold text-faded transition-colors hover:border-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+                    aria-pressed="false"
+                  >
+                    {size}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {isVariable && <script type="application/json" id="product-variations" set:html={JSON.stringify(variationList)} />}
 
           <!-- Descripción -->
           <p class="text-sm leading-relaxed text-faded/70">{product.description}</p>
@@ -176,7 +238,7 @@ const activePriceLabel = formatPrice(isVariable ? firstVariation!.price : produc
             </div>
             <div class="flex justify-between py-2.5 text-sm">
               <dt class="text-faded/60">Disponibilidad</dt>
-              <dd class="font-medium text-[#16a34a]">En stock</dd>
+              <dd class="font-medium" data-stock-text>{activeInStock ? "En stock" : "Agotado"}</dd>
             </div>
           </dl>
 
@@ -207,18 +269,19 @@ const activePriceLabel = formatPrice(isVariable ? firstVariation!.price : produc
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
               </svg>
-              En stock
+              <span data-stock-hint>{activeInStock ? "En stock" : "Agotado"}</span>
             </p>
           </div>
           <div class="flex gap-3">
             <button
               type="button"
               data-add-to-cart={activeCartId}
-              data-product-name={isVariable ? `${product.name} — ${firstVariation!.color}` : product.name}
+              disabled={activeInStock ? undefined : true}
+              data-product-name={isVariable ? `${product.name} — ${hasInfo(initialVariation).replace(" · ", " ")}` : product.name}
               data-product-base-name={product.name}
               data-product-category={product.category}
               data-product-price={activePriceLabel}
-              class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-ink py-4 text-sm font-semibold text-white transition-colors hover:bg-ink/90 active:scale-[0.98]"
+              class="flex flex-1 items-center justify-center gap-2 rounded-lg bg-ink py-4 text-sm font-semibold text-white transition-colors hover:bg-ink/90 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
@@ -336,47 +399,105 @@ const activePriceLabel = formatPrice(isVariable ? firstVariation!.price : produc
       thumb.addEventListener("click", () => showImage(Number(thumb.dataset.galleryThumb)));
     });
 
-    // ── Swatches de color (productos variables) ────────────────────────────────
-    const swatches = Array.from(document.querySelectorAll("[data-color-swatch]"));
-    const priceEl = document.querySelector("[data-variation-price]");
-    const refEl = document.querySelector("[data-variation-ref]");
-    const colorLabelEl = document.querySelector("[data-color-label]");
-    const mainImage = document.querySelector("[data-product-image-wrap] [data-gallery-image]");
+    // ── Selección de color y talla (productos variables) ─────────────────────
+    const variationsNode = document.getElementById("product-variations");
+    if (variationsNode) {
+      const variations = JSON.parse(variationsNode.textContent);
+      const colorBtns = Array.from(document.querySelectorAll("[data-color-option]"));
+      const sizeBtns = Array.from(document.querySelectorAll("[data-size-option]"));
+      const priceEl = document.querySelector("[data-variation-price]");
+      const refEl = document.querySelector("[data-variation-ref]");
+      const colorLabelEl = document.querySelector("[data-color-label]");
+      const sizeLabelEl = document.querySelector("[data-size-label]");
+      const stockText = document.querySelector("[data-stock-text]");
+      const stockHint = document.querySelector("[data-stock-hint]");
+      const mainImage = document.querySelector("[data-product-image-wrap] [data-gallery-image]");
+      const addBtn = document.querySelector("[data-add-to-cart]");
+      const priceFrom = new Set(variations.map((v) => v.price)).size > 1;
 
-    swatches.forEach((swatch) => {
-      swatch.addEventListener("click", () => {
-        swatches.forEach((s) => {
-          const active = s === swatch;
-          s.classList.toggle("outline-2", active);
-          s.classList.toggle("outline-faded", active);
-          s.classList.toggle("outline-1", !active);
-          s.classList.toggle("outline-line", !active);
-          s.setAttribute("aria-pressed", active ? "true" : "false");
+      const find = (color, size) =>
+        variations.find((v) => (!colorBtns.length || v.color === color) && (!sizeBtns.length || v.size === size));
+
+      let current = variations.find((v) => v.inStock) ?? variations[0];
+
+      function style(btn, active, available) {
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.classList.toggle("opacity-40", !available);
+        if (btn.hasAttribute("data-color-option")) {
+          btn.classList.toggle("outline-2", active);
+          btn.classList.toggle("outline-faded", active);
+          btn.classList.toggle("outline-1", !active);
+          btn.classList.toggle("outline-line", !active);
+        } else {
+          btn.classList.toggle("border-ink", active);
+          btn.classList.toggle("bg-ink", active);
+          btn.classList.toggle("text-white", active);
+          btn.classList.toggle("line-through", !available);
+        }
+      }
+
+      function render() {
+        // Una opción se ve "no disponible" si, con la otra elegida, no existe o está agotada.
+        colorBtns.forEach((btn) => {
+          const v = find(btn.dataset.colorOption, current.size);
+          style(btn, btn.dataset.colorOption === current.color, Boolean(v && v.inStock));
+        });
+        sizeBtns.forEach((btn) => {
+          const v = find(current.color, btn.dataset.sizeOption);
+          style(btn, btn.dataset.sizeOption === current.size, Boolean(v && v.inStock));
         });
 
-        if (colorLabelEl) colorLabelEl.textContent = swatch.dataset.colorName;
-        if (refEl) refEl.textContent = swatch.dataset.ref;
+        if (colorLabelEl) colorLabelEl.textContent = current.color;
+        if (sizeLabelEl) sizeLabelEl.textContent = current.size;
+        if (refEl) refEl.textContent = current.ref;
         if (priceEl) {
-          priceEl.innerHTML = "";
-          const prefix = document.createElement("span");
-          prefix.className = "mr-1.5 text-base font-normal text-faded/50";
-          prefix.textContent = "Desde";
-          priceEl.append(prefix, document.createTextNode(" " + swatch.dataset.priceLabel));
+          priceEl.textContent = "";
+          if (priceFrom) {
+            const prefix = document.createElement("span");
+            prefix.className = "mr-1.5 text-base font-normal text-faded/50";
+            prefix.textContent = "Desde";
+            priceEl.append(prefix, document.createTextNode(" "));
+          }
+          priceEl.append(document.createTextNode(current.priceLabel));
         }
+        if (stockText) stockText.textContent = current.inStock ? "En stock" : "Agotado";
+        if (stockHint) stockHint.textContent = current.inStock ? "En stock" : "Agotado";
 
-        // Si la variación tiene foto propia, reemplaza la imagen principal; si no
-        // (caso de hoy, sin fotos reales todavía), se mantiene el placeholder compartido.
-        if (mainImage && swatch.dataset.image) {
-          mainImage.src = swatch.dataset.image;
-        }
+        // Si la variación tiene foto propia, reemplaza la imagen principal; si no se mantiene la actual.
+        if (mainImage && current.image) mainImage.src = current.image;
 
-        if (addButton) {
-          addButton.dataset.addToCart = swatch.dataset.cartId;
-          addButton.dataset.productPrice = swatch.dataset.priceLabel;
-          addButton.dataset.productName = `${addButton.dataset.productBaseName} — ${swatch.dataset.colorName}`;
+        if (addBtn) {
+          addBtn.dataset.addToCart = current.cartId;
+          addBtn.dataset.productPrice = current.priceLabel;
+          addBtn.dataset.productName = `${addBtn.dataset.productBaseName} — ${[current.color, current.size].filter(Boolean).join(" ")}`;
+          addBtn.disabled = !current.inStock;
         }
-      });
-    });
+      }
+
+      // Al elegir un color (o talla) se conserva la otra elección si existe esa combinación;
+      // si no, se toma la primera variación disponible de lo elegido.
+      colorBtns.forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const color = btn.dataset.colorOption;
+          current =
+            find(color, current.size) ??
+            variations.find((v) => v.color === color && v.inStock) ??
+            variations.find((v) => v.color === color);
+          render();
+        })
+      );
+      sizeBtns.forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const size = btn.dataset.sizeOption;
+          current =
+            find(current.color, size) ??
+            variations.find((v) => v.size === size && v.inStock) ??
+            variations.find((v) => v.size === size);
+          render();
+        })
+      );
+      render();
+    }
 
     // ── Cantidad ──────────────────────────────────────────────────────────────
     let qty = 1;

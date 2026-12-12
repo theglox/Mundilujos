@@ -1,23 +1,19 @@
-import { getCollection, type CollectionEntry } from "astro:content";
 import type { FilterGroup } from "@/components/products/CatalogSidebar.astro";
+import { fetchCatalog, type Product, type SimpleProduct, type VariableProduct } from "@/lib/live-catalog";
 
-type ProductEntry = CollectionEntry<"products">;
-export type Product = ProductEntry["data"] & { slug: string };
-export type SimpleProduct = Extract<Product, { type: "simple" }>;
-export type VariableProduct = Extract<Product, { type: "variable" }>;
+export type { Product, SimpleProduct, VariableProduct };
 
 function byName(a: Product, b: Product): number {
   return a.name.localeCompare(b.name);
 }
 
-export async function getProducts(): Promise<Product[]> {
-  const entries = await getCollection("products");
-  return entries.map((entry: ProductEntry) => ({ slug: entry.id, ...entry.data })).sort(byName);
+/** `fresh: true` consulta WordPress en el momento (para cobrar); si no, usa la copia de hasta 30 s. */
+export async function getProducts(options: { fresh?: boolean } = {}): Promise<Product[]> {
+  return [...(await fetchCatalog(options))].sort(byName);
 }
 
 export async function getProduct(slug: string): Promise<Product | undefined> {
   const products = await getProducts();
-  console.log("🚀 ~ getProduct ~ products:", products)
   return products.find((product) => product.slug === slug);
 }
 
@@ -58,8 +54,10 @@ export function getDisplayPrice(product: Product): { amount: number; isFrom: boo
   if (product.type === "simple") {
     return { amount: product.price, isFrom: false };
   }
-  const amount = Math.min(...product.variations.map((v) => v.price));
-  return { amount, isFrom: true };
+  const prices = product.variations.map((v) => v.price);
+  const amount = Math.min(...prices);
+  // "Desde" solo si las variaciones no cuestan lo mismo.
+  return { amount, isFrom: Math.max(...prices) > amount };
 }
 
 /**
@@ -76,6 +74,10 @@ export interface CartCatalogEntry {
   price: number;
   ref: string;
   color?: string;
+  size?: string;
+  /** Variación = producto simple de WooCommerce agrupado: su id es el product_id del pedido. */
+  grouped?: boolean;
+  inStock?: boolean;
 }
 
 export function getCartCatalog(products: Product[]): CartCatalogEntry[] {
@@ -90,18 +92,22 @@ export function getCartCatalog(products: Product[]): CartCatalogEntry[] {
         category: product.category,
         price: product.price,
         ref: product.ref,
+        inStock: product.inStock,
       });
     } else {
       for (const variation of product.variations) {
         entries.push({
           cartId: `${product.slug}::${variation.id}`,
           slug: product.slug,
-          name: `${product.name} — ${variation.color}`,
+          name: `${product.name} — ${[variation.color, variation.size].filter(Boolean).join(" ")}`,
           brand: product.brand,
           category: product.category,
           price: variation.price,
           ref: variation.ref,
           color: variation.color,
+          size: variation.size,
+          grouped: product.grouped,
+          inStock: variation.inStock,
         });
       }
     }

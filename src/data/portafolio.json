@@ -1,0 +1,5812 @@
+[
+ {
+  "id": "P0001",
+  "name": "Camiseta Motopro",
+  "slug": "camiseta-motopro",
+  "category": "Merchandising",
+  "subcategory": "",
+  "description": "Camiseta de la marca Motopro para uso casual y de rodada; se elige talla y color.",
+  "sizes": [
+   "S",
+   "M",
+   "L",
+   "XL"
+  ],
+  "colors": [
+   "Blanco",
+   "Negro"
+  ],
+  "refs": [
+   "PRO03508",
+   "PRO03509",
+   "PRO03510",
+   "PRO03511",
+   "PRO03512",
+   "PRO03513",
+   "PRO03514",
+   "PRO03515"
+  ],
+  "badge": "Nuevo"
+ },
+ {
+  "id": "P0002",
+  "name": "Espejo Stealth Max",
+  "slug": "espejo-stealth-max",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad.",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Plata",
+   "Verde"
+  ],
+  "refs": [
+   "PRO03493",
+   "PRO03175",
+   "PRO03099",
+   "PRO03098",
+   "PRO03102",
+   "PRO03101",
+   "PRO03097",
+   "PRO03100"
+  ],
+  "badge": "Nuevo"
+ },
+ {
+  "id": "P0003",
+  "name": "Alerones Laterales Mini Fibra de Carbono",
+  "slug": "alerones-laterales-mini-fibra-de-carbono",
+  "category": "Accesorios",
+  "subcategory": "Alerones",
+  "description": "Alerones laterales decorativos para el carenaje; aportan estilo deportivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03077"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0004",
+  "name": "Alerón Lateral tipo Fibra de Carbono",
+  "slug": "aleron-lateral-tipo-fibra-de-carbono",
+  "category": "Accesorios",
+  "subcategory": "Alerones",
+  "description": "Alerones laterales decorativos para el carenaje; aportan estilo deportivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03080"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0005",
+  "name": "Alerón Winglet tipo Mt",
+  "slug": "aleron-winglet-tipo-mt",
+  "category": "Accesorios",
+  "subcategory": "Alerones",
+  "description": "Alerón tipo winglet que se instala en la carrocería para dar un look deportivo y agresivo.",
+  "sizes": [],
+  "colors": [
+   "Negro"
+  ],
+  "refs": [
+   "PRO03079"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0006",
+  "name": "Alerón Winglet tipo Mt Fibra de Carbono",
+  "slug": "aleron-winglet-tipo-mt-fibra-de-carbono",
+  "category": "Accesorios",
+  "subcategory": "Alerones",
+  "description": "Alerón tipo winglet que se instala en la carrocería para dar un look deportivo y agresivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03492"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0007",
+  "name": "Alerón Winglet tipo Ninja tipo Fibra de Carbono",
+  "slug": "aleron-winglet-tipo-ninja-tipo-fibra-de-carbono",
+  "category": "Accesorios",
+  "subcategory": "Alerones",
+  "description": "Alerón tipo winglet que se instala en la carrocería para dar un look deportivo y agresivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03078"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0008",
+  "name": "Alerón para Farola",
+  "slug": "aleron-para-farola",
+  "category": "Accesorios",
+  "subcategory": "Alerones",
+  "description": "Alerón decorativo para la farola delantera; mejora la apariencia frontal de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul"
+  ],
+  "refs": [
+   "PRO02390"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0009",
+  "name": "Alerón para Farola tipo Carbono",
+  "slug": "aleron-para-farola-tipo-carbono",
+  "category": "Accesorios",
+  "subcategory": "Alerones",
+  "description": "Alerón decorativo para la farola delantera; mejora la apariencia frontal de la moto; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00009"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0010",
+  "name": "Apagador Yz",
+  "slug": "apagador-yz",
+  "category": "Accesorios",
+  "subcategory": "Apagador",
+  "description": "Apagador que corta el encendido del motor de forma rápida y segura.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01962"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0011",
+  "name": "Apagador de Jet Sky",
+  "slug": "apagador-de-jet-sky",
+  "category": "Accesorios",
+  "subcategory": "Apagador",
+  "description": "Apagador que corta el encendido del motor de forma rápida y segura.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00010"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0012",
+  "name": "Base para Cúpula Importada",
+  "slug": "base-para-cupula-importada",
+  "category": "Accesorios",
+  "subcategory": "Cúpula",
+  "description": "Soporte para instalar la cúpula en la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03081"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0013",
+  "name": "Base para Exploradora Apache 200",
+  "slug": "base-para-exploradora-apache-200",
+  "category": "Accesorios",
+  "subcategory": "Base para exploradora",
+  "description": "Soporte para instalar faros exploradoras en la moto, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02792"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0014",
+  "name": "Base para Exploradora Fz",
+  "slug": "base-para-exploradora-fz",
+  "category": "Accesorios",
+  "subcategory": "Base para exploradora",
+  "description": "Soporte para instalar faros exploradoras en la moto, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02791"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0015",
+  "name": "Base para Exploradora Ns",
+  "slug": "base-para-exploradora-ns",
+  "category": "Accesorios",
+  "subcategory": "Base para exploradora",
+  "description": "Soporte para instalar faros exploradoras en la moto, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02789"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0016",
+  "name": "Base para Exploradora Pulsar",
+  "slug": "base-para-exploradora-pulsar",
+  "category": "Accesorios",
+  "subcategory": "Base para exploradora",
+  "description": "Soporte para instalar faros exploradoras en la moto, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02790"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0017",
+  "name": "Base para Exploradora Universal",
+  "slug": "base-para-exploradora-universal",
+  "category": "Accesorios",
+  "subcategory": "Base para exploradora",
+  "description": "Soporte para instalar faros exploradoras en la moto, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02793"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0018",
+  "name": "Bidón de Gasolina 5 Litros 1.3 Galones con Soporte y Candado",
+  "slug": "bidon-de-gasolina-5-litros-1-3-galones-con-soporte-y-candado",
+  "category": "Accesorios",
+  "subcategory": "Bidón de gasolina",
+  "description": "Bidón de reserva de 5 litros (1.3 galones) con soporte y candado para llevar combustible extra.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02880"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0019",
+  "name": "Bomba Embrague Hidráulico",
+  "slug": "bomba-embrague-hidraulico",
+  "category": "Accesorios",
+  "subcategory": "Bomba embrague Hidráulico",
+  "description": "Bomba hidráulica de embrague para un accionamiento más suave y preciso de la palanca.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02732",
+   "PRO02730",
+   "PRO02731"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0020",
+  "name": "Candado de Alarma Macizo",
+  "slug": "candado-de-alarma-macizo",
+  "category": "Accesorios",
+  "subcategory": "Candado de alarma",
+  "description": "Candado de seguridad con alarma sonora que se activa ante intentos de manipulación.",
+  "sizes": [],
+  "colors": [
+   "Plata"
+  ],
+  "refs": [
+   "PRO02729",
+   "PRO02734"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0021",
+  "name": "Candado de Disco",
+  "slug": "candado-de-disco",
+  "category": "Accesorios",
+  "subcategory": "Candado de disco",
+  "description": "Candado que bloquea el disco de freno para disuadir el robo de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02608"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0022",
+  "name": "Cargador Doble Puerto Carga Rapida 3.1A",
+  "slug": "cargador-doble-puerto-carga-rapida-3-1a",
+  "category": "Accesorios",
+  "subcategory": "Cargador",
+  "description": "Cargador USB de doble puerto con carga rápida para cargar el celular en la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02644"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0023",
+  "name": "Cargador Doble Puerto Carga Rapida 3A",
+  "slug": "cargador-doble-puerto-carga-rapida-3a",
+  "category": "Accesorios",
+  "subcategory": "Cargador",
+  "description": "Cargador USB de doble puerto con carga rápida para cargar el celular en la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02645"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0024",
+  "name": "Cargador Redondo Doble Puerto con Voltímetro 3A",
+  "slug": "cargador-redondo-doble-puerto-con-voltimetro-3a",
+  "category": "Accesorios",
+  "subcategory": "Cargador",
+  "description": "Cargador USB de doble puerto con voltímetro para monitorear el voltaje de la batería.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02647"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0025",
+  "name": "Cargador USB Sencillo",
+  "slug": "cargador-usb-sencillo",
+  "category": "Accesorios",
+  "subcategory": "Cargador",
+  "description": "Cargador USB para cargar el celular durante la marcha.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00042"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0026",
+  "name": "Cúpula Doble Burbuja",
+  "slug": "cupula-doble-burbuja",
+  "category": "Accesorios",
+  "subcategory": "Cúpula",
+  "description": "Cúpula (parabrisas) que desvía el viento y protege al piloto; aporta un aspecto deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Fucsia",
+   "Morado",
+   "Negro",
+   "Rojo",
+   "Transparente",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO02532",
+   "PRO02534",
+   "PRO02533",
+   "PRO02530",
+   "PRO02531",
+   "PRO02536",
+   "PRO02537"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0027",
+  "name": "Cúpula Importada Alto Impacto",
+  "slug": "cupula-importada-alto-impacto",
+  "category": "Accesorios",
+  "subcategory": "Cúpula",
+  "description": "Cúpula (parabrisas) que desvía el viento y protege al piloto; aporta un aspecto deportivo.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Humo",
+   "Morado",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03085",
+   "PRO03082",
+   "PRO02780",
+   "PRO03084",
+   "PRO02779",
+   "PRO03086",
+   "PRO03083"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0028",
+  "name": "Cúpula Importada Alto Impacto Tornasol",
+  "slug": "cupula-importada-alto-impacto-tornasol",
+  "category": "Accesorios",
+  "subcategory": "Cúpula",
+  "description": "Cúpula (parabrisas) que desvía el viento y protege al piloto; aporta un aspecto deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03087"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0029",
+  "name": "Cúpula Importada Alto Impacto Translúcido Tornasol",
+  "slug": "cupula-importada-alto-impacto-translucido-tornasol",
+  "category": "Accesorios",
+  "subcategory": "Cúpula",
+  "description": "Cúpula (parabrisas) que desvía el viento y protege al piloto; aporta un aspecto deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03088"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0030",
+  "name": "Descansa Manos",
+  "slug": "descansa-manos",
+  "category": "Accesorios",
+  "subcategory": "Descansa manos",
+  "description": "Descansa manos que apoya la mano en trayectos largos para reducir la fatiga.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Fucsia",
+   "Gris",
+   "Morado",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02503",
+   "PRO02506",
+   "PRO02502",
+   "PRO02504",
+   "PRO02501",
+   "PRO02505"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0031",
+  "name": "Estabilizador de Barras Motopro NS200",
+  "slug": "estabilizador-de-barras-motopro-ns200",
+  "category": "Accesorios",
+  "subcategory": "Estabilizador de barras",
+  "description": "Estabilizador que une las barras de la suspensión delantera para dar mayor rigidez y estilo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Morado"
+  ],
+  "refs": [
+   "PRO02961",
+   "PRO02962",
+   "PRO02963"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0032",
+  "name": "Estabilizador de Barras Motopro NS200 Tornasol",
+  "slug": "estabilizador-de-barras-motopro-ns200-tornasol",
+  "category": "Accesorios",
+  "subcategory": "Estabilizador de barras",
+  "description": "Estabilizador que une las barras de la suspensión delantera para dar mayor rigidez y estilo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02964"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0033",
+  "name": "Gancho para Manubrio",
+  "slug": "gancho-para-manubrio",
+  "category": "Accesorios",
+  "subcategory": "Gancho para manubrio",
+  "description": "Gancho que se instala en el manubrio para colgar casco o bolsas.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02831",
+   "PRO02829",
+   "PRO02832",
+   "PRO02830"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0034",
+  "name": "Hand Sever Carbón",
+  "slug": "hand-sever-carbon",
+  "category": "Accesorios",
+  "subcategory": "Hand sever",
+  "description": "Protector de manos que cubre puños y manetas de golpes y ramas; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO00119",
+   "PRO00120",
+   "PRO00121",
+   "PRO00122",
+   "PRO00123",
+   "PRO00124",
+   "PRO00125"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0035",
+  "name": "Hand Sever Carbón Tornasol",
+  "slug": "hand-sever-carbon-tornasol",
+  "category": "Accesorios",
+  "subcategory": "Hand sever",
+  "description": "Protector de manos que cubre puños y manetas de golpes y ramas; con acabado tipo fibra de carbono; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02597"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0036",
+  "name": "Hand Sever con Cortavientos",
+  "slug": "hand-sever-con-cortavientos",
+  "category": "Accesorios",
+  "subcategory": "Hand sever",
+  "description": "Protector de manos con cortavientos que reduce el aire y el frío sobre las manos.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Negro"
+  ],
+  "refs": [
+   "PRO02581",
+   "PRO02582",
+   "PRO03178",
+   "PRO02583",
+   "PRO02578"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0037",
+  "name": "Hand Sever con Cortavientos Tornasol",
+  "slug": "hand-sever-con-cortavientos-tornasol",
+  "category": "Accesorios",
+  "subcategory": "Hand sever",
+  "description": "Protector de manos con cortavientos que reduce el aire y el frío sobre las manos; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02584"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0038",
+  "name": "Hidrolavadora Inalámbrica",
+  "slug": "hidrolavadora-inalambrica",
+  "category": "Accesorios",
+  "subcategory": "Hidrolavadora",
+  "description": "Hidrolavadora portátil inalámbrica para lavar la moto con presión de agua.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02721"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0039",
+  "name": "Interruptor Estacionarias",
+  "slug": "interruptor-estacionarias",
+  "category": "Accesorios",
+  "subcategory": "Interruptor",
+  "description": "Interruptor para activar las luces estacionarias.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01958"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0040",
+  "name": "Interruptor de Manubrio Doble",
+  "slug": "interruptor-de-manubrio-doble",
+  "category": "Accesorios",
+  "subcategory": "Interruptor",
+  "description": "Interruptor doble para el manubrio que activa luces o accesorios auxiliares.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02421"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0041",
+  "name": "Kit Convertidor Espejo (ALERON A NAKED)",
+  "slug": "kit-convertidor-espejo-aleron-a-naked",
+  "category": "Accesorios",
+  "subcategory": "Kit convertidor",
+  "description": "Kit adaptador para instalar espejos tipo alerón en la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03061"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0042",
+  "name": "Maletero Adventure 45 LTS",
+  "slug": "maletero-adventure-45-lts",
+  "category": "Accesorios",
+  "subcategory": "Maletero",
+  "description": "Maletero de 45 litros para guardar casco y objetos en viaje.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02733"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0043",
+  "name": "Mando Universal",
+  "slug": "mando-universal",
+  "category": "Accesorios",
+  "subcategory": "Mando universal",
+  "description": "Mando universal para controlar luces o accesorios de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00134"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0044",
+  "name": "Porta Placa Pestaña Acero",
+  "slug": "porta-placa-pestana-acero",
+  "category": "Accesorios",
+  "subcategory": "Porta placa",
+  "description": "Porta placa que fija la placa a la moto y aporta un acabado más deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00211"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0045",
+  "name": "Porta Placa Pestaña Carbón",
+  "slug": "porta-placa-pestana-carbon",
+  "category": "Accesorios",
+  "subcategory": "Porta placa",
+  "description": "Porta placa que fija la placa a la moto y aporta un acabado más deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00212"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0046",
+  "name": "Portacelular Espejo Inalámbrico J001A",
+  "slug": "portacelular-espejo-inalambrico-j001a",
+  "category": "Accesorios",
+  "subcategory": "Portacelular",
+  "description": "Soporte de celular con carga inalámbrica que se fija al espejo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02634"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0047",
+  "name": "Protector de Barras Acrílico",
+  "slug": "protector-de-barras-acrilico",
+  "category": "Accesorios",
+  "subcategory": "Protectores",
+  "description": "Protector acrílico para las barras de la suspensión delantera.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00224"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0048",
+  "name": "Protector de Maniguetas",
+  "slug": "protector-de-maniguetas",
+  "category": "Accesorios",
+  "subcategory": "Protectores",
+  "description": "Protector que cuida las manetas de golpes y caídas.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Fucsia",
+   "Gris",
+   "Morado",
+   "Negro",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00226",
+   "PRO01945",
+   "PRO00227",
+   "PRO00228",
+   "PRO00225",
+   "PRO00230",
+   "PRO00231"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0049",
+  "name": "Protector de Palanca de Cambio X10",
+  "slug": "protector-de-palanca-de-cambio-x10",
+  "category": "Accesorios",
+  "subcategory": "Protectores",
+  "description": "Protector de la palanca de cambios.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Fucsia",
+   "Morado",
+   "Negro",
+   "Rojo",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO00233",
+   "PRO00234",
+   "PRO00235",
+   "PRO00237",
+   "PRO00238",
+   "PRO00239"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0050",
+  "name": "Run LED",
+  "slug": "run-led",
+  "category": "Accesorios",
+  "subcategory": "Run",
+  "description": "Luz auxiliar LED tipo Run para dar mayor visibilidad y estilo a la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02435",
+   "PRO01960"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0051",
+  "name": "Run Sencillo 3 Pasos",
+  "slug": "run-sencillo-3-pasos",
+  "category": "Accesorios",
+  "subcategory": "Run",
+  "description": "Luz auxiliar LED tipo Run para dar mayor visibilidad y estilo a la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01959"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0052",
+  "name": "Run tipo Mt",
+  "slug": "run-tipo-mt",
+  "category": "Accesorios",
+  "subcategory": "Run",
+  "description": "Luz auxiliar LED tipo Run para dar mayor visibilidad y estilo a la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02932"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0053",
+  "name": "Suavizador de Embrague",
+  "slug": "suavizador-de-embrague",
+  "category": "Accesorios",
+  "subcategory": "Suavizador de embrague",
+  "description": "Suaviza el accionamiento de la palanca de embrague y reduce el esfuerzo de la mano.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02820",
+   "PRO02822",
+   "PRO02824",
+   "PRO02828",
+   "PRO02826",
+   "PRO02827",
+   "PRO02823",
+   "PRO02821",
+   "PRO02825"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0054",
+  "name": "Suavizador de Embrague Tornasol",
+  "slug": "suavizador-de-embrague-tornasol",
+  "category": "Accesorios",
+  "subcategory": "Suavizador de embrague",
+  "description": "Suaviza el accionamiento de la palanca de embrague y reduce el esfuerzo de la mano; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02819"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0055",
+  "name": "Switch 2 Pasos Impermeable",
+  "slug": "switch-2-pasos-impermeable",
+  "category": "Accesorios",
+  "subcategory": "Switch",
+  "description": "Interruptor de dos posiciones resistente al agua para accesorios y luces.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02348"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0056",
+  "name": "Tensor de Cadena CNC",
+  "slug": "tensor-de-cadena-cnc",
+  "category": "Accesorios",
+  "subcategory": "Tensor de cadena",
+  "description": "Tensor mecanizado en CNC para ajustar la tensión de la cadena.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02968",
+   "PRO02965",
+   "PRO02969",
+   "PRO02967"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0057",
+  "name": "Tensor de Cadena CNC Tornasol",
+  "slug": "tensor-de-cadena-cnc-tornasol",
+  "category": "Accesorios",
+  "subcategory": "Tensor de cadena",
+  "description": "Tensor mecanizado en CNC para ajustar la tensión de la cadena; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02966"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0058",
+  "name": "Espejo 4 Puntas",
+  "slug": "espejo-4-puntas",
+  "category": "Espejos",
+  "subcategory": "Espejo 4 puntas",
+  "description": "Espejo retrovisor de cuatro puntas de fijación.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02577"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0059",
+  "name": "Espejo Alerón Naked",
+  "slug": "espejo-aleron-naked",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02351"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0060",
+  "name": "Espejo Alerón Naked Carbono",
+  "slug": "espejo-aleron-naked-carbono",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02572"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0061",
+  "name": "Espejo Alerón Naked Grande",
+  "slug": "espejo-aleron-naked-grande",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02508"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0062",
+  "name": "Espejo Alerón Naked Grande H3485 Tornasol",
+  "slug": "espejo-aleron-naked-grande-h3485-tornasol",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02796"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0063",
+  "name": "Espejo Alerón Naked Grande con Direccional",
+  "slug": "espejo-aleron-naked-grande-con-direccional",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; con direccional integrada.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02509"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0064",
+  "name": "Espejo Alerón Naked Híbrido",
+  "slug": "espejo-aleron-naked-hibrido",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02667"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0065",
+  "name": "Espejo Alerón Naked Tornasol",
+  "slug": "espejo-aleron-naked-tornasol",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02510"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0066",
+  "name": "Espejo Alerón Naked V2 H3513",
+  "slug": "espejo-aleron-naked-v2-h3513",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02798"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0067",
+  "name": "Espejo Alerón Naked con Direccional",
+  "slug": "espejo-aleron-naked-con-direccional",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; con direccional integrada.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02637"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0068",
+  "name": "Espejo Alerón Stealth Max",
+  "slug": "espejo-aleron-stealth-max",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02726"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0069",
+  "name": "Espejo Alerón Stealth Max Carbono",
+  "slug": "espejo-aleron-stealth-max-carbono",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02727"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0070",
+  "name": "Espejo Alerón Stealth Max Carenada",
+  "slug": "espejo-aleron-stealth-max-carenada",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; para moto carenada.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03103"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0071",
+  "name": "Espejo Alerón Stealth Max Carenada Carbono",
+  "slug": "espejo-aleron-stealth-max-carenada-carbono",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; con acabado tipo fibra de carbono; para moto carenada.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03104"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0072",
+  "name": "Espejo Alerón Stealth Max Carenada Tornasol",
+  "slug": "espejo-aleron-stealth-max-carenada-tornasol",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; en acabado tornasol (reflejos multicolor); para moto carenada.",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03135"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0073",
+  "name": "Espejo Alerón Stealth Max Tornasol",
+  "slug": "espejo-aleron-stealth-max-tornasol",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02728"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0074",
+  "name": "Espejo Alerón V2 Carbono H3482",
+  "slug": "espejo-aleron-v2-carbono-h3482",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02574"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0075",
+  "name": "Espejo Café Racer Angular",
+  "slug": "espejo-cafe-racer-angular",
+  "category": "Espejos",
+  "subcategory": "Espejo racer",
+  "description": "Espejo retrovisor estilo café racer, de diseño clásico y deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00073"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0076",
+  "name": "Espejo Café Racer Redondo",
+  "slug": "espejo-cafe-racer-redondo",
+  "category": "Espejos",
+  "subcategory": "Espejo racer",
+  "description": "Espejo retrovisor estilo café racer, de diseño clásico y deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00074"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0077",
+  "name": "Espejo Fantasma",
+  "slug": "espejo-fantasma",
+  "category": "Espejos",
+  "subcategory": "Espejo fantasma",
+  "description": "Espejo retrovisor de diseño fantasma, bajo y deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00075"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0078",
+  "name": "Espejo KTM Duke H3437/Y",
+  "slug": "espejo-ktm-duke-h3437-y",
+  "category": "Espejos",
+  "subcategory": "Espejo ktm",
+  "description": "Espejo retrovisor compatible con KTM Duke.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02848"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0079",
+  "name": "Espejo Maxxptr Alerón con Direccional",
+  "slug": "espejo-maxxptr-aleron-con-direccional",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; con direccional integrada.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02482"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0080",
+  "name": "Espejo Maxxptr Alerón sin Direccional",
+  "slug": "espejo-maxxptr-aleron-sin-direccional",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Espejo retrovisor con diseño de alerón, de estilo deportivo; sin direccional.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02262"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0081",
+  "name": "Espejo Ovalado Fibra Carbono",
+  "slug": "espejo-ovalado-fibra-carbono",
+  "category": "Espejos",
+  "subcategory": "Espejo ovalado",
+  "description": "Espejo retrovisor ovalado de diseño deportivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02635"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0083",
+  "name": "Espejo Stealth Max Abatible Carbono H3581",
+  "slug": "espejo-stealth-max-abatible-carbono-h3581",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; con acabado tipo fibra de carbono; abatible: se pliega ante un golpe.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03195"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0084",
+  "name": "Espejo Stealth Max Abatible H3581",
+  "slug": "espejo-stealth-max-abatible-h3581",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; abatible: se pliega ante un golpe.",
+  "sizes": [],
+  "colors": [
+   "Negro"
+  ],
+  "refs": [
+   "PRO03194"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0085",
+  "name": "Espejo Stealth Max Abatible H3581 Tornasol",
+  "slug": "espejo-stealth-max-abatible-h3581-tornasol",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; en acabado tornasol (reflejos multicolor); abatible: se pliega ante un golpe.",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03196"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0086",
+  "name": "Espejo Stealth Max Luna Grande Carbono",
+  "slug": "espejo-stealth-max-luna-grande-carbono",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; con acabado tipo fibra de carbono; con luna grande para mayor visibilidad.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02954"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0087",
+  "name": "Espejo Stealth Max Luna Grande H3556",
+  "slug": "espejo-stealth-max-luna-grande-h3556",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; con luna grande para mayor visibilidad.",
+  "sizes": [],
+  "colors": [
+   "Negro"
+  ],
+  "refs": [
+   "PRO02799"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0088",
+  "name": "Espejo Stealth Max Luna Grande Tornasol",
+  "slug": "espejo-stealth-max-luna-grande-tornasol",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; en acabado tornasol (reflejos multicolor); con luna grande para mayor visibilidad.",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02955"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0089",
+  "name": "Espejo Stealth Max con Direccional",
+  "slug": "espejo-stealth-max-con-direccional",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; con direccional integrada.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03095"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0090",
+  "name": "Espejo Stealth Max con Direccional Carbono",
+  "slug": "espejo-stealth-max-con-direccional-carbono",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; con direccional integrada; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03198"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0091",
+  "name": "Espejo Stealth Max con Direccional Tornasol",
+  "slug": "espejo-stealth-max-con-direccional-tornasol",
+  "category": "Espejos",
+  "subcategory": "Espejo stealth max",
+  "description": "Espejo retrovisor Stealth Max de diseño deportivo y buena visibilidad; con direccional integrada; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03096"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0092",
+  "name": "Espejo Super Motard Metálico 3078",
+  "slug": "espejo-super-motard-metalico-3078",
+  "category": "Espejos",
+  "subcategory": "Espejo super motard",
+  "description": "Espejo retrovisor metálico estilo Super Motard.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00083"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0093",
+  "name": "Espejo Super Motard Metálico Grande 3145",
+  "slug": "espejo-super-motard-metalico-grande-3145",
+  "category": "Espejos",
+  "subcategory": "Espejo super motard",
+  "description": "Espejo retrovisor metálico estilo Super Motard.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02636"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0094",
+  "name": "Espejo con Direccional",
+  "slug": "espejo-con-direccional",
+  "category": "Espejos",
+  "subcategory": "Espejo con direccional",
+  "description": "Espejo retrovisor de reemplazo o personalización para la moto; con direccional integrada.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02632"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0095",
+  "name": "Espejos Luna Grande Fibra de Carbono",
+  "slug": "espejos-luna-grande-fibra-de-carbono",
+  "category": "Espejos",
+  "subcategory": "Espejo luna",
+  "description": "Espejo retrovisor de reemplazo o personalización para la moto; con acabado tipo fibra de carbono; con luna grande para mayor visibilidad.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03020"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0096",
+  "name": "Hand Sever Alerón con Espejo",
+  "slug": "hand-sever-aleron-con-espejo",
+  "category": "Espejos",
+  "subcategory": "Espejo Alerón",
+  "description": "Protector de manos con espejo integrado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02808"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0097",
+  "name": "Hand Sever Fantasma",
+  "slug": "hand-sever-fantasma",
+  "category": "Espejos",
+  "subcategory": "Espejo fantasma",
+  "description": "Protector de manos con espejo integrado estilo fantasma.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02573"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0098",
+  "name": "Bombillo 1 Filamento Bicolor AC/DC",
+  "slug": "bombillo-1-filamento-bicolor-ac-dc",
+  "category": "Iluminación",
+  "subcategory": "Bombillo",
+  "description": "Bombillo LED bicolor (blanco y amarillo) para farola; funciona en corriente AC/DC.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02893"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0099",
+  "name": "Bombillo Bicolor Cerámico 4 Caras AC/DC",
+  "slug": "bombillo-bicolor-ceramico-4-caras-ac-dc",
+  "category": "Iluminación",
+  "subcategory": "Bombillo",
+  "description": "Bombillo LED bicolor (blanco y amarillo) para farola; funciona en corriente AC/DC.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02511"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0100",
+  "name": "Bombillo M3TC Bicolor AC/DC",
+  "slug": "bombillo-m3tc-bicolor-ac-dc",
+  "category": "Iluminación",
+  "subcategory": "Bombillo",
+  "description": "Bombillo LED bicolor (blanco y amarillo) para farola; funciona en corriente AC/DC.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02512"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0101",
+  "name": "Bombillo P9",
+  "slug": "bombillo-p9",
+  "category": "Iluminación",
+  "subcategory": "Bombillo",
+  "description": "Bombillo LED para farola que mejora la iluminación frontal.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03050"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0102",
+  "name": "Direccional Lineal Fija Zxd-04 Mini",
+  "slug": "direccional-lineal-fija-zxd-04-mini",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02897"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0103",
+  "name": "Direccional Lineal Zxd-41",
+  "slug": "direccional-lineal-zxd-41",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco"
+  ],
+  "refs": [
+   "PRO02282",
+   "PRO02565"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0104",
+  "name": "Direccional Mt Zxd-133",
+  "slug": "direccional-mt-zxd-133",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02558"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0105",
+  "name": "Direccional Secuencial Zxd-116",
+  "slug": "direccional-secuencial-zxd-116",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED de luz secuencial que señaliza los giros con efecto de barrido.",
+  "sizes": [],
+  "colors": [
+   "Azul"
+  ],
+  "refs": [
+   "PRO02561"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0106",
+  "name": "Direccional Zxd-01",
+  "slug": "direccional-zxd-01",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo"
+  ],
+  "refs": [
+   "PRO00058"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0107",
+  "name": "Direccional Zxd-02",
+  "slug": "direccional-zxd-02",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo"
+  ],
+  "refs": [
+   "PRO00057"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0108",
+  "name": "Direccional Zxd-09",
+  "slug": "direccional-zxd-09",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo"
+  ],
+  "refs": [
+   "PRO02289"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0109",
+  "name": "Direccional Zxd-09-S",
+  "slug": "direccional-zxd-09-s",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02290",
+   "PRO02291"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0110",
+  "name": "Direccional Zxd-11",
+  "slug": "direccional-zxd-11",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02525"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0111",
+  "name": "Direccional Zxd-117",
+  "slug": "direccional-zxd-117",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02288",
+   "PRO02287"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0112",
+  "name": "Direccional Zxd-125-S",
+  "slug": "direccional-zxd-125-s",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02560"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0113",
+  "name": "Direccional Zxd-13",
+  "slug": "direccional-zxd-13",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul"
+  ],
+  "refs": [
+   "PRO00068",
+   "PRO02294"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0114",
+  "name": "Direccional Zxd-134",
+  "slug": "direccional-zxd-134",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02398",
+   "PRO02299",
+   "PRO02298"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0115",
+  "name": "Direccional Zxd-137",
+  "slug": "direccional-zxd-137",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02519"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0116",
+  "name": "Direccional Zxd-156",
+  "slug": "direccional-zxd-156",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02520"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0117",
+  "name": "Direccional Zxd-157-RGB",
+  "slug": "direccional-zxd-157-rgb",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED multicolor RGB que señaliza los giros y permite personalizar el color.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02522"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0118",
+  "name": "Direccional Zxd-172-RGB",
+  "slug": "direccional-zxd-172-rgb",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED multicolor RGB que señaliza los giros y permite personalizar el color.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02521"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0119",
+  "name": "Direccional Zxd-178",
+  "slug": "direccional-zxd-178",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02524"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0120",
+  "name": "Direccional Zxd-179-RGB",
+  "slug": "direccional-zxd-179-rgb",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED multicolor RGB que señaliza los giros y permite personalizar el color.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02523"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0121",
+  "name": "Direccional Zxd-22",
+  "slug": "direccional-zxd-22",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02310",
+   "PRO02309"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0122",
+  "name": "Direccional Zxd-26",
+  "slug": "direccional-zxd-26",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02304"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0123",
+  "name": "Direccional Zxd-33",
+  "slug": "direccional-zxd-33",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo"
+  ],
+  "refs": [
+   "PRO02296"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0124",
+  "name": "Direccional Zxd-36",
+  "slug": "direccional-zxd-36",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02306",
+   "PRO02305"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0125",
+  "name": "Direccional Zxd-41",
+  "slug": "direccional-zxd-41",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02281"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0126",
+  "name": "Direccional Zxd-57",
+  "slug": "direccional-zxd-57",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02898"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0127",
+  "name": "Direccional Zxd-73",
+  "slug": "direccional-zxd-73",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco"
+  ],
+  "refs": [
+   "PRO02292",
+   "PRO02562"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0128",
+  "name": "Direccional Zxd-92",
+  "slug": "direccional-zxd-92",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02308",
+   "PRO02566",
+   "PRO02307"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0129",
+  "name": "Direccional Zxd-93",
+  "slug": "direccional-zxd-93",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02393",
+   "PRO02303",
+   "PRO02526"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0130",
+  "name": "Direccional Zxd-95",
+  "slug": "direccional-zxd-95",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02302",
+   "PRO02301"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0131",
+  "name": "Direccional Zxd-97",
+  "slug": "direccional-zxd-97",
+  "category": "Iluminación",
+  "subcategory": "Direccionales",
+  "description": "Direccional LED para señalizar los giros de la moto.",
+  "sizes": [],
+  "colors": [
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02933"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0132",
+  "name": "Exploradora 12WFX-JRY",
+  "slug": "exploradora-12wfx-jry",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03153"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0133",
+  "name": "Exploradora 2 LED Lg-Y2",
+  "slug": "exploradora-2-led-lg-y2",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02905"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0134",
+  "name": "Exploradora 2.75MMR-02",
+  "slug": "exploradora-2-75mmr-02",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02907"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0135",
+  "name": "Exploradora 2.75MMR-03",
+  "slug": "exploradora-2-75mmr-03",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02908"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0136",
+  "name": "Exploradora 3 LED Lg-F3",
+  "slug": "exploradora-3-led-lg-f3",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02904"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0137",
+  "name": "Exploradora 3 LED Xysd-YMJP",
+  "slug": "exploradora-3-led-xysd-ymjp",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02569"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0138",
+  "name": "Exploradora 4 LED SYC-Mini 1V1",
+  "slug": "exploradora-4-led-syc-mini-1v1",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02568"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0139",
+  "name": "Exploradora Búho Mty-42W?1V2?",
+  "slug": "exploradora-buho-mty-42w-1v2",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02270"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0140",
+  "name": "Exploradora Fx-Tj-Ty-Dz",
+  "slug": "exploradora-fx-tj-ty-dz",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03154"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0141",
+  "name": "Exploradora JRY-10 Mini",
+  "slug": "exploradora-jry-10-mini",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03152"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0142",
+  "name": "Exploradora LBD-Mini",
+  "slug": "exploradora-lbd-mini",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03155"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0143",
+  "name": "Exploradora Lupa Grande JRY-26",
+  "slug": "exploradora-lupa-grande-jry-26",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02906"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0144",
+  "name": "Exploradora Plástica BYL-Rl-07-Rb",
+  "slug": "exploradora-plastica-byl-rl-07-rb",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02518"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0145",
+  "name": "Exploradora SYC-Mini 1V2",
+  "slug": "exploradora-syc-mini-1v2",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03151"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0146",
+  "name": "Exploradora TD34MINI-JRY",
+  "slug": "exploradora-td34mini-jry",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02567"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0147",
+  "name": "Exploradora TD35-New",
+  "slug": "exploradora-td35-new",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03156"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0148",
+  "name": "Exploradora Xk-3P-20LED-60W-Bicolor",
+  "slug": "exploradora-xk-3p-20led-60w-bicolor",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02315"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0149",
+  "name": "Exploradora Xk-3P-20LED-60W-Federal",
+  "slug": "exploradora-xk-3p-20led-60w-federal",
+  "category": "Iluminación",
+  "subcategory": "Exploradoras",
+  "description": "Faro exploradora LED auxiliar que amplía la iluminación frontal en la vía.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02316"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0150",
+  "name": "Farola Boxer CT100-01-Zc",
+  "slug": "farola-boxer-ct100-01-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02910"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0151",
+  "name": "Farola Duke 390",
+  "slug": "farola-duke-390",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03187"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0152",
+  "name": "Farola Gixxer Sf con Direccionales Integradas",
+  "slug": "farola-gixxer-sf-con-direccionales-integradas",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Direccional LED para señalizar los giros de la moto; con direccional integrada.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01955"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0153",
+  "name": "Farola KTM",
+  "slug": "farola-ktm",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03190"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0154",
+  "name": "Farola NS200 Fi ABS",
+  "slug": "farola-ns200-fi-abs",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03188"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0155",
+  "name": "Farola NS200 RGB",
+  "slug": "farola-ns200-rgb",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco",
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03410",
+   "PRO03411",
+   "PRO03184",
+   "PRO03409"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0156",
+  "name": "Farola Pulsar 180",
+  "slug": "farola-pulsar-180",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03405",
+   "PRO03185",
+   "PRO03406"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0157",
+  "name": "Farola Redonda 5.75-MMMR02-Zc",
+  "slug": "farola-redonda-5-75-mmmr02-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02927"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0158",
+  "name": "Farola Redonda 5.75-MMR10-Zc",
+  "slug": "farola-redonda-5-75-mmr10-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02889"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0159",
+  "name": "Farola Redonda 5.75-MMR12-Zc",
+  "slug": "farola-redonda-5-75-mmr12-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02925"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0160",
+  "name": "Farola Redonda 5.75-MMR13-Zc",
+  "slug": "farola-redonda-5-75-mmr13-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02892"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0161",
+  "name": "Farola Redonda 5.75-MMR15-Zc",
+  "slug": "farola-redonda-5-75-mmr15-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02926"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0162",
+  "name": "Farola Redonda 5.75-MMR17-Zc",
+  "slug": "farola-redonda-5-75-mmr17-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02890"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0163",
+  "name": "Farola Redonda 5C-XTZ-TJ07-Zc",
+  "slug": "farola-redonda-5c-xtz-tj07-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02891"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0164",
+  "name": "Farola Redonda 5C-XTZ-TJ08-Zc",
+  "slug": "farola-redonda-5c-xtz-tj08-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02888"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0165",
+  "name": "Farola Redonda 6C-DTZ-TJ01-Zc",
+  "slug": "farola-redonda-6c-dtz-tj01-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02912"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0166",
+  "name": "Farola Redonda 6C-DTZ-TJ02-Zc",
+  "slug": "farola-redonda-6c-dtz-tj02-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02913"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0167",
+  "name": "Farola Redonda 6C-DTZ-TJ08-Zc",
+  "slug": "farola-redonda-6c-dtz-tj08-zc",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola redonda LED de 5.75 pulgadas para reemplazo o personalización.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02911"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0168",
+  "name": "Farola XR150",
+  "slug": "farola-xr150",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [
+   "Blanco",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03412",
+   "PRO03189"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0169",
+  "name": "Farola XTZ125",
+  "slug": "farola-xtz125",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco",
+   "Negro"
+  ],
+  "refs": [
+   "PRO03407",
+   "PRO03408",
+   "PRO03186"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0170",
+  "name": "Farola neón Integrada NS200",
+  "slug": "farola-neon-integrada-ns200",
+  "category": "Iluminación",
+  "subcategory": "Farolas",
+  "description": "Farola LED de reemplazo para el modelo indicado, con mejor iluminación y estilo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02420"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0171",
+  "name": "M2PRO-H4 10000 Lm",
+  "slug": "m2pro-h4-10000-lm",
+  "category": "Iluminación",
+  "subcategory": "Bombillo",
+  "description": "Bombillo LED H4 de 10.000 lúmenes para una iluminación frontal muy potente.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02404"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0172",
+  "name": "Motoled 12000 Lm (MT8 MAX)",
+  "slug": "motoled-12000-lm-mt8-max",
+  "category": "Iluminación",
+  "subcategory": "Motoled",
+  "description": "Bombillo LED de alta potencia para farola, con gran cantidad de lúmenes.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00193"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0173",
+  "name": "Motoled 8000 Lm (M4PLUS-CSP)",
+  "slug": "motoled-8000-lm-m4plus-csp",
+  "category": "Iluminación",
+  "subcategory": "Motoled",
+  "description": "Bombillo LED de alta potencia para farola, con gran cantidad de lúmenes.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00195"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0174",
+  "name": "Motoled 8000 Lm (MT8-D)",
+  "slug": "motoled-8000-lm-mt8-d",
+  "category": "Iluminación",
+  "subcategory": "Motoled",
+  "description": "Bombillo LED de alta potencia para farola, con gran cantidad de lúmenes.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02269"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0175",
+  "name": "Motoled 8000 Lm Bicolor (M4PLUS-WY)",
+  "slug": "motoled-8000-lm-bicolor-m4plus-wy",
+  "category": "Iluminación",
+  "subcategory": "Motoled",
+  "description": "Bombillo LED de alta potencia para farola, con gran cantidad de lúmenes.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02894"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0176",
+  "name": "Proyector LED SGQ-By",
+  "slug": "proyector-led-sgq-by",
+  "category": "Iluminación",
+  "subcategory": "Proyector",
+  "description": "Proyector LED con lente que concentra el haz de luz para una iluminación más nítida.",
+  "sizes": [],
+  "colors": [
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02516"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0177",
+  "name": "Proyector LED SGQ-Mini-FHL",
+  "slug": "proyector-led-sgq-mini-fhl",
+  "category": "Iluminación",
+  "subcategory": "Proyector",
+  "description": "Proyector LED con lente que concentra el haz de luz para una iluminación más nítida.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02555"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0178",
+  "name": "Proyector LED Sd-02",
+  "slug": "proyector-led-sd-02",
+  "category": "Iluminación",
+  "subcategory": "Proyector",
+  "description": "Proyector LED con lente que concentra el haz de luz para una iluminación más nítida.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02914"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0179",
+  "name": "Proyector de Stop SGQ-Mini-FHL",
+  "slug": "proyector-de-stop-sgq-mini-fhl",
+  "category": "Iluminación",
+  "subcategory": "Proyector",
+  "description": "Proyector LED para luz de stop con haz concentrado y mayor visibilidad.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02934"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0180",
+  "name": "Stop Integrado 3D RGB",
+  "slug": "stop-integrado-3d-rgb",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03070"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0181",
+  "name": "Stop Integrado CT100-WD01",
+  "slug": "stop-integrado-ct100-wd01",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02917"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0182",
+  "name": "Stop Integrado CT100-WD02",
+  "slug": "stop-integrado-ct100-wd02",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02918"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0183",
+  "name": "Stop Integrado CT100-WD03",
+  "slug": "stop-integrado-ct100-wd03",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02919"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0184",
+  "name": "Stop Integrado Gixxer",
+  "slug": "stop-integrado-gixxer",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [
+   "Humo"
+  ],
+  "refs": [
+   "PRO02570"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0185",
+  "name": "Stop Integrado Gixxer Translúcido",
+  "slug": "stop-integrado-gixxer-translucido",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02736"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0186",
+  "name": "Stop Integrado LED Boxer",
+  "slug": "stop-integrado-led-boxer",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02557"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0187",
+  "name": "Stop Integrado LED GN",
+  "slug": "stop-integrado-led-gn",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02556"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0188",
+  "name": "Stop Integrado Ns Panal",
+  "slug": "stop-integrado-ns-panal",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Morado",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03033",
+   "PRO03034",
+   "PRO03032"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0189",
+  "name": "Stop Integrado Ojos Wd-01",
+  "slug": "stop-integrado-ojos-wd-01",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02915"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0190",
+  "name": "Stop Integrado Universal (D-159)",
+  "slug": "stop-integrado-universal-d-159",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [
+   "neón azul",
+   "neón blanco",
+   "neón rojo"
+  ],
+  "refs": [
+   "PRO03090",
+   "PRO03089",
+   "PRO03071"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0191",
+  "name": "Stop Integrado Universal (T-5206)",
+  "slug": "stop-integrado-universal-t-5206",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [
+   "neón azul",
+   "neón blanco",
+   "neón rojo"
+  ],
+  "refs": [
+   "PRO03072",
+   "PRO03092",
+   "PRO03091"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0192",
+  "name": "Stop Integrado Universal Rx (T-5585)",
+  "slug": "stop-integrado-universal-rx-t-5585",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03076"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0193",
+  "name": "Stop Integrado Universal Secuencial (T-5628)",
+  "slug": "stop-integrado-universal-secuencial-t-5628",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03093",
+   "PRO03073"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0194",
+  "name": "Stop Integrado Universal Super LED (T-5639)",
+  "slug": "stop-integrado-universal-super-led-t-5639",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03074"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0195",
+  "name": "Stop Integrado Universal neón Mini (T-5574)",
+  "slug": "stop-integrado-universal-neon-mini-t-5574",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03075",
+   "PRO03094"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0196",
+  "name": "Stop Integrado YMWD",
+  "slug": "stop-integrado-ymwd",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02928"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0197",
+  "name": "Stop Integrado YMWD-01",
+  "slug": "stop-integrado-ymwd-01",
+  "category": "Iluminación",
+  "subcategory": "Stop integrado",
+  "description": "Stop LED integrado que combina luz de freno y de posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02916"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0198",
+  "name": "Bombillo de Direccional Fijo X10",
+  "slug": "bombillo-de-direccional-fijo-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillos",
+  "description": "Bombillos LED para direccional, empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Blanco",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02723",
+   "PRO02724",
+   "PRO02794"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0199",
+  "name": "Bombillo de Direccional Flash X10",
+  "slug": "bombillo-de-direccional-flash-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillos",
+  "description": "Bombillos LED para direccional, empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Amarillo"
+  ],
+  "refs": [
+   "PRO00025"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0200",
+  "name": "Bombillo de Direccional RGB X10",
+  "slug": "bombillo-de-direccional-rgb-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillos",
+  "description": "Bombillos LED para direccional, empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03049"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0201",
+  "name": "Bombillo de Stop Fijo X10",
+  "slug": "bombillo-de-stop-fijo-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillos",
+  "description": "Bombillos LED para stop, empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02885"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0202",
+  "name": "Bombillo de Stop Flash X10",
+  "slug": "bombillo-de-stop-flash-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillos",
+  "description": "Bombillos LED para stop, empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Blanco",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02795",
+   "PRO02725",
+   "PRO00030"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0203",
+  "name": "Cocuyo RGB con Control",
+  "slug": "cocuyo-rgb-con-control",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillo led control - Cocuyo",
+  "description": "Bombillo LED tipo cocuyo con control para luces auxiliares y decorativas.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02261"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0204",
+  "name": "Módulo 3 LED",
+  "slug": "modulo-3-led",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Módulos",
+  "description": "Módulo LED para luces auxiliares y decorativas de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Azul claro",
+   "Blanco",
+   "Morado",
+   "Rojo",
+   "Rosado",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02334",
+   "PRO02332",
+   "PRO02851",
+   "PRO02330",
+   "PRO02476",
+   "PRO02331",
+   "PRO02335",
+   "PRO02333"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0205",
+  "name": "Módulo 6 LED",
+  "slug": "modulo-6-led",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Módulos",
+  "description": "Módulo LED para luces auxiliares y decorativas de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Rosado",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02340",
+   "PRO02341",
+   "PRO02339"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0206",
+  "name": "Módulo Encapsulado",
+  "slug": "modulo-encapsulado",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Módulos",
+  "description": "Módulo LED para luces auxiliares y decorativas de la moto.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Azul claro",
+   "Blanco",
+   "Morado",
+   "Rojo",
+   "Rosado",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02839",
+   "PRO02837",
+   "PRO02842",
+   "PRO02835",
+   "PRO02841",
+   "PRO02836",
+   "PRO02840",
+   "PRO02838"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0207",
+  "name": "Módulo de Flasheo",
+  "slug": "modulo-de-flasheo",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Módulos",
+  "description": "Módulo LED para luces auxiliares y decorativas de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02843"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0208",
+  "name": "T10 Federal X10",
+  "slug": "t10-federal-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillo led - Cocuyo",
+  "description": "Bombillo LED T10 (cocuyo) para luces de posición, tablero o decorativas; empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01936"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0209",
+  "name": "T10 Fijo X10",
+  "slug": "t10-fijo-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillo led - Cocuyo",
+  "description": "Bombillo LED T10 (cocuyo) para luces de posición, tablero o decorativas; empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Azul claro",
+   "Blanco",
+   "Morado",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02474",
+   "PRO00268",
+   "PRO02429",
+   "PRO00269",
+   "PRO02428",
+   "PRO00270",
+   "PRO02427"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0210",
+  "name": "T10 Flash X10",
+  "slug": "t10-flash-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillo led - Cocuyo",
+  "description": "Bombillo LED T10 (cocuyo) para luces de posición, tablero o decorativas; empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Azul claro",
+   "Blanco",
+   "Morado",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02475",
+   "PRO00271",
+   "PRO02424",
+   "PRO00272",
+   "PRO02426",
+   "PRO00273",
+   "PRO02425"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0211",
+  "name": "T10 Plano-COB Fijo X10",
+  "slug": "t10-plano-cob-fijo-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillo led - Cocuyo",
+  "description": "Bombillo LED T10 (cocuyo) para luces de posición, tablero o decorativas; empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Azul claro",
+   "Blanco",
+   "Morado",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO03046",
+   "PRO03047",
+   "PRO03045",
+   "PRO03042",
+   "PRO03048",
+   "PRO03044"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0212",
+  "name": "T10 Plano-COB Flash X10",
+  "slug": "t10-plano-cob-flash-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillo led - Cocuyo",
+  "description": "Bombillo LED T10 (cocuyo) para luces de posición, tablero o decorativas; empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Azul claro",
+   "Blanco",
+   "Morado",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO03040",
+   "PRO03038",
+   "PRO03043",
+   "PRO03036",
+   "PRO03039",
+   "PRO03041"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0213",
+  "name": "T10 Plano-COB RGB Flash X10",
+  "slug": "t10-plano-cob-rgb-flash-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillo led - Cocuyo",
+  "description": "Bombillo LED T10 (cocuyo) para luces de posición, tablero o decorativas; empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03037"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0214",
+  "name": "T10 para Tablero X10",
+  "slug": "t10-para-tablero-x10",
+  "category": "Iluminación auxiliar",
+  "subcategory": "Bombillo led - Cocuyo",
+  "description": "Bombillo LED T10 (cocuyo) para luces de posición, tablero o decorativas; empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Blanco"
+  ],
+  "refs": [
+   "PRO02886"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0215",
+  "name": "Bobina Racing Motopro",
+  "slug": "bobina-racing-motopro",
+  "category": "Línea racing",
+  "subcategory": "Bobina",
+  "description": "Bobina de alto rendimiento que entrega una chispa más fuerte para mejor respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02846"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0216",
+  "name": "Bobina Racing NS200",
+  "slug": "bobina-racing-ns200",
+  "category": "Línea racing",
+  "subcategory": "Bobina",
+  "description": "Bobina de alto rendimiento que entrega una chispa más fuerte para mejor respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02640"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0217",
+  "name": "Bujía NGK B8ES (DT)",
+  "slug": "bujia-ngk-b8es-dt",
+  "category": "Línea racing",
+  "subcategory": "Bujías",
+  "description": "Bujía NGK para encendido confiable y buen rendimiento, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02392"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0218",
+  "name": "Bujía NGK CR8E",
+  "slug": "bujia-ngk-cr8e",
+  "category": "Línea racing",
+  "subcategory": "Bujías",
+  "description": "Bujía NGK para encendido confiable y buen rendimiento, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02345"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0219",
+  "name": "Bujía NGK Especial LKAR8A-9 (PULSAR)",
+  "slug": "bujia-ngk-especial-lkar8a-9-pulsar",
+  "category": "Línea racing",
+  "subcategory": "Bujías",
+  "description": "Bujía NGK para encendido confiable y buen rendimiento, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00031"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0220",
+  "name": "Bujía NGK Iridium BR8EIX (DT)",
+  "slug": "bujia-ngk-iridium-br8eix-dt",
+  "category": "Línea racing",
+  "subcategory": "Bujías",
+  "description": "Bujía NGK para encendido confiable y buen rendimiento, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01615"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0221",
+  "name": "Bujía NGK Iridium CR7HIX-J (BOXER)",
+  "slug": "bujia-ngk-iridium-cr7hix-j-boxer",
+  "category": "Línea racing",
+  "subcategory": "Bujías",
+  "description": "Bujía NGK para encendido confiable y buen rendimiento, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01939"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0222",
+  "name": "Bujía NGK Iridium CR8(PULSAR)",
+  "slug": "bujia-ngk-iridium-cr8-pulsar",
+  "category": "Línea racing",
+  "subcategory": "Bujías",
+  "description": "Bujía NGK para encendido confiable y buen rendimiento, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00032"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0223",
+  "name": "Bujía NGK Iridium DR8EIX(AKT)",
+  "slug": "bujia-ngk-iridium-dr8eix-akt",
+  "category": "Línea racing",
+  "subcategory": "Bujías",
+  "description": "Bujía NGK para encendido confiable y buen rendimiento, compatible con el modelo indicado.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00033"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0224",
+  "name": "CDI Racing Motopro NS200 9 Mapas",
+  "slug": "cdi-racing-motopro-ns200-9-mapas",
+  "category": "Línea racing",
+  "subcategory": "Cdi racing",
+  "description": "CDI de alto rendimiento para mejorar el encendido y la respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02639"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0225",
+  "name": "CDI Racing Motopro NS200 Antirrobo",
+  "slug": "cdi-racing-motopro-ns200-antirrobo",
+  "category": "Línea racing",
+  "subcategory": "Cdi racing",
+  "description": "CDI de alto rendimiento para mejorar el encendido y la respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02845"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0226",
+  "name": "Cable de Alta NGK",
+  "slug": "cable-de-alta-ngk",
+  "category": "Línea racing",
+  "subcategory": "Cable de alta",
+  "description": "Cable de alta tensión que conecta la bobina con la bujía.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02833",
+   "PRO02391"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0227",
+  "name": "Capuchón NGK X5",
+  "slug": "capuchon-ngk-x5",
+  "category": "Línea racing",
+  "subcategory": "Capuchones",
+  "description": "Capuchón NGK que protege y conecta la bujía con el cable de alta.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Morado",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02834",
+   "PRO02850",
+   "PRO03065",
+   "PRO02397"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0228",
+  "name": "Carburador 26 MM",
+  "slug": "carburador-26-mm",
+  "category": "Línea racing",
+  "subcategory": "Carburadores",
+  "description": "Carburador de alto flujo para mayor entrega de potencia en motos modificadas.",
+  "sizes": [],
+  "colors": [
+   "Plata"
+  ],
+  "refs": [
+   "PRO02670"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0229",
+  "name": "Carburador 26 MM Tornasol",
+  "slug": "carburador-26-mm-tornasol",
+  "category": "Línea racing",
+  "subcategory": "Carburadores",
+  "description": "Carburador de alto flujo para mayor entrega de potencia en motos modificadas; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02671"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0230",
+  "name": "Carburador 28 MM",
+  "slug": "carburador-28-mm",
+  "category": "Línea racing",
+  "subcategory": "Carburadores",
+  "description": "Carburador de alto flujo para mayor entrega de potencia en motos modificadas.",
+  "sizes": [],
+  "colors": [
+   "Plata"
+  ],
+  "refs": [
+   "PRO00036"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0231",
+  "name": "Carburador 30 MM Tornasol",
+  "slug": "carburador-30-mm-tornasol",
+  "category": "Línea racing",
+  "subcategory": "Carburadores",
+  "description": "Carburador de alto flujo para mayor entrega de potencia en motos modificadas; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO00039"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0232",
+  "name": "Carburador 32 MM",
+  "slug": "carburador-32-mm",
+  "category": "Línea racing",
+  "subcategory": "Carburadores",
+  "description": "Carburador de alto flujo para mayor entrega de potencia en motos modificadas.",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Plata"
+  ],
+  "refs": [
+   "PRO02461",
+   "PRO00040"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0233",
+  "name": "Carburador 32 MM Tornasol",
+  "slug": "carburador-32-mm-tornasol",
+  "category": "Línea racing",
+  "subcategory": "Carburadores",
+  "description": "Carburador de alto flujo para mayor entrega de potencia en motos modificadas; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO01953"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0234",
+  "name": "Carburador FCR39",
+  "slug": "carburador-fcr39",
+  "category": "Línea racing",
+  "subcategory": "Carburadores",
+  "description": "Carburador de alto flujo para mayor entrega de potencia en motos modificadas.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03164"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0235",
+  "name": "Cuba para Carburador Cortina Plana",
+  "slug": "cuba-para-carburador-cortina-plana",
+  "category": "Línea racing",
+  "subcategory": "Cuba para carburador cortina",
+  "description": "Carburador de alto flujo para mayor entrega de potencia en motos modificadas.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Morado",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02687",
+   "PRO02686",
+   "PRO02263",
+   "PRO02685"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0236",
+  "name": "Filtro KYN",
+  "slug": "filtro-kyn",
+  "category": "Línea racing",
+  "subcategory": "Filtros",
+  "description": "Filtro de aire de alto flujo que mejora la respiración del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00109"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0237",
+  "name": "Filtro Mini",
+  "slug": "filtro-mini",
+  "category": "Línea racing",
+  "subcategory": "Filtros",
+  "description": "Filtro de aire de alto flujo que mejora la respiración del motor.",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02668",
+   "PRO02673"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0238",
+  "name": "Filtro RAD",
+  "slug": "filtro-rad",
+  "category": "Línea racing",
+  "subcategory": "Filtros",
+  "description": "Filtro de aire de alto flujo que mejora la respiración del motor.",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00111",
+   "PRO02672"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0239",
+  "name": "Filtro tipo Uni",
+  "slug": "filtro-tipo-uni",
+  "category": "Línea racing",
+  "subcategory": "Filtros",
+  "description": "Filtro de aire de alto flujo que mejora la respiración del motor.",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02430",
+   "PRO00112"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0240",
+  "name": "Flasher Universal",
+  "slug": "flasher-universal",
+  "category": "Línea racing",
+  "subcategory": "Flasher",
+  "description": "Relé intermitente (flasher) que permite el parpadeo correcto de las direccionales LED.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03193"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0241",
+  "name": "Kit Cdi+bobina AKT con Cable de Alta",
+  "slug": "kit-cdi-bobina-akt-con-cable-de-alta",
+  "category": "Línea racing",
+  "subcategory": "Kit",
+  "description": "Bobina de alto rendimiento que entrega una chispa más fuerte para mejor respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02643"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0242",
+  "name": "Kit Cdi+bobina Universal",
+  "slug": "kit-cdi-bobina-universal",
+  "category": "Línea racing",
+  "subcategory": "Kit",
+  "description": "Bobina de alto rendimiento que entrega una chispa más fuerte para mejor respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03192"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0243",
+  "name": "Kit Cdi+bobina XL150 con Cable de Alta",
+  "slug": "kit-cdi-bobina-xl150-con-cable-de-alta",
+  "category": "Línea racing",
+  "subcategory": "Kit",
+  "description": "Bobina de alto rendimiento que entrega una chispa más fuerte para mejor respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03191"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0244",
+  "name": "Kit Racing Bobina y CDI AKT",
+  "slug": "kit-racing-bobina-y-cdi-akt",
+  "category": "Línea racing",
+  "subcategory": "Kit",
+  "description": "Bobina de alto rendimiento que entrega una chispa más fuerte para mejor respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02641"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0245",
+  "name": "Kit Racing Bobina y CDI NS200",
+  "slug": "kit-racing-bobina-y-cdi-ns200",
+  "category": "Línea racing",
+  "subcategory": "Kit",
+  "description": "Bobina de alto rendimiento que entrega una chispa más fuerte para mejor respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02642"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0246",
+  "name": "Kit Racing Motopro Bobina y CDI Antirrobo AKT",
+  "slug": "kit-racing-motopro-bobina-y-cdi-antirrobo-akt",
+  "category": "Línea racing",
+  "subcategory": "Kit",
+  "description": "Bobina de alto rendimiento que entrega una chispa más fuerte para mejor respuesta del motor.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02847"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0247",
+  "name": "Línea de Freno 120 CM",
+  "slug": "linea-de-freno-120-cm",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Dorado",
+   "Fucsia",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rosado",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02716",
+   "PRO02380",
+   "PRO02451",
+   "PRO02450",
+   "PRO02378",
+   "PRO02381",
+   "PRO02528",
+   "PRO02377",
+   "PRO02712",
+   "PRO03058",
+   "PRO02452"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0248",
+  "name": "Línea de Freno 120 CM Tornasol",
+  "slug": "linea-de-freno-120-cm-tornasol",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Tornasol-Amarillo",
+   "Tornasol-Azul",
+   "Tornasol-Morado",
+   "Tornasol-Negro",
+   "Tornasol-Rojo"
+  ],
+  "refs": [
+   "PRO02704",
+   "PRO02945",
+   "PRO02948",
+   "PRO02698",
+   "PRO02949"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0249",
+  "name": "Línea de Freno 140 CM",
+  "slug": "linea-de-freno-140-cm",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Dorado",
+   "Fucsia",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO02718",
+   "PRO02383",
+   "PRO02453",
+   "PRO02454",
+   "PRO02386",
+   "PRO02385",
+   "PRO02529",
+   "PRO02384",
+   "PRO02713",
+   "PRO02382",
+   "PRO02455",
+   "PRO03059"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0250",
+  "name": "Línea de Freno 140 CM Tornasol",
+  "slug": "linea-de-freno-140-cm-tornasol",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Tornasol-Azul",
+   "Tornasol-Dorado",
+   "Tornasol-Fucsia",
+   "Tornasol-Morado",
+   "Tornasol-Negro"
+  ],
+  "refs": [
+   "PRO02951",
+   "PRO03052",
+   "PRO02706",
+   "PRO02953",
+   "PRO02705"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0251",
+  "name": "Línea de Freno 180 CM",
+  "slug": "linea-de-freno-180-cm",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Rosado"
+  ],
+  "refs": [
+   "PRO03060"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0252",
+  "name": "Línea de Freno 50 CM",
+  "slug": "linea-de-freno-50-cm",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Dorado",
+   "Fucsia",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Plata",
+   "Rojo",
+   "Rosado",
+   "Verde",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO02714",
+   "PRO02367",
+   "PRO02443",
+   "PRO02442",
+   "PRO02369",
+   "PRO02371",
+   "PRO02445",
+   "PRO02710",
+   "PRO02370",
+   "PRO03053",
+   "PRO02444",
+   "PRO03054"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0253",
+  "name": "Línea de Freno 50 CM Tornasol",
+  "slug": "linea-de-freno-50-cm-tornasol",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Tornasol-Amarillo",
+   "Tornasol-Azul",
+   "Tornasol-Dorado",
+   "Tornasol-Fucsia",
+   "Tornasol-Morado",
+   "Tornasol-Naranja",
+   "Tornasol-Negro",
+   "Tornasol-Rojo",
+   "Tornasol-Verde"
+  ],
+  "refs": [
+   "PRO02690",
+   "PRO02935",
+   "PRO02936",
+   "PRO02937",
+   "PRO02939",
+   "PRO02692",
+   "PRO02688",
+   "PRO02689",
+   "PRO02691"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0254",
+  "name": "Línea de Freno 80 CM",
+  "slug": "linea-de-freno-80-cm",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Dorado",
+   "Fucsia",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Rosado",
+   "Verde",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO02715",
+   "PRO02375",
+   "PRO02447",
+   "PRO02446",
+   "PRO02373",
+   "PRO02376",
+   "PRO02449",
+   "PRO02372",
+   "PRO02711",
+   "PRO02374",
+   "PRO03056",
+   "PRO02448",
+   "PRO03055"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0255",
+  "name": "Línea de Freno 80 CM Tornasol",
+  "slug": "linea-de-freno-80-cm-tornasol",
+  "category": "Línea racing",
+  "subcategory": "Línea de freno",
+  "description": "Línea de freno de alta resistencia que mejora la respuesta y firmeza del frenado.",
+  "sizes": [],
+  "colors": [
+   "Tornasol-Amarillo",
+   "Tornasol-Azul",
+   "Tornasol-Dorado",
+   "Tornasol-Fucsia",
+   "Tornasol-Humo",
+   "Tornasol-Morado",
+   "Tornasol-Naranja",
+   "Tornasol-Negro",
+   "Tornasol-Rojo",
+   "Tornasol-Verde"
+  ],
+  "refs": [
+   "PRO02695",
+   "PRO02940",
+   "PRO02941",
+   "PRO02942",
+   "PRO02943",
+   "PRO02944",
+   "PRO02696",
+   "PRO02693",
+   "PRO02694",
+   "PRO02697"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0256",
+  "name": "Torque Vforce 4",
+  "slug": "torque-vforce-4",
+  "category": "Línea racing",
+  "subcategory": "Torque",
+  "description": "Componente racing para el motor; consultar compatibilidad.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02466"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0257",
+  "name": "Acelerador de Cuarta",
+  "slug": "acelerador-de-cuarta",
+  "category": "Lujos",
+  "subcategory": "Acelerador",
+  "description": "Acelerador rápido de un cuarto de vuelta que reduce el recorrido del puño.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00002",
+   "PRO00003",
+   "PRO00004",
+   "PRO00005",
+   "PRO02491",
+   "PRO00006",
+   "PRO00007",
+   "PRO00008",
+   "PRO02490"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0258",
+  "name": "Acelerador de Cuarta Tornasol",
+  "slug": "acelerador-de-cuarta-tornasol",
+  "category": "Lujos",
+  "subcategory": "Acelerador",
+  "description": "Acelerador rápido de un cuarto de vuelta que reduce el recorrido del puño; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02489"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0259",
+  "name": "Disco de Freno AKT 125",
+  "slug": "disco-de-freno-akt-125",
+  "category": "Lujos",
+  "subcategory": "Disco de freno",
+  "description": "Disco de freno para el modelo indicado, con diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul"
+  ],
+  "refs": [
+   "PRO03141"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0260",
+  "name": "Disco de Freno NS200",
+  "slug": "disco-de-freno-ns200",
+  "category": "Lujos",
+  "subcategory": "Disco de freno",
+  "description": "Disco de freno para el modelo indicado, con diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Morado",
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03137",
+   "PRO03139",
+   "PRO03138",
+   "PRO03157",
+   "PRO03136"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0261",
+  "name": "Disco de Freno XTZ 125",
+  "slug": "disco-de-freno-xtz-125",
+  "category": "Lujos",
+  "subcategory": "Disco de freno",
+  "description": "Disco de freno para el modelo indicado, con diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Morado",
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03145",
+   "PRO03148",
+   "PRO03149",
+   "PRO03147",
+   "PRO03146"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0262",
+  "name": "Extensor de Placa con Luz LED",
+  "slug": "extensor-de-placa-con-luz-led",
+  "category": "Lujos",
+  "subcategory": "Extensor de placa",
+  "description": "Extensor de placa que lleva la placa más atrás para un look más limpio.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO00103",
+   "PRO00106"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0263",
+  "name": "Extensor de Placa con Luz LED Tornasol",
+  "slug": "extensor-de-placa-con-luz-led-tornasol",
+  "category": "Lujos",
+  "subcategory": "Extensor de placa",
+  "description": "Extensor de placa que lleva la placa más atrás para un look más limpio; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO00107"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0264",
+  "name": "Extensor de Placa sin Luz",
+  "slug": "extensor-de-placa-sin-luz",
+  "category": "Lujos",
+  "subcategory": "Extensor de placa",
+  "description": "Extensor de placa que lleva la placa más atrás para un look más limpio.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02747",
+   "PRO02750",
+   "PRO02745",
+   "PRO02748",
+   "PRO02744",
+   "PRO02751"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0265",
+  "name": "Extensor de Placa sin Luz Tornasol",
+  "slug": "extensor-de-placa-sin-luz-tornasol",
+  "category": "Lujos",
+  "subcategory": "Extensor de placa",
+  "description": "Extensor de placa que lleva la placa más atrás para un look más limpio; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02752"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0266",
+  "name": "Extensor de Posapiés Trasero para Ns",
+  "slug": "extensor-de-posapies-trasero-para-ns",
+  "category": "Lujos",
+  "subcategory": "Extensor de Posapiés",
+  "description": "Extensor del posapiés trasero para mayor comodidad del pasajero.",
+  "sizes": [],
+  "colors": [
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO02683"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0267",
+  "name": "Fender",
+  "slug": "fender",
+  "category": "Lujos",
+  "subcategory": "Fender",
+  "description": "Guardabarros trasero (fender) que protege de barro y salpicaduras.",
+  "sizes": [],
+  "colors": [
+   "Negro"
+  ],
+  "refs": [
+   "PRO00108"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0268",
+  "name": "Fender Acero Inoxidable",
+  "slug": "fender-acero-inoxidable",
+  "category": "Lujos",
+  "subcategory": "Fender",
+  "description": "Guardabarros trasero (fender) que protege de barro y salpicaduras.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02364"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0269",
+  "name": "Kit Maniguetas Graduables",
+  "slug": "kit-maniguetas-graduables",
+  "category": "Lujos",
+  "subcategory": "Kit",
+  "description": "Manetas de freno y embrague con distancia graduable, según el tamaño de la mano.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO03002",
+   "PRO03006",
+   "PRO03005",
+   "PRO03009",
+   "PRO03008",
+   "PRO03001",
+   "PRO03004",
+   "PRO03003",
+   "PRO03007"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0270",
+  "name": "Maniguetas ASV",
+  "slug": "maniguetas-asv",
+  "category": "Lujos",
+  "subcategory": "Maniguetas",
+  "description": "Manetas de freno y embrague con ajuste de distancia para mayor comodidad y control.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Naranja",
+   "Plata",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02614",
+   "PRO02615",
+   "PRO02612",
+   "PRO02617",
+   "PRO02613",
+   "PRO02616"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0271",
+  "name": "Maniguetas ASV Tornasol",
+  "slug": "maniguetas-asv-tornasol",
+  "category": "Lujos",
+  "subcategory": "Maniguetas",
+  "description": "Manetas de freno y embrague con ajuste de distancia para mayor comodidad y control; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02618"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0272",
+  "name": "Maniguetas ASV con Bomba",
+  "slug": "maniguetas-asv-con-bomba",
+  "category": "Lujos",
+  "subcategory": "Maniguetas",
+  "description": "Manetas de freno y embrague con ajuste de distancia para mayor comodidad y control.",
+  "sizes": [],
+  "colors": [
+   "Naranja",
+   "Negro",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02776",
+   "PRO02769",
+   "PRO02775"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0273",
+  "name": "Monobrazo Universal",
+  "slug": "monobrazo-universal",
+  "category": "Lujos",
+  "subcategory": "Monobrazo",
+  "description": "Monobrazo universal para estilizar la parte trasera de la moto.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00192"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0274",
+  "name": "Pesa tipo Lisa",
+  "slug": "pesa-tipo-lisa",
+  "category": "Lujos",
+  "subcategory": "Pesa tipo lisa",
+  "description": "Pesas para manubrio que reducen las vibraciones y dan mejor apariencia.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02768",
+   "PRO02765",
+   "PRO02767",
+   "PRO02766"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0275",
+  "name": "Pesa tipo Pesa 158",
+  "slug": "pesa-tipo-pesa-158",
+  "category": "Lujos",
+  "subcategory": "Pesa tipo pesa",
+  "description": "Pesas para manubrio que reducen las vibraciones y dan mejor apariencia.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02757",
+   "PRO02758",
+   "PRO02755",
+   "PRO02759",
+   "PRO02753",
+   "PRO02756",
+   "PRO02754",
+   "PRO02760"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0276",
+  "name": "Pesas para Manubrio Macizas",
+  "slug": "pesas-para-manubrio-macizas",
+  "category": "Lujos",
+  "subcategory": "Pesas para manubrio",
+  "description": "Pesas para manubrio que reducen las vibraciones y dan mejor apariencia.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02595"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0277",
+  "name": "Posa Pies Plano",
+  "slug": "posa-pies-plano",
+  "category": "Lujos",
+  "subcategory": "Posa pies",
+  "description": "Posapiés para el piloto con diseño deportivo y buen agarre.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO00216",
+   "PRO00217",
+   "PRO00218",
+   "PRO00219"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0278",
+  "name": "Posa Pies Plano Tornasol",
+  "slug": "posa-pies-plano-tornasol",
+  "category": "Lujos",
+  "subcategory": "Posa pies",
+  "description": "Posapiés para el piloto con diseño deportivo y buen agarre; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02956"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0279",
+  "name": "Posapié Punta",
+  "slug": "posapie-punta",
+  "category": "Lujos",
+  "subcategory": "Posa pies",
+  "description": "Posapiés para el piloto con diseño deportivo y buen agarre.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02764",
+   "PRO02761",
+   "PRO02763",
+   "PRO02762"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0280",
+  "name": "Posapiés tipo Yz",
+  "slug": "posapies-tipo-yz",
+  "category": "Lujos",
+  "subcategory": "Posa pies",
+  "description": "Posapiés para el piloto con diseño deportivo y buen agarre.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02996",
+   "PRO02997",
+   "PRO02995",
+   "PRO02998",
+   "PRO02992",
+   "PRO02994",
+   "PRO02993"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0281",
+  "name": "Posapiés tipo Yz Tornasol",
+  "slug": "posapies-tipo-yz-tornasol",
+  "category": "Lujos",
+  "subcategory": "Posa pies",
+  "description": "Posapiés para el piloto con diseño deportivo y buen agarre; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02999"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0282",
+  "name": "Punta Pedal de Freno Abatible",
+  "slug": "punta-pedal-de-freno-abatible",
+  "category": "Lujos",
+  "subcategory": "Punta pedal de freno",
+  "description": "Punta del pedal de freno, abatible, para mayor comodidad y estilo; abatible: se pliega ante un golpe.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Plata"
+  ],
+  "refs": [
+   "PRO02739",
+   "PRO02740"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0283",
+  "name": "Punta Pedal de Freno Abatible Tornasol",
+  "slug": "punta-pedal-de-freno-abatible-tornasol",
+  "category": "Lujos",
+  "subcategory": "Punta pedal de freno",
+  "description": "Punta del pedal de freno, abatible, para mayor comodidad y estilo; en acabado tornasol (reflejos multicolor); abatible: se pliega ante un golpe.",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02742"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0284",
+  "name": "Repuesto Maniguetas Graduables Motopro",
+  "slug": "repuesto-maniguetas-graduables-motopro",
+  "category": "Lujos",
+  "subcategory": "Repuesto maniguetas",
+  "description": "Manetas de freno y embrague con ajuste de distancia para mayor comodidad y control.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02589",
+   "PRO02590",
+   "PRO02588",
+   "PRO02592",
+   "PRO02591",
+   "PRO02585",
+   "PRO02587",
+   "PRO02586",
+   "PRO02684"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0285",
+  "name": "Repuesto Maniguetas Graduables Motopro Tornasol",
+  "slug": "repuesto-maniguetas-graduables-motopro-tornasol",
+  "category": "Lujos",
+  "subcategory": "Repuesto maniguetas",
+  "description": "Manetas de freno y embrague con ajuste de distancia para mayor comodidad y control; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02593"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0286",
+  "name": "Slider Granada 142",
+  "slug": "slider-granada-142",
+  "category": "Lujos",
+  "subcategory": "Slider",
+  "description": "Slider protector que ayuda a resguardar la carrocería y el motor en caídas.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02604",
+   "PRO02605",
+   "PRO02602",
+   "PRO02606",
+   "PRO02600",
+   "PRO02603",
+   "PRO02601"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0287",
+  "name": "Slider Granada 142 Tornasol",
+  "slug": "slider-granada-142-tornasol",
+  "category": "Lujos",
+  "subcategory": "Slider",
+  "description": "Slider protector que ayuda a resguardar la carrocería y el motor en caídas; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02607"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0288",
+  "name": "Slider Macizo Carbono",
+  "slug": "slider-macizo-carbono",
+  "category": "Lujos",
+  "subcategory": "Slider",
+  "description": "Slider protector que ayuda a resguardar la carrocería y el motor en caídas; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00255",
+   "PRO00256",
+   "PRO00257",
+   "PRO00258",
+   "PRO02599",
+   "PRO00259",
+   "PRO00260",
+   "PRO00261",
+   "PRO02598"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0289",
+  "name": "Slider Macizo Carbono Tornasol",
+  "slug": "slider-macizo-carbono-tornasol",
+  "category": "Lujos",
+  "subcategory": "Slider",
+  "description": "Slider protector que ayuda a resguardar la carrocería y el motor en caídas; con acabado tipo fibra de carbono; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO00262"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0290",
+  "name": "Tapa para Tanque NS200 Motopro",
+  "slug": "tapa-para-tanque-ns200-motopro",
+  "category": "Lujos",
+  "subcategory": "Tapa tanque",
+  "description": "Tapa del tanque de combustible con diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03501",
+   "PRO03503",
+   "PRO03502",
+   "PRO03504",
+   "PRO03498",
+   "PRO03500",
+   "PRO03499"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0291",
+  "name": "Tapa para Tanque NS200 Motopro Tornasol",
+  "slug": "tapa-para-tanque-ns200-motopro-tornasol",
+  "category": "Lujos",
+  "subcategory": "Tapa tanque",
+  "description": "Tapa del tanque de combustible con diseño deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03505"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0292",
+  "name": "Manilar Ariete",
+  "slug": "manilar-ariete",
+  "category": "Manilares",
+  "subcategory": "Manilares",
+  "description": "Manilares (puños) del manubrio con buen agarre y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Gris",
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02812",
+   "PRO02813",
+   "PRO02810",
+   "PRO02811"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0293",
+  "name": "Manilar Barracuda",
+  "slug": "manilar-barracuda",
+  "category": "Manilares",
+  "subcategory": "Manilares",
+  "description": "Manilares (puños) del manubrio con buen agarre y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO00143",
+   "PRO00144",
+   "PRO00145",
+   "PRO00146",
+   "PRO00147",
+   "PRO00148",
+   "PRO00149"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0294",
+  "name": "Manilar Barracuda Tornasol",
+  "slug": "manilar-barracuda-tornasol",
+  "category": "Manilares",
+  "subcategory": "Manilares",
+  "description": "Manilares (puños) del manubrio con buen agarre y diseño deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO00150"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0295",
+  "name": "Manilar Descansa Mano",
+  "slug": "manilar-descansa-mano",
+  "category": "Manilares",
+  "subcategory": "Manilares",
+  "description": "Manilares (puños) del manubrio con buen agarre y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul"
+  ],
+  "refs": [
+   "PRO00151"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0296",
+  "name": "Manilar Motopro 010",
+  "slug": "manilar-motopro-010",
+  "category": "Manilares",
+  "subcategory": "Manilares motopro",
+  "description": "Manilares (puños) del manubrio con buen agarre y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00157",
+   "PRO00158",
+   "PRO00159",
+   "PRO00160",
+   "PRO03017",
+   "PRO00161",
+   "PRO00162",
+   "PRO00163",
+   "PRO00164"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0297",
+  "name": "Manilar Motopro 010 Tornasol",
+  "slug": "manilar-motopro-010-tornasol",
+  "category": "Manilares",
+  "subcategory": "Manilares motopro",
+  "description": "Manilares (puños) del manubrio con buen agarre y diseño deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02669"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0298",
+  "name": "Manilar RCB",
+  "slug": "manilar-rcb",
+  "category": "Manilares",
+  "subcategory": "Manilares",
+  "description": "Manilares (puños) del manubrio con buen agarre y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Negro-Azul",
+   "Negro-Rojo"
+  ],
+  "refs": [
+   "PRO02806",
+   "PRO02805"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0299",
+  "name": "Manilar UFO",
+  "slug": "manilar-ufo",
+  "category": "Manilares",
+  "subcategory": "Manilares",
+  "description": "Manilares (puños) del manubrio con buen agarre y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Negro"
+  ],
+  "refs": [
+   "PRO02984"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0300",
+  "name": "Manilares Calefactables",
+  "slug": "manilares-calefactables",
+  "category": "Manilares",
+  "subcategory": "Manilares",
+  "description": "Manilares (puños) calefactables que dan calor a las manos en clima frío.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03063"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0301",
+  "name": "Base 1 Tornillo",
+  "slug": "base-1-tornillo",
+  "category": "Manubrio",
+  "subcategory": "Bases para manubrio",
+  "description": "Bases del manubrio que lo fijan y permiten ajustar su altura o posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00011"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0302",
+  "name": "Bases para Manubrio",
+  "slug": "bases-para-manubrio",
+  "category": "Manubrio",
+  "subcategory": "Bases para manubrio",
+  "description": "Bases del manubrio que lo fijan y permiten ajustar su altura o posición.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00017",
+   "PRO00018",
+   "PRO00019",
+   "PRO00020",
+   "PRO02481",
+   "PRO00021",
+   "PRO00022",
+   "PRO00023",
+   "PRO02479"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0303",
+  "name": "Bases para Manubrio Angulares",
+  "slug": "bases-para-manubrio-angulares",
+  "category": "Manubrio",
+  "subcategory": "Bases para manubrio",
+  "description": "Bases del manubrio que lo fijan y permiten ajustar su altura o posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00012"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0304",
+  "name": "Bases para Manubrio Tornasol",
+  "slug": "bases-para-manubrio-tornasol",
+  "category": "Manubrio",
+  "subcategory": "Bases para manubrio",
+  "description": "Bases del manubrio que lo fijan y permiten ajustar su altura o posición; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02480"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0305",
+  "name": "Bases para NS200 Invertidas Motopro",
+  "slug": "bases-para-ns200-invertidas-motopro",
+  "category": "Manubrio",
+  "subcategory": "Bases para manubrio",
+  "description": "Bases del manubrio que lo fijan y permiten ajustar su altura o posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02788"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0306",
+  "name": "Bases para NS200 Motopro",
+  "slug": "bases-para-ns200-motopro",
+  "category": "Manubrio",
+  "subcategory": "Bases para manubrio",
+  "description": "Bases del manubrio que lo fijan y permiten ajustar su altura o posición.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02596"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0307",
+  "name": "Manubrio Motopro Alto Importado",
+  "slug": "manubrio-motopro-alto-importado",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco",
+   "Dorado",
+   "Fucsia",
+   "Humo",
+   "Negro brillante",
+   "Negro mate",
+   "Plata",
+   "Rojo",
+   "Rosado",
+   "Verde neón",
+   "Violeta"
+  ],
+  "refs": [
+   "PRO03123",
+   "PRO03124",
+   "PRO03125",
+   "PRO03133",
+   "PRO03126",
+   "PRO03122",
+   "PRO03128",
+   "PRO03183",
+   "PRO03129",
+   "PRO03132",
+   "PRO03131",
+   "PRO03127"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0308",
+  "name": "Manubrio Motopro Alto Importado Tornasol",
+  "slug": "manubrio-motopro-alto-importado-tornasol",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03130"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0309",
+  "name": "Manubrio Motopro Alto Importado tipo Fibra de Carbono",
+  "slug": "manubrio-motopro-alto-importado-tipo-fibra-de-carbono",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo; con acabado tipo fibra de carbono.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03506"
+  ],
+  "badge": "Nuevo"
+ },
+ {
+  "id": "P0310",
+  "name": "Manubrio Motopro Importado",
+  "slug": "manubrio-motopro-importado",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03013",
+   "PRO03015",
+   "PRO03016",
+   "PRO03014",
+   "PRO03010",
+   "PRO03011",
+   "PRO03012"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0311",
+  "name": "Manubrio Motopro Macizo",
+  "slug": "manubrio-motopro-macizo",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco",
+   "Dorado",
+   "Fucsia",
+   "Humo",
+   "Morado",
+   "Negro brillante",
+   "Negro mate",
+   "Perlado",
+   "Plata",
+   "Rojo",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO02412",
+   "PRO02495",
+   "PRO02416",
+   "PRO02410",
+   "PRO02784",
+   "PRO02417",
+   "PRO02409",
+   "PRO02411",
+   "PRO02415",
+   "PRO02414",
+   "PRO02413",
+   "PRO02553"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0312",
+  "name": "Manubrio Motopro Macizo Agua Marina",
+  "slug": "manubrio-motopro-macizo-agua-marina",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02496"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0313",
+  "name": "Manubrio Motopro Macizo Importado",
+  "slug": "manubrio-motopro-macizo-importado",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Camaleón azul",
+   "Camaleón morado",
+   "Dorado",
+   "Fucsia",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro brillante",
+   "Negro mate",
+   "Plata",
+   "Rojo",
+   "Rosado",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO03024",
+   "PRO03110",
+   "PRO03111",
+   "PRO03025",
+   "PRO03497",
+   "PRO03027",
+   "PRO03028",
+   "PRO03494",
+   "PRO03022",
+   "PRO03109",
+   "PRO03026",
+   "PRO03023",
+   "PRO03495",
+   "PRO03134"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0314",
+  "name": "Manubrio Motopro Macizo Importado Tornasol",
+  "slug": "manubrio-motopro-macizo-importado-tornasol",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03029"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0315",
+  "name": "Manubrio Motopro SE Alto",
+  "slug": "manubrio-motopro-se-alto",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco",
+   "Dorado",
+   "Fucsia",
+   "Morado",
+   "Negro brillante",
+   "Negro mate",
+   "Perlado",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02854",
+   "PRO02864",
+   "PRO02856",
+   "PRO02862",
+   "PRO02860",
+   "PRO02852",
+   "PRO02859",
+   "PRO02861",
+   "PRO02853",
+   "PRO02855"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0316",
+  "name": "Manubrio Motopro SE Bajo",
+  "slug": "manubrio-motopro-se-bajo",
+  "category": "Manubrio",
+  "subcategory": "Manubrios",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Blanco",
+   "Dorado",
+   "Morado",
+   "Negro brillante",
+   "Negro mate",
+   "Perlado",
+   "Plata",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02871",
+   "PRO02874",
+   "PRO02870",
+   "PRO02869",
+   "PRO02868",
+   "PRO02879",
+   "PRO02872",
+   "PRO02873",
+   "PRO02866"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0317",
+  "name": "Varilla para Manubrio Corto",
+  "slug": "varilla-para-manubrio-corto",
+  "category": "Manubrio",
+  "subcategory": "Varilla para manubrio",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02786"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0318",
+  "name": "Varilla para Manubrio Largo",
+  "slug": "varilla-para-manubrio-largo",
+  "category": "Manubrio",
+  "subcategory": "Varilla para manubrio",
+  "description": "Manubrio de reemplazo o personalización, con buena ergonomía y diseño deportivo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02787"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0319",
+  "name": "Tapa Válvulas X4",
+  "slug": "tapa-valvulas-x4",
+  "category": "Tornillos",
+  "subcategory": "Tapa Válvulas",
+  "description": "Tapas de válvula de neumático, juego por 4 unidades.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00277",
+   "PRO00278",
+   "PRO00279",
+   "PRO00280",
+   "PRO02434",
+   "PRO00281",
+   "PRO00283",
+   "PRO00285"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0320",
+  "name": "Tapa Válvulas X4 Tornasol",
+  "slug": "tapa-valvulas-x4-tornasol",
+  "category": "Tornillos",
+  "subcategory": "Tapa Válvulas",
+  "description": "Tapas de válvula de neumático, juego por 4 unidades; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO00284"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0321",
+  "name": "Tornillo Pesa Motopro X10",
+  "slug": "tornillo-pesa-motopro-x10",
+  "category": "Tornillos",
+  "subcategory": "Tornillo pesa motopro",
+  "description": "Pesas para manubrio que reducen las vibraciones y dan mejor apariencia.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00286",
+   "PRO00287",
+   "PRO03244",
+   "PRO00288",
+   "PRO02472",
+   "PRO00289",
+   "PRO00290",
+   "PRO00291",
+   "PRO00292"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0322",
+  "name": "Tornillo Pesa Motopro X10 Tornasol",
+  "slug": "tornillo-pesa-motopro-x10-tornasol",
+  "category": "Tornillos",
+  "subcategory": "Tornillo pesa motopro",
+  "description": "Pesas para manubrio que reducen las vibraciones y dan mejor apariencia; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02648"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0323",
+  "name": "Tornillo Plano Motopro X10",
+  "slug": "tornillo-plano-motopro-x10",
+  "category": "Tornillos",
+  "subcategory": "Tornillo plano motopro",
+  "description": "Tornillos decorativos para la moto, empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Fucsia",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02652",
+   "PRO02653",
+   "PRO03159",
+   "PRO03245",
+   "PRO02654",
+   "PRO02656",
+   "PRO02649",
+   "PRO02650",
+   "PRO02651",
+   "PRO02655"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0324",
+  "name": "Tornillo Plano Motopro X10 Tornasol",
+  "slug": "tornillo-plano-motopro-x10-tornasol",
+  "category": "Tornillos",
+  "subcategory": "Tornillo plano motopro",
+  "description": "Tornillos decorativos para la moto, empaque por 10 unidades; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02657"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0325",
+  "name": "Tornillo Plano X10",
+  "slug": "tornillo-plano-x10",
+  "category": "Tornillos",
+  "subcategory": "Tornillo plano",
+  "description": "Tornillos decorativos para la moto, empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Humo",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Plata",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO00300",
+   "PRO00301",
+   "PRO00304",
+   "PRO00302",
+   "PRO02433",
+   "PRO00303",
+   "PRO02921",
+   "PRO00305",
+   "PRO00306"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0326",
+  "name": "Tornillo Plano X10 Tornasol",
+  "slug": "tornillo-plano-x10-tornasol",
+  "category": "Tornillos",
+  "subcategory": "Tornillo plano",
+  "description": "Tornillos decorativos para la moto, empaque por 10 unidades; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03246"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0327",
+  "name": "Tornillo Punta Motopro X10",
+  "slug": "tornillo-punta-motopro-x10",
+  "category": "Tornillos",
+  "subcategory": "Tornillo punta",
+  "description": "Tornillos decorativos para la moto, empaque por 10 unidades.",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Fucsia",
+   "Morado",
+   "Naranja",
+   "Negro",
+   "Rojo",
+   "Verde"
+  ],
+  "refs": [
+   "PRO02661",
+   "PRO02662",
+   "PRO03197",
+   "PRO02663",
+   "PRO02665",
+   "PRO02658",
+   "PRO02659",
+   "PRO02664"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0328",
+  "name": "Tornillo Punta Motopro X10 Tornasol",
+  "slug": "tornillo-punta-motopro-x10-tornasol",
+  "category": "Tornillos",
+  "subcategory": "Tornillo punta",
+  "description": "Tornillos decorativos para la moto, empaque por 10 unidades; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02666"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0329",
+  "name": "Tuerca Motopro M10 X10 Tornasol",
+  "slug": "tuerca-motopro-m10-x10-tornasol",
+  "category": "Tornillos",
+  "subcategory": "Tuerca motopro",
+  "description": "Tuercas decorativas para la moto, empaque por 10 unidades; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02923"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0330",
+  "name": "Tuerca Motopro M12 X10 Tornasol",
+  "slug": "tuerca-motopro-m12-x10-tornasol",
+  "category": "Tornillos",
+  "subcategory": "Tuerca motopro",
+  "description": "Tuercas decorativas para la moto, empaque por 10 unidades; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02924"
+  ],
+  "badge": null
+ },
+ {
+  "id": "P0331",
+  "name": "Tuerca Motopro M8 X10 Tornasol",
+  "slug": "tuerca-motopro-m8-x10-tornasol",
+  "category": "Tornillos",
+  "subcategory": "Tuerca motopro",
+  "description": "Tuercas decorativas para la moto, empaque por 10 unidades; en acabado tornasol (reflejos multicolor).",
+  "sizes": [],
+  "colors": [
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02922"
+  ],
+  "badge": null
+ }
+]

@@ -1,0 +1,4083 @@
+[
+ {
+  "id": "A0001",
+  "name": "Protector de Tacómetro Acrílico",
+  "slug": "protector-de-tacometro-acrilico",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "El protector de tacómetro está diseñado para cuidar y prolongar la vida útil del tablero o tacómetro de la moto. Fabricado en acrílico resistente con acabado en color azul, ayuda a proteger la pantalla contra rayones, polvo, golpes, rayos UV y salpicaduras, manteniendo una visión clara de los indicadores. Su diseño permite una instalación rápida y sencilla, ajustándose al tacómetro sin afectar la visibilidad ni el estilo de la motocicleta. Además, el tono azul agrega un toque estético deportivo ",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo",
+   "Verde neón",
+   "Humo",
+   "Transparente",
+   "Morado"
+  ],
+  "refs": [
+   "PRO00241",
+   "PRO00243",
+   "PRO00245",
+   "PRO00242",
+   "PRO00244",
+   "PRO02507"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0002",
+  "name": "Porta Celular Espejo XL",
+  "slug": "porta-celular-espejo-xl",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Soporte para teléfono móvil espejo retrovisor de motocicleta, resistente al agua y al polvo, rotación de 360 grados, pantalla táctil sensible. Impermeable. Pantalla táctil. Universal",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00203"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0003",
+  "name": "Tapa Válvulas X 4",
+  "slug": "tapa-valvulas-x-4",
+  "category": "Tornillos",
+  "subcategory": "",
+  "description": "Tapa válvulas de lujo especiales para las válvulas de las llantas. Universal. De lujo",
+  "sizes": [],
+  "colors": [
+   "Plata",
+   "Azul claro",
+   "Fucsia"
+  ],
+  "refs": [
+   "PRO00282",
+   "PRO03163",
+   "PRO03161"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0004",
+  "name": "Pesa Metálica",
+  "slug": "pesa-metalica",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Pesa metálica universal para la protección de la motocicleta en una caída. Metálica. Universal",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Plata",
+   "Rojo",
+   "Negro"
+  ],
+  "refs": [
+   "PRO00198",
+   "PRO00200",
+   "PRO00201",
+   "PRO00199"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0005",
+  "name": "Espejo Rizoma 5 Puntas",
+  "slug": "espejo-rizoma-5-puntas",
+  "category": "Espejos",
+  "subcategory": "",
+  "description": "Espejo rizoma 5 puntas con antirreflejo, de fácil adaptación, disminuye los rayos de luz lo que te permitirá mejorar la visión. Material totalmente metálico. Espejo antirreflejo. De fácil adaptación. Luna grande. 13. 5 cm",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Dorado",
+   "Rojo",
+   "Azul",
+   "Plata",
+   "Humo",
+   "Morado",
+   "Verde",
+   "Tornasol",
+   "Naranja"
+  ],
+  "refs": [
+   "PRO00080",
+   "PRO00077",
+   "PRO00082",
+   "PRO00076",
+   "PRO00081",
+   "PRO00078",
+   "PRO00079",
+   "PRO00071",
+   "PRO01951",
+   "PRO02478"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0006",
+  "name": "Extensor de Placa con Luz LED",
+  "slug": "extensor-de-placa-con-luz-led-pro00104",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Extensor de porta placa con luz de placa, totalmente metálico funciona para cualquier motocicleta de fácil adaptación. Luz LED. Metálico",
+  "sizes": [],
+  "colors": [
+   "Humo",
+   "Negro"
+  ],
+  "refs": [
+   "PRO00104",
+   "PRO00105"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0007",
+  "name": "Manilar Descansa Mano",
+  "slug": "manilar-descansa-mano-pro00154",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "Manillar, puños, grips en goma y aluminio con descansa manos. Fácil de instalar. Universal para cualquier tipo de moto",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Gris",
+   "Negro"
+  ],
+  "refs": [
+   "PRO00154",
+   "PRO00152",
+   "PRO00153"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0008",
+  "name": "Porta Placa Hidrografiado",
+  "slug": "porta-placa-hidrografiado",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Porta placas para moto en plástico sistema doble ajuste. Diseños en la novedosa pintura hidrográfica cada porta placa es exclusivo. Variedad de diseños. Material plástico. Fácil instalación",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00210"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0009",
+  "name": "Manilar Eco",
+  "slug": "manilar-eco",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "Manilar no se decoloran, sirven para modificar universales. Fácil de instalar. Universal para cualquier tipo de moto",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Dorado",
+   "Plata",
+   "Negro",
+   "Tornasol",
+   "Verde",
+   "Naranja",
+   "Humo",
+   "Rojo",
+   "Morado"
+  ],
+  "refs": [
+   "PRO00155",
+   "PRO00156",
+   "PRO03311",
+   "PRO03313",
+   "PRO03316",
+   "PRO03312",
+   "PRO03315",
+   "PRO03314",
+   "PRO03310",
+   "PRO03403"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0010",
+  "name": "Manilar Ptr",
+  "slug": "manilar-ptr",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "Manilar de goma, no se decoloran, sirven para modificar motos al estilo protaper, universales. Fácil de instalar. Universal para cualquier tipo de moto. Goma",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Rojo",
+   "Azul",
+   "Gris",
+   "Fucsia",
+   "Verde",
+   "Naranja",
+   "Morado"
+  ],
+  "refs": [
+   "PRO00165",
+   "PRO00169",
+   "PRO00166",
+   "PRO00167",
+   "PRO00168",
+   "PRO00171",
+   "PRO02463",
+   "PRO02594"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0011",
+  "name": "Protector de Palanca de Cambio X 10",
+  "slug": "protector-de-palanca-de-cambio-x-10",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Protege tus zapatos del daño de la palanca de cambios. Solo tienes que deslizarlo sobre el cambio. Universal. Siliconado. Fácil instalación",
+  "sizes": [],
+  "colors": [
+   "Naranja neón",
+   "Amarillo neón"
+  ],
+  "refs": [
+   "PRO00236",
+   "PRO00232"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0012",
+  "name": "Porta Celular Manubrio XL",
+  "slug": "porta-celular-manubrio-xl",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Soporte para teléfono móvil ajustable al manubrio de la motocicleta, resistente al agua y al polvo, rotación de 360 grados, pantalla táctil sensible. Impermeable. Pantalla táctil. Universal",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00206"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0013",
+  "name": "Manubrio Ptr Macizo",
+  "slug": "manubrio-ptr-macizo",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "Cabrilla protaper maciza, para cualquier tipo de motos, estilo fibra de carbono. Manubrio protaper con bases. Modelo macizo. Se ajusta a la mayoría de las motos. Diámetro 28 mm",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00179"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0014",
+  "name": "Motoled 6000 Lm (M4PLUS-COB)",
+  "slug": "motoled-6000-lm-m4plus-cob",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "Te permite una iluminación mejor en la farola de tu moto de luz blanca con regulador de corriente para no fundir el bombillo. Referencia H4. 6000 lumens. Corriente alterna o directa",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00194"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0015",
+  "name": "Direccional Lineal Secuencial ZXD-04",
+  "slug": "direccional-lineal-secuencial-zxd-04",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "Direccional lineal secuencial , universales para todo tipo de motos. Luz LED. 2 cables. 12V. Corriente directa. Flexible. La luz blanca funciona al momento de frenar o según la instalación. Según la moto se debe retirar el flasher para su correcto funcionamiento",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00054"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0016",
+  "name": "Run Sencillo (3CTN)",
+  "slug": "run-sencillo-3ctn",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Switch ON - OFF tipo Run para exploradoras o luces de parqueo, para todo tipo de motos. Fácil instalación. Universal",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00267"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0017",
+  "name": "Cinta Stop LED",
+  "slug": "cinta-stop-led",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "Cinta practica de instalar te permite indicar las direccionales  y el stop de tu moto. Luz LED para freno y giro. Flexible. Universal. 12V",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00044"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0018",
+  "name": "Cortavientos Acerbis",
+  "slug": "cortavientos-acerbis",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Cortavientos tipo Acerbis (AAA),   alma rígida en aluminio, bases de anclaje en acero galvanizado, compatible con todo tipo de moto. Material hecho de Aleación de aluminio de Alta Calidad",
+  "sizes": [],
+  "colors": [
+   "Blanco",
+   "Negro",
+   "Azul",
+   "Rojo",
+   "Amarillo",
+   "Naranja",
+   "Verde",
+   "Morado"
+  ],
+  "refs": [
+   "PRO00046",
+   "PRO00047",
+   "PRO00045",
+   "PRO00048",
+   "PRO01963",
+   "PRO01964",
+   "PRO02497",
+   "PRO03051"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0019",
+  "name": "Filtro Uni",
+  "slug": "filtro-uni",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "Los filtros de espuma UNI se desempeñan de la mejor manera en las peores condiciones. Universal. Larga duración. Lavable. Fácil de Instalar",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00113"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0020",
+  "name": "Manubrio Rizoma",
+  "slug": "manubrio-rizoma",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "Manubrios Rizoma de lujo universal ,fabricados en aluminio. Manubrio sin bases. Modelo rizoma. Se ajusta a la mayoría de las motos. Ancho 28 mm. Largo 80 cm. Reducible 2cm por largo",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Humo",
+   "Plata",
+   "Rojo",
+   "Negro",
+   "Dorado",
+   "Morado",
+   "Verde",
+   "Naranja"
+  ],
+  "refs": [
+   "PRO00182",
+   "PRO00184",
+   "PRO00187",
+   "PRO00188",
+   "PRO00186",
+   "PRO00183",
+   "PRO00185",
+   "PRO02483",
+   "PRO02484"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0021",
+  "name": "Porta Placa Unicolor",
+  "slug": "porta-placa-unicolor",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Porta placa sirve para la protección de tu placa evitando que se extravié, con un estilo unicolor. Variedad de colores. Acero inoxidable. Fácil instalación",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00213"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0022",
+  "name": "Portacelular en Silicona",
+  "slug": "portacelular-en-silicona",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "es un accesorio práctico y seguro diseñado para sujetar el teléfono mientras conduces. Su material de silicona flexible y antideslizante se adapta a diferentes tamaños de celulares",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00215"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0023",
+  "name": "Ojo de Águila",
+  "slug": "ojo-de-aguila",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "Ajuste Universal para vehículos de 12V. Supe brillante y de larga duración, bajo consumo. Fácil de instalar, atornillado directo. Luz para matrícula de coche y motocicleta.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00197"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0024",
+  "name": "Stop Integrado Universal",
+  "slug": "stop-integrado-universal",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "Stop con luz roja trasera y direccionales ayuda a ser visible frente a otros actores viales,\"universal LED, Luz alta y baja. Bajo consumo\"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00264"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0025",
+  "name": "Switch Run con Encendido",
+  "slug": "switch-run-con-encendido",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Interrumpor ideal para encender o apagar tu moto en caso de caida o emergecia, adaptable para cualquier motocicleta \"material: plastico y goma. dos cables. es universal\"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00266"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0026",
+  "name": "Porta Celular Magnético Manubrio",
+  "slug": "porta-celular-magnetico-manubrio",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Soporte para teléfono móvil ajustable al manubrio de la motocicleta, resistente al agua y al polvo, rotación de 360 grados, pantalla táctil sensible. \"*Impermeable. pantalla tactil. Universal\"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00205"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0027",
+  "name": "Porta Placa Especial",
+  "slug": "porta-placa-especial",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Protector de placa para cualquier marca de moto, accesorio elaborado en acero inoxidable y recubierto con pintura electrostática \"*Para cualquier marca de moto. Acero inoxidable. Facil instalacion \"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00209"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0028",
+  "name": "Manubrio Ptr Se Bajo",
+  "slug": "manubrio-ptr-se-bajo",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "Cabrilla estabilizadora protaper SE bajo, para cualquier tipo de motos, estilo fibra de carbono, \"*Manubrio protaper SE bajo sin bases. Modelo bajo. Se ajusta a la mayoría de las motos. Ancho 79cm\"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00181"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0029",
+  "name": "Manubrio Ptr Se Alto",
+  "slug": "manubrio-ptr-se-alto",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "Cabrilla estabilizadora protaper SE alto, para cualquier tipo de motos, estilo fibra de carbono, *Manubrio protaper SE alto sin bases. Modelo alto. Se ajusta a la mayoría de las motos. Ancho 79cm\"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00180"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0030",
+  "name": "Protector de Maniguetas",
+  "slug": "protector-de-maniguetas-pro00229",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Protector en silicona para  maniguetas, mejora el confort al conducir es resistente a la intemperie. Universal. Siliconado. Fácil instalación",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00229"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0031",
+  "name": "Porta Celular Magnético Espejo",
+  "slug": "porta-celular-magnetico-espejo",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Soporte para teléfono móvil ajustable al manubrio de la motocicleta, resistente al agua y al polvo, rotación de 360 grados, pantalla táctil sensible. \"*Impermeable. pantalla tactil. Universal\"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00204"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0032",
+  "name": "Filtro Nibbi",
+  "slug": "filtro-nibbi",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "Los filtros de espuma NIBBI se desempeñan de la mejor manera en las peores condiciones, Universal. Larga duracion. Lavable. Facil de Instalar\"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00110"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0033",
+  "name": "Bobina de Alta Nibbi",
+  "slug": "bobina-de-alta-nibbi",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "bobinas de encendido de alto rendimiento de NIBBI están diseñadas con los materiales más avanzados del mercado actual. Proporcionando una chispa más fuerte y más caballos de fuerza, la bobina de encendido NIBBI también proporciona un ralentí y una aceleración más suaves. Se puede montar en el soporte original.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00024"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0034",
+  "name": "Manubrio Se Macizo",
+  "slug": "manubrio-se-macizo",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "Cabrilla estabilizadora protaper SE macizo, para cualquier tipo de motos,Manubrio protaper SE bajo sin bases. Modelo bajo. Se ajusta a la mayoría de las motos. Ancho 79cm\"",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00189"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0035",
+  "name": "Cable de Alta NGK",
+  "slug": "cable-de-alta-ngk-pro00034",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "Función principal mejorar la energía de chispas y mejorar el rendimiento del motor Tamaño del cable 50 cm. Los cables NGK están diseñados para adaptarse a la mayoría de las motocicletas",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Negro",
+   "Morado"
+  ],
+  "refs": [
+   "PRO00034",
+   "PRO03019",
+   "PRO03064"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0036",
+  "name": "Slider de Motor NS",
+  "slug": "slider-de-motor-ns",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Ayuda a proteger tu moto de cualquier caida, Sliders de motor  para NS 200, elaboradas en polietileno de alta densidad y acero inoxidable",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00251"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0037",
+  "name": "Slider de Motor KTM",
+  "slug": "slider-de-motor-ktm",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Ayuda a proteger tu moto de cualquier caida, Sliders de motor  para KTM, elaboradas en polietileno de alta densidad y acero inoxidable",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00250"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0038",
+  "name": "Direccional Cristal ZXD-112",
+  "slug": "direccional-cristal-zxd-112",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00061"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0039",
+  "name": "Exosto Akrapovick",
+  "slug": "exosto-akrapovick",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00088"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0040",
+  "name": "Slider de Motor Universal 145MM",
+  "slug": "slider-de-motor-universal-145mm",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Sliders de motor para las motos, fabricado en acero y Nylon de de alta densidad , \"*Ayuda a proteger tu moto. Facil instalacion",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00252"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0041",
+  "name": "Slider de Motor Universal 190MM",
+  "slug": "slider-de-motor-universal-190mm",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Sliders de motor para las motos, fabricado en acero y Nylon de de alta densidad , \"*Ayuda a proteger tu moto. Facil instalacion",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00253"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0042",
+  "name": "Carburador 30 MM",
+  "slug": "carburador-30-mm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "Carburador de cortina plana, utilizados para competición ya que mejoran el rendimiento de la moto y con su cortina plana, aumentan drásticamente la reacción de la moto. Power jet. Checleres",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00038"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0043",
+  "name": "Bombillo Motoled Ceramico 4 Caras Ac",
+  "slug": "bombillo-motoled-ceramico-4-caras-ac",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "Bombillo Led Cerámico de 4 caras blanco, Te permite una iluminación mejor en la farola de tu moto de luz blanca.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00028"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0044",
+  "name": "Direccional Secuencial ZXD-116",
+  "slug": "direccional-secuencial-zxd-116-pro00066",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "Direcional fijal con luz  amarilla. Voltaje de entrada: 12V. Material: plástico ABS Chapado en negro de alta calidad. Características: resistente al agua, duradero, baja temperatura, bajo consumo de energía, indicador de alto rendimiento.",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Blanco"
+  ],
+  "refs": [
+   "PRO00066",
+   "PRO02564"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0045",
+  "name": "Puff Importado",
+  "slug": "puff-importado",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00246"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0046",
+  "name": "Slider de Motor Universal 225MM",
+  "slug": "slider-de-motor-universal-225mm",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Ayuda a proteger tu moto de cualquier caida, Sliders de motor  para universal, elaboradas en polietileno de alta densidad y acero inoxidable, cuentan con un punto de anclaje y un largho de 225 mm el cuial ofrece una mayor proteccion a las piesas de tu motocicleta.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00254"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0047",
+  "name": "Switch 3 Pasos Impermeable con Platina",
+  "slug": "switch-3-pasos-impermeable-con-platina",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00265"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0048",
+  "name": "Carburador 28MM",
+  "slug": "carburador-28mm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "Carburador de cortina plana, utilizados para competición ya que mejoran el rendimiento de la moto y con su cortina plana, aumentan drásticamente la reacción de la moto. Power jet. Checleres",
+  "sizes": [],
+  "colors": [
+   "Tornasol",
+   "Negro"
+  ],
+  "refs": [
+   "PRO00037",
+   "PRO02459"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0049",
+  "name": "Portacelular de Manubrio Premium",
+  "slug": "portacelular-de-manubrio-premium",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO00214"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0050",
+  "name": "Aleron para Farola",
+  "slug": "aleron-para-farola-pro01617",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "El alerón para farola de moto es un accesorio funcional y estético diseñado para mejorar la aerodinámica y el estilo de la motocicleta. Ayudando a desviar el viento y reducir la resistencia durante la conducción. Fabricado en materiales livianos y resistentes, brinda mayor confort en trayectos largos al disminuir la presión directa del aire sobre el piloto. Además, aporta un toque deportivo y moderno al diseño de la moto, combinando protección con apariencia atractiva.",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Negro"
+  ],
+  "refs": [
+   "PRO01617",
+   "PRO02389"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0051",
+  "name": "Bombillo Nao Bull H4",
+  "slug": "bombillo-nao-bull-h4",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01956"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0052",
+  "name": "Stop Integrado Neon NS200",
+  "slug": "stop-integrado-neon-ns200",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Azul"
+  ],
+  "refs": [
+   "PRO01957",
+   "PRO02499"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0053",
+  "name": "Interruptor de 3 Pasos Metalico (5CTN)",
+  "slug": "interruptor-de-3-pasos-metalico-5ctn",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO01961"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0054",
+  "name": "Soporte de Celular para Casco",
+  "slug": "soporte-de-celular-para-casco",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02265"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0055",
+  "name": "Exploradora Plastica BYL-RL-06-F",
+  "slug": "exploradora-plastica-byl-rl-06-f",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02278"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0056",
+  "name": "Exploradora XK-3P-20LED-60W-BLANCA",
+  "slug": "exploradora-xk-3p-20led-60w-blanca",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "La exploradora XK-3P-20LED-60W blanca ofrece una iluminación potente y de amplio alcance, ideal para mejorar la visibilidad en carretera y off road. Con tecnología LED de bajo consumo y alta durabilidad, brinda luz clara y brillante, asegurando conducción más segura en condiciones de poca luz.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02314"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0057",
+  "name": "Exploradora TD35-MINI?1V2?",
+  "slug": "exploradora-td35-mini-1v2",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02272"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0058",
+  "name": "Direccional ZXD-20",
+  "slug": "direccional-zxd-20",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02280"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0059",
+  "name": "Direccional ZXD-97",
+  "slug": "direccional-zxd-97-pro02300",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02300"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0060",
+  "name": "Direccional ZXD-73",
+  "slug": "direccional-zxd-73-pro02293",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Amarillo"
+  ],
+  "refs": [
+   "PRO02293",
+   "PRO02896"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0061",
+  "name": "Direccional ZXD-13",
+  "slug": "direccional-zxd-13-pro02295",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02295"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0062",
+  "name": "Exploradora XK-3P-20LED-2-FEDERAL",
+  "slug": "exploradora-xk-3p-20led-2-federal",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02313"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0063",
+  "name": "Exploradora XK-3P-20LED-2-BLANCA",
+  "slug": "exploradora-xk-3p-20led-2-blanca",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02311"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0064",
+  "name": "Direccional ZXD-14",
+  "slug": "direccional-zxd-14",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02285"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0065",
+  "name": "Exploradora XK-3P-20LED-2-BICOLOR",
+  "slug": "exploradora-xk-3p-20led-2-bicolor",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02312"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0066",
+  "name": "Exploradora Lineal XK-M3-81W-BICOLOR",
+  "slug": "exploradora-lineal-xk-m3-81w-bicolor",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02276"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0067",
+  "name": "Exploradora Doble XHR-JRY?1V2?",
+  "slug": "exploradora-doble-xhr-jry-1v2",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02271"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0068",
+  "name": "Pesa Dt 4",
+  "slug": "pesa-dt-4",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02319"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0069",
+  "name": "Exploradora Lineal XK-18W-3K-FEDERAL",
+  "slug": "exploradora-lineal-xk-18w-3k-federal",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02274"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0070",
+  "name": "Direccional ZXD-135",
+  "slug": "direccional-zxd-135",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02297"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0071",
+  "name": "Exploradora TD35MINI-JRY",
+  "slug": "exploradora-td35mini-jry",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "La exploradora TD35-MINI es un faro compacto y potente, diseñado para mejorar la visibilidad en todo tipo de caminos. Equipada con tecnología LED de alto brillo, ofrece un haz de luz claro y eficiente con bajo consumo de energía. Su tamaño reducido facilita la instalación en diferentes modelos de moto, sin sacrificar potencia ni durabilidad. *LUZ BLANCA Y LUZ AMARILLA",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02273"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0072",
+  "name": "Pesa Dt 1",
+  "slug": "pesa-dt-1",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02318"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0073",
+  "name": "Exploradora XK-M3-81W- Federal",
+  "slug": "exploradora-xk-m3-81w-federal",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "La exploradora XK-M3-81W Federal ofrece una iluminación LED de alto rendimiento, ideal para mejorar la visibilidad en carretera y terrenos exigentes. Con sus 81W de potencia, brinda luz intensa y uniforme con bajo consumo energético y gran durabilidad, asegurando una conducción más segura y confiable.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02277"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0074",
+  "name": "Exploradora XK-M3-81W",
+  "slug": "exploradora-xk-m3-81w",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "La exploradora XK-M3-81W blanca destaca por su potente iluminación LED, ideal para mejorar la visibilidad en carretera y off road.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02275"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0075",
+  "name": "Modulo 6 LED",
+  "slug": "modulo-6-led-pro02336",
+  "category": "Iluminación auxiliar",
+  "subcategory": "",
+  "description": "Los módulos LED son unidades de iluminación compactas, potentes y de bajo consumo, ideales para personalizar y reforzar la visibilidad de la motocicleta. 12 V",
+  "sizes": [],
+  "colors": [
+   "Blanco",
+   "Rojo",
+   "Azul",
+   "Morado"
+  ],
+  "refs": [
+   "PRO02336",
+   "PRO02337",
+   "PRO02338",
+   "PRO02473"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0076",
+  "name": "Ojo de Aguila Grande",
+  "slug": "ojo-de-aguila-grande",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02343"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0077",
+  "name": "Bujia NGK CR7HSA",
+  "slug": "bujia-ngk-cr7hsa",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "NGK CR7HSA es un repuesto de encendido confiable y de alto rendimiento, diseñado para garantizar una chispa potente y estable en motores de motocicleta. Su construcción con electrodos de níquel ofrece una combustión más eficiente, mejorando la respuesta del motor, el ahorro de combustible y reduciendo emisiones. Destaca por su durabilidad, resistencia al desgaste y capacidad de arranque rápido incluso en condiciones frías. Es la opción ideal para mantener el motor en óptimas condiciones y asegur",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02344"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0078",
+  "name": "Bujia NGK DR8EA",
+  "slug": "bujia-ngk-dr8ea",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "NGK DR8EA es un repuesto de encendido confiable y de alto rendimiento, diseñado para garantizar una chispa potente y estable en motores de motocicleta. Su construcción con electrodos de níquel ofrece una combustión más eficiente, mejorando la respuesta del motor, el ahorro de combustible y reduciendo emisiones. Destaca por su durabilidad, resistencia al desgaste y capacidad de arranque rápido incluso en condiciones frías. Es la opción ideal para mantener el motor en óptimas condiciones y asegura",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02346"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0079",
+  "name": "Protector de Agarradera NS200",
+  "slug": "protector-de-agarradera-ns200",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo",
+   "Azul",
+   "Morado",
+   "Gris",
+   "Verde",
+   "Fucsia"
+  ],
+  "refs": [
+   "PRO02353",
+   "PRO02359",
+   "PRO02360",
+   "PRO02361",
+   "PRO02362",
+   "PRO02363",
+   "PRO02437"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0080",
+  "name": "Manilar tipo Koso",
+  "slug": "manilar-tipo-koso",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "Manilar de goma, no se decoloran, universales. Fácil de instalar. Universal para cualquier tipo de moto. Goma",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Negro",
+   "Azul",
+   "Morado",
+   "Fucsia"
+  ],
+  "refs": [
+   "PRO02354",
+   "PRO02356",
+   "PRO02357",
+   "PRO02358",
+   "PRO02781"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0081",
+  "name": "Linea de Freno 50 Cm",
+  "slug": "linea-de-freno-50-cm-pro02368",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "Manguera blindada hidráulica, mejora la frenada de cualquier motocicleta, para freno delantero. Material blindado. Hidráulica. Delantera (50cm)",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02368"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0082",
+  "name": "Linea de Freno 120 Cm",
+  "slug": "linea-de-freno-120-cm-pro02379",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO02379",
+   "PRO03057"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0083",
+  "name": "JRY-15",
+  "slug": "jry-15",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02401"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0084",
+  "name": "JRY-16",
+  "slug": "jry-16",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02402"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0085",
+  "name": "SYC-12.W",
+  "slug": "syc-12-w",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02403"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0086",
+  "name": "M4PRO-H4 16000 Lumens",
+  "slug": "m4pro-h4-16000-lumens",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02405"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0087",
+  "name": "Acelerador de Cuarta Nibbi",
+  "slug": "acelerador-de-cuarta-nibbi",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02408"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0088",
+  "name": "Manubrio Motopro Macizo",
+  "slug": "manubrio-motopro-macizo-pro02418",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Camaleón",
+   "Naranja",
+   "Oro"
+  ],
+  "refs": [
+   "PRO02418",
+   "PRO02541",
+   "PRO03030"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0089",
+  "name": "Compresor de Aire Digital",
+  "slug": "compresor-de-aire-digital",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "El compresor de aire digital es una herramienta práctica y moderna, ideal para inflar llantas de moto, carro, bicicleta y otros inflables de manera rápida y precisa. Cuenta con pantalla digital que muestra la presión en tiempo real y permite programar el nivel deseado de inflado, apagándose automáticamente al alcanzar el valor establecido.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02419"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0090",
+  "name": "Interruptor 3 Pasos Base Espejo (11CTN)",
+  "slug": "interruptor-3-pasos-base-espejo-11ctn",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02422"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0091",
+  "name": "Filtro tipo Uni",
+  "slug": "filtro-tipo-uni-pro02431",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "Los filtros de espuma UNI se desempeñan de la mejor manera en las peores condiciones. Universal. Larga duración. Lavable. Fácil de Instalar",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Amarillo"
+  ],
+  "refs": [
+   "PRO02431",
+   "PRO02432"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0092",
+  "name": "Run LED (4CTN)",
+  "slug": "run-led-4ctn",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02436"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0093",
+  "name": "Bobina tipo Nibbi",
+  "slug": "bobina-tipo-nibbi",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "Repuesto de alto rendimiento diseñado para optimizar el sistema de encendido de la moto. Su función principal es generar una chispa más fuerte y estable, mejorando la combustión del motor y ofreciendo una respuesta más rápida al acelerar. Fabricada con materiales de calidad y tecnología confiable, garantiza durabilidad, mejor arranque en frío y un rendimiento constante incluso en condiciones exigentes. *Voltaje de salida: 50,000 voltios (50 KV), asegurando una chispa potente y constante.",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02456",
+   "PRO02457",
+   "PRO02458"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0094",
+  "name": "Carburador 30MM",
+  "slug": "carburador-30mm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02460"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0095",
+  "name": "Portacelular de Manubrio Metalico",
+  "slug": "portacelular-de-manubrio-metalico",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02464"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0096",
+  "name": "Portacelular de Espejo Metalico",
+  "slug": "portacelular-de-espejo-metalico",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02465"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0097",
+  "name": "Bomba Embrague Hidraulico",
+  "slug": "bomba-embrague-hidraulico-pro02467",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02467"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0098",
+  "name": "Intercomunicador KR-M23 RGB",
+  "slug": "intercomunicador-kr-m23-rgb",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02471"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0099",
+  "name": "Espejo Fantasma Off Road",
+  "slug": "espejo-fantasma-off-road",
+  "category": "Espejos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02485"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0100",
+  "name": "Kit de Maniguetas Brembo Deposito Pequeño",
+  "slug": "kit-de-maniguetas-brembo-deposito-pequeno",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "El kit de maniguetas Brembo con depósito pequeño ofrece alto rendimiento y precisión en el control de freno y embrague. Incluye maniguetas ergonómicas y un depósito compacto que optimiza el espacio sin perder capacidad. Fabricado con materiales de calidad premium, garantiza durabilidad, respuesta inmediata y un tacto más suave, ideal para quienes buscan mayor seguridad y desempeño en su motocicleta.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02486"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0101",
+  "name": "Kit de Embrague Hidraulico Brembo",
+  "slug": "kit-de-embrague-hidraulico-brembo",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "El kit de embrague hidráulico Brembo está diseñado para ofrecer un accionamiento más suave, preciso y sin esfuerzo en la motocicleta. Sustituye el sistema tradicional por cable mediante un mecanismo hidráulico de alto rendimiento, lo que mejora la respuesta, reduce la fatiga y aumenta la durabilidad.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02487"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0102",
+  "name": "Espejo tipo Rizoma",
+  "slug": "espejo-tipo-rizoma",
+  "category": "Espejos",
+  "subcategory": "",
+  "description": "Diseñado para quienes buscan combinar seguridad y estilo en su motocicleta. Con un diseño minimalista y deportivo, ofrece una visión amplia y nítida del entorno, mejorando la seguridad al conducir.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02488"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0103",
+  "name": "Direccional tipo MT",
+  "slug": "direccional-tipo-mt",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02498"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0104",
+  "name": "Descansa Manos",
+  "slug": "descansa-manos-pro02500",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Reduce el cansancio en manos y muñecas. Mejora la comodidad en recorridos largos. Ofrece mejor control y estabilidad. Fácil instalación y ajuste",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02500"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0105",
+  "name": "Bombillo 1 Filamento Ac/dc",
+  "slug": "bombillo-1-filamento-ac-dc",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02513"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0106",
+  "name": "Proyector LED Sgq-dxy",
+  "slug": "proyector-led-sgq-dxy",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02514",
+   "PRO02515"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0107",
+  "name": "Proyector LED Sgq-by",
+  "slug": "proyector-led-sgq-by-pro02517",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02517"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0108",
+  "name": "Manubrio Semimacizo (sin Logo)",
+  "slug": "manubrio-semimacizo-sin-logo",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02527"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0109",
+  "name": "Cúpula Doble Burbuja",
+  "slug": "cupula-doble-burbuja-pro02535",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02535"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0110",
+  "name": "Slider de Motor Premium",
+  "slug": "slider-de-motor-premium",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Azul oscuro",
+   "Dorado",
+   "Plata",
+   "Violeta",
+   "Negro",
+   "Azul claro",
+   "Morado",
+   "Verde",
+   "Verde neón",
+   "Naranja",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO02543",
+   "PRO02544",
+   "PRO02545",
+   "PRO02546",
+   "PRO02547",
+   "PRO02548",
+   "PRO02549",
+   "PRO02550",
+   "PRO02551",
+   "PRO02552",
+   "PRO02571"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0111",
+  "name": "Proyector LED Sgq-rb (NZ-2)",
+  "slug": "proyector-led-sgq-rb-nz-2",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02554"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0112",
+  "name": "Direccional ZXD-171-S",
+  "slug": "direccional-zxd-171-s",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02559"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0113",
+  "name": "Direccional ZXD-09S",
+  "slug": "direccional-zxd-09s",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02563"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0114",
+  "name": "Espejo Rizoma Mini H3450B",
+  "slug": "espejo-rizoma-mini-h3450b",
+  "category": "Espejos",
+  "subcategory": "",
+  "description": "Diseñado para quienes buscan combinar seguridad y estilo en su motocicleta. Con un diseño minimalista y deportivo, ofrece una visión amplia y nítida del entorno, mejorando la seguridad al conducir.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02575"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0115",
+  "name": "Espejo Rizoma 5 Puntas Carbon",
+  "slug": "espejo-rizoma-5-puntas-carbon",
+  "category": "Espejos",
+  "subcategory": "",
+  "description": "Espejo rizoma 5 puntas con antirreflejo, de fácil adaptación, disminuye los rayos de luz lo que te permitirá mejorar la visión. Material totalmente metálico. Espejo antirreflejo. De fácil adaptación",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02576"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0116",
+  "name": "Hand Sever con Cortavientos",
+  "slug": "hand-sever-con-cortavientos-pro02579",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "El hand saver con cortavientos es un protector de manos diseñado para brindar seguridad y confort al conducir. Su estructura protege las manos contra golpes, ramas y piedras, mientras que el cortavientos integrado reduce la presión del aire, ofreciendo mayor comodidad en trayectos largos. Corta Viento. Facil de instalar. Resistencia. Acrilico",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Plata"
+  ],
+  "refs": [
+   "PRO02579",
+   "PRO02580"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0117",
+  "name": "Kit Maniguetas con Candado",
+  "slug": "kit-maniguetas-con-candado",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "El kit de maniguetas con candado combina seguridad y practicidad en un solo accesorio. Incluye maniguetas resistentes y un sistema de bloqueo integrado que impide el uso de freno o embrague, protegiendo la motocicleta contra intentos de robo. Fabricado en materiales duraderos y de alta calidad, ofrece un funcionamiento confiable, fácil instalación y mayor tranquilidad al estacionar la moto en cualquier lugar.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02609"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0118",
+  "name": "Maniguetas ASV",
+  "slug": "maniguetas-asv-pro02610",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Ajuste universal y complemento perfecto tu motocicleta y comodidad al manejar. Fácil instalación. La palanca de embrague ASV se adapta a todos los manillares de 22 mm de diámetro.",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo",
+   "Morado"
+  ],
+  "refs": [
+   "PRO02610",
+   "PRO02611",
+   "PRO02619"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0119",
+  "name": "Acelerador de Cuarta tipo Acerbis",
+  "slug": "acelerador-de-cuarta-tipo-acerbis",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "El acelerador de cuarta Acerbis es un mando diseñado para mejorar la respuesta y el control de la moto. Gracias a su sistema de recorrido corto (1/4 de vuelta), permite alcanzar la apertura total del acelerador con menos giro de la muñeca, ofreciendo mayor rapidez en la aceleración y reduciendo la fatiga en la conducción. Fabricado con materiales resistentes y ligeros, garantiza durabilidad y un funcionamiento suave incluso en condiciones exigentes. Ideal para motos de enduro, motocross y deport",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo",
+   "Humo",
+   "Plata",
+   "Azul",
+   "Dorado",
+   "Morado",
+   "Verde",
+   "Naranja",
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02620",
+   "PRO02621",
+   "PRO02622",
+   "PRO02623",
+   "PRO02624",
+   "PRO02625",
+   "PRO02626",
+   "PRO02627",
+   "PRO02628",
+   "PRO02629"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0120",
+  "name": "Kit Brembo Deposito Grande",
+  "slug": "kit-brembo-deposito-grande",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Kit de depósito de líquido de frenos Brembo de alta calidad, color gris metálico. Incluye accesorios para una instalación segura y profesional. Ideal para sistemas de freno de alto rendimiento, ofreciendo mayor capacidad, durabilidad y estilo Racing.",
+  "sizes": [],
+  "colors": [
+   "Gris",
+   "Negro"
+  ],
+  "refs": [
+   "PRO02630",
+   "PRO02631"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0121",
+  "name": "Portacelular Manubrio Inalámbrico J001B",
+  "slug": "portacelular-manubrio-inalambrico-j001b",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02633"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0122",
+  "name": "Cdi Racing Motopro Akt 9 Mapas",
+  "slug": "cdi-racing-motopro-akt-9-mapas",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "CDI de alto rendimiento diseñado para mejorar la potencia y respuesta del motor. Ofrece 9 mapas de encendido ajustables, optimizando la aceleración y el rendimiento según las condiciones de manejo. Ideal para motos AKT y preparaciones Racing.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02638"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0123",
+  "name": "Cargador de Manubrio Carga Rapida 3A Tipoc",
+  "slug": "cargador-de-manubrio-carga-rapida-3a-tipoc",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02646"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0124",
+  "name": "Tornillo Punta Motopro X10 / J-1/J-2",
+  "slug": "tornillo-punta-motopro-x10-j-1-j-2",
+  "category": "Tornillos",
+  "subcategory": "",
+  "description": "Tornillos de Lujo punta , especiales para porta placas y cualquier tipo de sujeción de lujo. Universal. De lujo , punta",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02660"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0125",
+  "name": "Extensor de Posapies Delantero para NS",
+  "slug": "extensor-de-posapies-delantero-para-ns",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo",
+   "Azul",
+   "Azul claro",
+   "Verde neón",
+   "Morado",
+   "Blanco"
+  ],
+  "refs": [
+   "PRO02674",
+   "PRO02675",
+   "PRO02676",
+   "PRO02677",
+   "PRO02678",
+   "PRO02719",
+   "PRO02884"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0126",
+  "name": "Extensor de Posapies Trasero para NS",
+  "slug": "extensor-de-posapies-trasero-para-ns-pro02679",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo",
+   "Azul",
+   "Azul claro",
+   "Morado"
+  ],
+  "refs": [
+   "PRO02679",
+   "PRO02680",
+   "PRO02681",
+   "PRO02682",
+   "PRO02720"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0127",
+  "name": "Linea de Freno 120CM",
+  "slug": "linea-de-freno-120cm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Tornasol verde",
+   "Tornasol naranja",
+   "Tornasol fucsia",
+   "Tornasol verde neón",
+   "Tornasol dorado",
+   "Tornasol humo"
+  ],
+  "refs": [
+   "PRO02701",
+   "PRO02702",
+   "PRO02703",
+   "PRO02950",
+   "PRO02946",
+   "PRO02947"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0128",
+  "name": "Linea de Freno 140CM",
+  "slug": "linea-de-freno-140cm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Tornasol amarillo",
+   "Tornasol verde",
+   "Tornasol naranja",
+   "Tornasol humo",
+   "Tornasol rojo"
+  ],
+  "refs": [
+   "PRO02707",
+   "PRO02708",
+   "PRO02709",
+   "PRO02952",
+   "PRO03199"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0129",
+  "name": "Guaya Acelerador tipo Acerbis",
+  "slug": "guaya-acelerador-tipo-acerbis",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Repuesto resistente y flexible, diseñado para garantizar un accionamiento suave y preciso del acelerador. Fabricada con materiales de alta durabilidad, soporta tensión, fricción y uso constante sin perder eficiencia.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02735"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0130",
+  "name": "Punta Pedal de Freno Abatible",
+  "slug": "punta-pedal-de-freno-abatible-pro02737",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Negro",
+   "Morado"
+  ],
+  "refs": [
+   "PRO02737",
+   "PRO02738",
+   "PRO02741"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0131",
+  "name": "Extensor de Placa sin Luz",
+  "slug": "extensor-de-placa-sin-luz-pro02743",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Extensor de porta placa SIN luz de placa, totalmente metálico funciona para cualquier motocicleta de fácil adaptación. Metálico. Aluminio. Duradero y resistente. Se puede utilizar para reemplazar el soporte original de tu motocicleta, tamaño universal, adaptable a cualquier moto, graduable a su preferencia y instalación fácil",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Plata"
+  ],
+  "refs": [
+   "PRO02743",
+   "PRO02749"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0132",
+  "name": "Maniguetas ASV con Bomba",
+  "slug": "maniguetas-asv-con-bomba-pro02770",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Azul",
+   "Dorado",
+   "Tornasol",
+   "Morado",
+   "Humo",
+   "Plata"
+  ],
+  "refs": [
+   "PRO02770",
+   "PRO02773",
+   "PRO02774",
+   "PRO02777",
+   "PRO02778",
+   "PRO02771",
+   "PRO02772"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0133",
+  "name": "Manilar tipo Koso Celeste",
+  "slug": "manilar-tipo-koso-celeste",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "Manilar de goma, no se decoloran, universales. Fácil de instalar. Universal para cualquier tipo de moto. Goma",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02782"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0134",
+  "name": "Manubrio Motopro Macizo Seda",
+  "slug": "manubrio-motopro-macizo-seda",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02783"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0135",
+  "name": "Manubrio Motopro Macizo Hidrografiado",
+  "slug": "manubrio-motopro-macizo-hidrografiado",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "El manubrio ProTaper macizo está diseñado para ofrecer máxima resistencia y control en la conducción. Fabricado en aluminio de alta calidad, cuenta con construcción sólida que soporta impactos y vibraciones, ideal para motos de enduro, cross y calle. Su diseño ergonómico brinda comodidad, estabilidad y un estilo deportivo que realza la motocicleta. * 76 de largo * 28 mm de ancho * Perfil bajo.",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02785"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0136",
+  "name": "Espejo Aleron Naked Grande Carbono H3485",
+  "slug": "espejo-aleron-naked-grande-carbono-h3485",
+  "category": "Espejos",
+  "subcategory": "",
+  "description": "El Espejo Alerón Naked Luna Grande CARBONO está diseñado para darle a tu motocicleta un estilo moderno, agresivo y urbano, sin sacrificar la seguridad en el camino. Su diseño aerodinámico reduce la resistencia al viento y mejora la visibilidad, aportando comodidad y confianza en cada trayecto. Diseño: Minimalista y deportivo, perfecto para motos naked. Construcción: Material resistente y duradero. Beneficios: Estética mejorada, visión clara y gran estabilidad. Ideal para: Motociclistas que busca",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02797"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0137",
+  "name": "Puff Importado Ptr Evo",
+  "slug": "puff-importado-ptr-evo",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo",
+   "Azul",
+   "Naranja",
+   "Dorado",
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO02800",
+   "PRO02801",
+   "PRO02802",
+   "PRO02803",
+   "PRO02804",
+   "PRO03176"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0138",
+  "name": "Manilar Erecb",
+  "slug": "manilar-erecb",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02807"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0139",
+  "name": "Acelerador de Cuarta Domino Doble Guaya",
+  "slug": "acelerador-de-cuarta-domino-doble-guaya",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "Es un acelerador de cuarta domino (también llamado ?acelerador de doble cable?) fabricado por la marca Domino. Está diseñado para motos que usan sistema de doble guaya (dos cables de acelerador). Permite un control más preciso del acelerador y una respuesta más suave al acelerar. Tipo - Acelerador de cuarta (doble guaya). Marca - Domino. Compatibilidad: Universal en motos con doble guaya. Se adapta a muchas marcas (Yamaha, Kawasaki, Suzuki, etc.). Longitud de guayas\tAproximadamente 1,50 m en alg",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02809"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0140",
+  "name": "Manilar Domino B707",
+  "slug": "manilar-domino-b707",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo",
+   "Azul",
+   "Gris",
+   "Morado"
+  ],
+  "refs": [
+   "PRO02814",
+   "PRO02815",
+   "PRO02816",
+   "PRO02817",
+   "PRO02818"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0141",
+  "name": "Cdi Racing Motopro Akt Antirrobo Ac",
+  "slug": "cdi-racing-motopro-akt-antirrobo-ac",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "El CDI Racing Motopro AKT AC7DC es una unidad electrónica de control para el encendido de motocicletas, con funciones mejoradas para uso deportivo (racing). Adicionalmente incorpora una función antirrobo (STOP remoto), que permite cortar el encendido o apagar el motor a distancia o mediante un sistema integrado de bloqueo. ?  Tipo: CDI (Capacitor Discharge Ignition) de alto rendimiento. ?  Aplicación: modelos AKT (por ejemplo NKD, CRT u otros compatibles con ese sistema). ?  Función antirrobo: p",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02844"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0142",
+  "name": "Manubrio Motopro Se Alto",
+  "slug": "manubrio-motopro-se-alto-pro02857",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Camaleón",
+   "Verde neón",
+   "Violeta"
+  ],
+  "refs": [
+   "PRO02857",
+   "PRO02863",
+   "PRO03062"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0143",
+  "name": "Manubrio Motopro Se Alto Seda",
+  "slug": "manubrio-motopro-se-alto-seda",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02858"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0144",
+  "name": "Manubrio Motopro Se Alto Aguamarina",
+  "slug": "manubrio-motopro-se-alto-aguamarina",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02865"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0145",
+  "name": "Manubrio Motopro Se Bajo",
+  "slug": "manubrio-motopro-se-bajo-pro02867",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Camaleón",
+   "Verde neón"
+  ],
+  "refs": [
+   "PRO02867",
+   "PRO02876"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0146",
+  "name": "Manubrio Motopro Se Bajo / 0-0",
+  "slug": "manubrio-motopro-se-bajo-0-0",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02875"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0147",
+  "name": "Manubrio Motopro Se Bajo Aguamarina",
+  "slug": "manubrio-motopro-se-bajo-aguamarina",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02877"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0148",
+  "name": "Manubrio Motopro Se Bajo Seda",
+  "slug": "manubrio-motopro-se-bajo-seda",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02878"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0149",
+  "name": "Manubrio Motopro Macizo Platinado Escarchado",
+  "slug": "manubrio-motopro-macizo-platinado-escarchado",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02881"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0150",
+  "name": "Manubrio Motopro Macizo Tricolor",
+  "slug": "manubrio-motopro-macizo-tricolor",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02882"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0151",
+  "name": "Base Motopro",
+  "slug": "base-motopro",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02883"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0152",
+  "name": "Bombillo de Direccional Flash X10",
+  "slug": "bombillo-de-direccional-flash-x10-pro02887",
+  "category": "Iluminación auxiliar",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02887"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0153",
+  "name": "Direccional ZXD-83",
+  "slug": "direccional-zxd-83",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02901"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0154",
+  "name": "Exploradora TD35-MINI 1V1",
+  "slug": "exploradora-td35-mini-1v1",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "La exploradora TD35-MINI 1v1 es un faro compacto y potente, diseñado para mejorar la visibilidad en todo tipo de caminos. Equipada con tecnología LED de alto brillo, ofrece un haz de luz claro y eficiente con bajo consumo de energía. Su tamaño reducido facilita la instalación en diferentes modelos de moto, sin sacrificar potencia ni durabilidad. LUZ BLANCA - LUZ AMARILLA - LUZ ESTROBER",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02903"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0155",
+  "name": "Run Sencillo V2 (13CTN)",
+  "slug": "run-sencillo-v2-13ctn",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02931"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0156",
+  "name": "Direccional ZXD-130",
+  "slug": "direccional-zxd-130",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02902"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0157",
+  "name": "Mando Universal LED (12CTN)",
+  "slug": "mando-universal-led-12ctn",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02930"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0158",
+  "name": "Exploradora M-Y2",
+  "slug": "exploradora-m-y2",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02909"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0159",
+  "name": "Run Universal (7CTN)",
+  "slug": "run-universal-7ctn",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02929"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0160",
+  "name": "Proyector LED Tszy-jgd",
+  "slug": "proyector-led-tszy-jgd",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02920"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0161",
+  "name": "Direccional ZXD-93 Mini",
+  "slug": "direccional-zxd-93-mini",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02899"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0162",
+  "name": "Direccional ZXD-133S",
+  "slug": "direccional-zxd-133s",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02895"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0163",
+  "name": "Direccional ZXD-96",
+  "slug": "direccional-zxd-96",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02900"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0164",
+  "name": "Linea de Freno 50CM",
+  "slug": "linea-de-freno-50cm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02938"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0165",
+  "name": "Estabilizador de Barras Motopro NS200",
+  "slug": "estabilizador-de-barras-motopro-ns200-pro02960",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "Es un accesorio que se instala en el tren delantero de la moto para mantener las barras/manillar más estables. Su función principal es mejorar la estabilidad durante curvas, a altas velocidades o en terrenos irregulares; también ayuda a reducir las vibraciones y da mayor control y seguridad al conducir. Beneficios / Lo que aporta a la moto ---. Mejora notablemente el manejo: la moto mantiene dirección más firme y estable, sobre todo en curvas y maniobras rápidas. Reduce vibraciones en el manilla",
+  "sizes": [],
+  "colors": [
+   "Humo",
+   "Rojo",
+   "Plata",
+   "Negro"
+  ],
+  "refs": [
+   "PRO02960",
+   "PRO02958",
+   "PRO02959",
+   "PRO02957"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0166",
+  "name": "Manilar Ptr 3 Tonos",
+  "slug": "manilar-ptr-3-tonos",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Gris",
+   "Rojo",
+   "Morado",
+   "Negro",
+   "Azul",
+   "Fucsia"
+  ],
+  "refs": [
+   "PRO02981",
+   "PRO02979",
+   "PRO02983",
+   "PRO02978",
+   "PRO02980",
+   "PRO02982"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0167",
+  "name": "Manubrio Ptr Fuzion",
+  "slug": "manubrio-ptr-fuzion",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO02970"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0168",
+  "name": "Manilar Ufo",
+  "slug": "manilar-ufo-pro02991",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Amarillo",
+   "Naranja",
+   "Morado",
+   "Fucsia",
+   "Rojo",
+   "Gris"
+  ],
+  "refs": [
+   "PRO02991",
+   "PRO02989",
+   "PRO02985",
+   "PRO02987",
+   "PRO02990",
+   "PRO02988",
+   "PRO02986"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0169",
+  "name": "Manilar Ptr Descansamano",
+  "slug": "manilar-ptr-descansamano",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Naranja",
+   "Rojo",
+   "Amarillo",
+   "Verde",
+   "Azul",
+   "Morado",
+   "Gris"
+  ],
+  "refs": [
+   "PRO02973",
+   "PRO02971",
+   "PRO02972",
+   "PRO02976",
+   "PRO02977",
+   "PRO02975",
+   "PRO02974"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0170",
+  "name": "Kit Maniguetas Graduables",
+  "slug": "kit-maniguetas-graduables-pro03000",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "El kit de maniguetas graduables agrupa las palancas de freno y embrague de la moto, diseñadas para que puedas ajustar la distancia desde el manillar hasta la palanca, adaptándola a la longitud de tu mano o a tu forma de conducir. Esto permite mayor comodidad, control y ergonomía al conducir. Además, suelen mejorar la estética de la moto, ya que muchas vienen en colores anodizados y con diseño deportivo. Mejora la ergonomía y comodidad al manejar, especialmente en trayectos largos o con muchas ma",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03000"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0171",
+  "name": "Stop Integrado Nkd WD-01",
+  "slug": "stop-integrado-nkd-wd-01",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03018"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0172",
+  "name": "Intercomunicador Motopro V20MAX",
+  "slug": "intercomunicador-motopro-v20max",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03021"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0173",
+  "name": "Cinta Motopro",
+  "slug": "cinta-motopro",
+  "category": "Otros",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03035"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0174",
+  "name": "Capuchon NGK X5",
+  "slug": "capuchon-ngk-x5-pro03066",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03066"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0175",
+  "name": "Carburador tipo Lectron 28 MM",
+  "slug": "carburador-tipo-lectron-28-mm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03067"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0176",
+  "name": "Carburador tipo Lectron 30 MM",
+  "slug": "carburador-tipo-lectron-30-mm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03068"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0177",
+  "name": "Carburador tipo Lectron 32 MM",
+  "slug": "carburador-tipo-lectron-32-mm",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03069"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0178",
+  "name": "Manubrio Motopro Macizo Importado",
+  "slug": "manubrio-motopro-macizo-importado-pro03106",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Blanco",
+   "Violeta"
+  ],
+  "refs": [
+   "PRO03106",
+   "PRO03108"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0179",
+  "name": "Manubrio Motopro Macizo Importado Fibra de Carbono",
+  "slug": "manubrio-motopro-macizo-importado-fibra-de-carbono",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03107"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0180",
+  "name": "Manubrio tipo Renthal Fatbar",
+  "slug": "manubrio-tipo-renthal-fatbar",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Blanco",
+   "Fucsia",
+   "Azul",
+   "Rosado",
+   "Dorado",
+   "Violeta",
+   "Humo",
+   "Verde neón",
+   "Rojo",
+   "Plata",
+   "Negro mate",
+   "Tornasol",
+   "Negro brillante"
+  ],
+  "refs": [
+   "PRO03115",
+   "PRO03113",
+   "PRO03114",
+   "PRO03112",
+   "PRO03116",
+   "PRO03118",
+   "PRO03117",
+   "PRO03121",
+   "PRO03120",
+   "PRO03119",
+   "PRO03180",
+   "PRO03182",
+   "PRO03179"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0181",
+  "name": "Disco de Freno Akt 125",
+  "slug": "disco-de-freno-akt-125-pro03143",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Morado",
+   "Dorado",
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03143",
+   "PRO03144",
+   "PRO03140",
+   "PRO03142"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0182",
+  "name": "Exploradora TD35-DGP-JRY",
+  "slug": "exploradora-td35-dgp-jry",
+  "category": "Iluminación",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03158"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0183",
+  "name": "Manubrio tipo Renthal Twinwall",
+  "slug": "manubrio-tipo-renthal-twinwall",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Plata",
+   "Negro",
+   "Tornasol",
+   "Azul",
+   "Humo",
+   "Dorado",
+   "Verde",
+   "Morado",
+   "Rojo",
+   "Naranja"
+  ],
+  "refs": [
+   "PRO03166",
+   "PRO03165",
+   "PRO03174",
+   "PRO03169",
+   "PRO03167",
+   "PRO03171",
+   "PRO03172",
+   "PRO03170",
+   "PRO03168",
+   "PRO03173"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0184",
+  "name": "Tornillo Plano X 10 / K-3",
+  "slug": "tornillo-plano-x-10-k-3",
+  "category": "Tornillos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03162"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0185",
+  "name": "Tornillo Pesa Motopro X10 / I-1",
+  "slug": "tornillo-pesa-motopro-x10-i-1",
+  "category": "Tornillos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03160"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0186",
+  "name": "Cable de Alta Splitfire",
+  "slug": "cable-de-alta-splitfire",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Rojo",
+   "Azul",
+   "Amarillo",
+   "Verde",
+   "Rosado"
+  ],
+  "refs": [
+   "PRO03209",
+   "PRO03210",
+   "PRO03211",
+   "PRO03212",
+   "PRO03213",
+   "PRO03214"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0187",
+  "name": "Portacelular de Manubrio Metalico con Cargador",
+  "slug": "portacelular-de-manubrio-metalico-con-cargador",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03217"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0188",
+  "name": "Portacelular de Espejo Metalico con Cargador",
+  "slug": "portacelular-de-espejo-metalico-con-cargador",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03218"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0189",
+  "name": "Portacelular de Manubrio Mini",
+  "slug": "portacelular-de-manubrio-mini",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03219"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0190",
+  "name": "Manilar Motopro",
+  "slug": "manilar-motopro",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Morado",
+   "Dorado",
+   "Verde",
+   "Rojo",
+   "Humo",
+   "Tornasol",
+   "Negro",
+   "Plata",
+   "Azul",
+   "Naranja"
+  ],
+  "refs": [
+   "PRO03292",
+   "PRO03267",
+   "PRO03297",
+   "PRO03296",
+   "PRO03287",
+   "PRO03294",
+   "PRO03300",
+   "PRO03303",
+   "PRO03284",
+   "PRO03269",
+   "PRO03273",
+   "PRO03288",
+   "PRO03271",
+   "PRO03295",
+   "PRO03299",
+   "PRO03270",
+   "PRO03268",
+   "PRO03301",
+   "PRO03298",
+   "PRO03290",
+   "PRO03264",
+   "PRO03265",
+   "PRO03293",
+   "PRO03272",
+   "PRO03285",
+   "PRO03289",
+   "PRO03266",
+   "PRO03286",
+   "PRO03302",
+   "PRO03291"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0191",
+  "name": "Slider Motopro",
+  "slug": "slider-motopro",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Morado",
+   "Tornasol",
+   "Dorado",
+   "Azul",
+   "Negro",
+   "Rojo",
+   "Humo",
+   "Rosado"
+  ],
+  "refs": [
+   "PRO03360",
+   "PRO03327",
+   "PRO03323",
+   "PRO03344",
+   "PRO03319",
+   "PRO03355",
+   "PRO03318",
+   "PRO03350",
+   "PRO03359",
+   "PRO03357",
+   "PRO03322",
+   "PRO03348",
+   "PRO03361",
+   "PRO03347",
+   "PRO03334",
+   "PRO03332",
+   "PRO03331",
+   "PRO03320",
+   "PRO03317",
+   "PRO03353",
+   "PRO03329",
+   "PRO03325",
+   "PRO03345",
+   "PRO03326",
+   "PRO03351",
+   "PRO03356",
+   "PRO03324",
+   "PRO03354",
+   "PRO03330",
+   "PRO03346",
+   "PRO03321",
+   "PRO03333",
+   "PRO03352",
+   "PRO03358",
+   "PRO03328",
+   "PRO03349",
+   "PRO03396",
+   "PRO03397",
+   "PRO03398",
+   "PRO03399",
+   "PRO03400"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0192",
+  "name": "Pesa",
+  "slug": "pesa",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Morado",
+   "Azul",
+   "Negro",
+   "Rojo",
+   "Humo",
+   "Tornasol"
+  ],
+  "refs": [
+   "PRO03386",
+   "PRO03378",
+   "PRO03384",
+   "PRO03368",
+   "PRO03371",
+   "PRO03388",
+   "PRO03373",
+   "PRO03391",
+   "PRO03377",
+   "PRO03374",
+   "PRO03370",
+   "PRO03381",
+   "PRO03390",
+   "PRO03364",
+   "PRO03367",
+   "PRO03382",
+   "PRO03392",
+   "PRO03380",
+   "PRO03383",
+   "PRO03376",
+   "PRO03375",
+   "PRO03389",
+   "PRO03372",
+   "PRO03387",
+   "PRO03379",
+   "PRO03369",
+   "PRO03385",
+   "PRO03365",
+   "PRO03404"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0193",
+  "name": "Manilar Motopro tipo Pesa",
+  "slug": "manilar-motopro-tipo-pesa",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Dorado",
+   "Morado",
+   "Rojo",
+   "Tornasol",
+   "Naranja",
+   "Plata",
+   "Humo",
+   "Azul",
+   "Verde"
+  ],
+  "refs": [
+   "PRO03278",
+   "PRO03276",
+   "PRO03282",
+   "PRO03274",
+   "PRO03283",
+   "PRO03281",
+   "PRO03275",
+   "PRO03280",
+   "PRO03279",
+   "PRO03277"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0194",
+  "name": "Pesa tipo Pesa",
+  "slug": "pesa-tipo-pesa",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Tornasol",
+   "Naranja"
+  ],
+  "refs": [
+   "PRO03363",
+   "PRO03362"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0195",
+  "name": "Slider Granada Motopro LED 145",
+  "slug": "slider-granada-motopro-led-145",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03341"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0196",
+  "name": "Manilar Motopro Pesa LED",
+  "slug": "manilar-motopro-pesa-led",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Morado",
+   "Negro",
+   "Tornasol",
+   "Rojo",
+   "Azul",
+   "Humo"
+  ],
+  "refs": [
+   "PRO03308",
+   "PRO03305",
+   "PRO03309",
+   "PRO03304",
+   "PRO03306",
+   "PRO03307"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0197",
+  "name": "Slider Granada",
+  "slug": "slider-granada",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Verde",
+   "Naranja"
+  ],
+  "refs": [
+   "PRO03342",
+   "PRO03343"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0198",
+  "name": "Pesa AZUL196",
+  "slug": "pesa-azul196",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03366"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0199",
+  "name": "Pesa LED",
+  "slug": "pesa-led",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Tornasol",
+   "Negro"
+  ],
+  "refs": [
+   "PRO03395",
+   "PRO03393",
+   "PRO03402"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0200",
+  "name": "Slider Motopro LED",
+  "slug": "slider-motopro-led",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03401"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0201",
+  "name": "Protectores de Mano Aluminio",
+  "slug": "protectores-de-mano-aluminio",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03424"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0202",
+  "name": "Aleron tipo MT15",
+  "slug": "aleron-tipo-mt15",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03428"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0203",
+  "name": "Aleron tipo Puig Fibra de Carbono",
+  "slug": "aleron-tipo-puig-fibra-de-carbono",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03426"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0204",
+  "name": "Aleron Winglet tipo MT Fibra de Carbono",
+  "slug": "aleron-winglet-tipo-mt-fibra-de-carbono-pro03425",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03425"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0205",
+  "name": "Cortavientos Acerbark",
+  "slug": "cortavientos-acerbark",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Blanco",
+   "Azul",
+   "Rojo",
+   "Negro"
+  ],
+  "refs": [
+   "PRO03421",
+   "PRO03423",
+   "PRO03422",
+   "PRO03420"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0206",
+  "name": "Cortavientos Bark Storm",
+  "slug": "cortavientos-bark-storm",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03419"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0207",
+  "name": "Cortavientos RGB",
+  "slug": "cortavientos-rgb",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Blanco neón",
+   "Rojo neón",
+   "Negro neón",
+   "Azul neón"
+  ],
+  "refs": [
+   "PRO03414",
+   "PRO03415",
+   "PRO03413",
+   "PRO03416"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0208",
+  "name": "Cortavientos Bark Vps",
+  "slug": "cortavientos-bark-vps",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Blanco"
+  ],
+  "refs": [
+   "PRO03417",
+   "PRO03418"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0209",
+  "name": "Aleron Lateral Doble tipo Fibra de Carbono",
+  "slug": "aleron-lateral-doble-tipo-fibra-de-carbono",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03427"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0210",
+  "name": "Aleron Lateral tipo Spoiler Fibra de Carbono",
+  "slug": "aleron-lateral-tipo-spoiler-fibra-de-carbono",
+  "category": "Accesorios",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03429"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0211",
+  "name": "Manubrio tipo Renthal Fatbar tipo Fibra de Carbono",
+  "slug": "manubrio-tipo-renthal-fatbar-tipo-fibra-de-carbono",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03507"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0212",
+  "name": "Puff Protaper Cuadrado",
+  "slug": "puff-protaper-cuadrado",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Amarillo",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03538",
+   "PRO03536",
+   "PRO03535"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0213",
+  "name": "Manubrio Protaper Camuflado Holograma / Fibra de Carbono",
+  "slug": "manubrio-protaper-camuflado-holograma-fibra-de-carbono",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03539"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0214",
+  "name": "Puff Protaper Fuzion Sport",
+  "slug": "puff-protaper-fuzion-sport",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03531"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0215",
+  "name": "Manilar Protaper Goma Race",
+  "slug": "manilar-protaper-goma-race",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Negro",
+   "Azul"
+  ],
+  "refs": [
+   "PRO03534",
+   "PRO03533"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0216",
+  "name": "Manubrio Protaper Strong 1.25",
+  "slug": "manubrio-protaper-strong-1-25",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Dorado",
+   "Rojo",
+   "Plata",
+   "Azul",
+   "Morado",
+   "Titanio"
+  ],
+  "refs": [
+   "PRO03521",
+   "PRO03526",
+   "PRO03525",
+   "PRO03520",
+   "PRO03523",
+   "PRO03522"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0217",
+  "name": "Manubrio Protaper Hard Enduro",
+  "slug": "manubrio-protaper-hard-enduro",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Plata",
+   "Azul"
+  ],
+  "refs": [
+   "PRO03529",
+   "PRO03519"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0218",
+  "name": "Manilar Protaper Goma Runner",
+  "slug": "manilar-protaper-goma-runner",
+  "category": "Manilares",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Azul",
+   "Rojo",
+   "Negro"
+  ],
+  "refs": [
+   "PRO03516",
+   "PRO03518",
+   "PRO03517"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0219",
+  "name": "Puff Protaper Metalizado",
+  "slug": "puff-protaper-metalizado",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Rojo",
+   "Azul"
+  ],
+  "refs": [
+   "PRO03532",
+   "PRO03530"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0220",
+  "name": "Manubrio Protaper Strong 1.25 Bronce",
+  "slug": "manubrio-protaper-strong-1-25-bronce",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03527"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0221",
+  "name": "Manubrio Protaper Strong 1.25 Carbon",
+  "slug": "manubrio-protaper-strong-1-25-carbon",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03524"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0222",
+  "name": "Puff Protaper Cuadrado Metalizado",
+  "slug": "puff-protaper-cuadrado-metalizado",
+  "category": "Lujos",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03537"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0223",
+  "name": "Manubrio Protaper Hard Enduro Carbon",
+  "slug": "manubrio-protaper-hard-enduro-carbon",
+  "category": "Manubrio",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [],
+  "refs": [
+   "PRO03528"
+  ],
+  "badge": null,
+  "auto": true
+ },
+ {
+  "id": "A0224",
+  "name": "Filtro tipo Uni (doble a)",
+  "slug": "filtro-tipo-uni-doble-a",
+  "category": "Línea racing",
+  "subcategory": "",
+  "description": "",
+  "sizes": [],
+  "colors": [
+   "Amarillo",
+   "Azul",
+   "Negro",
+   "Rojo"
+  ],
+  "refs": [
+   "PRO03592",
+   "PRO03593",
+   "PRO03594",
+   "PRO03595"
+  ],
+  "badge": null,
+  "auto": true
+ }
+]

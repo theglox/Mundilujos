@@ -16,8 +16,6 @@ const DEFAULT_JOBS: Job[] = [
 ];
 
 const { jobs = DEFAULT_JOBS } = Astro.props;
-
-const CV_LINK = "https://wa.me/573101234567?text=" + encodeURIComponent("Hola, quiero trabajar con MundiLujos");
 ---
 
 <section id="trabaja-con-nosotros" class="bg-night py-18 text-white">
@@ -31,14 +29,56 @@ const CV_LINK = "https://wa.me/573101234567?text=" + encodeURIComponent("Hola, q
         <p class="mt-4.5 max-w-[44ch] text-base leading-relaxed text-white/68">
           Somos una empresa que crece con el motociclismo colombiano. Si te apasionan las motos y el servicio, queremos conocerte.
         </p>
-        <a
-          href={CV_LINK}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="font-heading mt-6.5 inline-block rounded-[10px] bg-ink px-7.5 py-4 text-[15px] font-bold italic text-night transition-opacity hover:opacity-90"
-        >
-          Enviar mi hoja de vida →
-        </a>
+        <form class="mt-7 grid gap-3 sm:grid-cols-2" data-careers-form novalidate>
+          <label class="flex flex-col gap-1.5 text-xs text-white/60">
+            Nombre completo
+            <input required name="name" autocomplete="name" maxlength="120" class="rounded-[9px] border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-ink focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1.5 text-xs text-white/60">
+            Correo electrónico
+            <input required name="email" type="email" autocomplete="email" maxlength="160" class="rounded-[9px] border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-ink focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1.5 text-xs text-white/60">
+            Teléfono / WhatsApp
+            <input required name="phone" type="tel" autocomplete="tel" maxlength="40" class="rounded-[9px] border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-ink focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1.5 text-xs text-white/60">
+            Ciudad
+            <input name="city" autocomplete="address-level2" maxlength="80" class="rounded-[9px] border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-ink focus:outline-none" />
+          </label>
+          <label class="flex flex-col gap-1.5 text-xs text-white/60 sm:col-span-2">
+            Cargo de interés
+            <select name="role" class="rounded-[9px] border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-ink focus:outline-none">
+              <option value="" class="text-ink">Cualquiera / general</option>
+              {jobs.map((job) => <option value={job.role} class="text-ink">{job.role}</option>)}
+            </select>
+          </label>
+          <label class="flex flex-col gap-1.5 text-xs text-white/60 sm:col-span-2">
+            Hoja de vida (PDF, máximo 5 MB)
+            <input
+              required
+              name="cv"
+              type="file"
+              accept="application/pdf,.pdf"
+              class="rounded-[9px] border border-white/15 bg-white/5 px-3 py-2 text-sm text-white/80 file:mr-3 file:rounded-md file:border-0 file:bg-ink file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-night focus:border-ink focus:outline-none"
+            />
+          </label>
+          <label class="flex flex-col gap-1.5 text-xs text-white/60 sm:col-span-2">
+            Cuéntanos sobre ti
+            <textarea name="message" rows="4" maxlength="3000" class="rounded-[9px] border border-white/15 bg-white/5 px-3 py-2.5 text-sm text-white placeholder:text-white/30 focus:border-ink focus:outline-none"></textarea>
+          </label>
+          <div class="absolute -left-[9999px]" aria-hidden="true">
+            <label>No llenar este campo<input name="website" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <p class="hidden rounded-[9px] px-4 py-3 text-sm font-medium sm:col-span-2" role="status" data-careers-status></p>
+          <button
+            type="submit"
+            class="font-heading inline-block rounded-[10px] bg-ink px-7.5 py-4 text-[15px] font-bold italic text-night transition-opacity hover:opacity-90 disabled:opacity-60 sm:col-span-2 sm:justify-self-start"
+            data-careers-submit
+          >
+            Enviar mi solicitud →
+          </button>
+        </form>
       </div>
       <div class="flex flex-col gap-3">
         {jobs.map((job) => (
@@ -55,3 +95,50 @@ const CV_LINK = "https://wa.me/573101234567?text=" + encodeURIComponent("Hola, q
     </div>
   </div>
 </section>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-careers-form]");
+  if (form) {
+    const status = form.querySelector<HTMLElement>("[data-careers-status]")!;
+    const submit = form.querySelector<HTMLButtonElement>("[data-careers-submit]")!;
+
+    const show = (message: string, ok: boolean) => {
+      status.textContent = message;
+      status.className =
+        "rounded-[9px] px-4 py-3 text-sm font-medium sm:col-span-2 " +
+        (ok ? "border border-[#16a34a]/40 bg-[#16a34a]/15 text-[#86efac]" : "border border-accent/40 bg-accent/15 text-white");
+    };
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const cv = (form.elements.namedItem("cv") as HTMLInputElement).files?.[0];
+      if (!cv || !/\.pdf$/i.test(cv.name) || (cv.type && cv.type !== "application/pdf")) {
+        show("Adjunta tu hoja de vida en formato PDF.", false);
+        return;
+      }
+      if (cv.size > 5 * 1024 * 1024) {
+        show("La hoja de vida pesa más de 5 MB. Comprime el PDF e intenta de nuevo.", false);
+        return;
+      }
+      submit.disabled = true;
+      const original = submit.textContent;
+      submit.textContent = "Enviando…";
+      try {
+        const response = await fetch("/api/careers/apply", {
+          method: "POST",
+          body: new FormData(form),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "No pudimos enviar tu solicitud.");
+        form.reset();
+        show("¡Gracias! Recibimos tu solicitud y la revisaremos pronto.", true);
+      } catch (error) {
+        show(error instanceof Error ? error.message : "No pudimos enviar tu solicitud.", false);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = original;
+      }
+    });
+  }
+</script>

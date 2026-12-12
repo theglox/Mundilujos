@@ -1,4 +1,5 @@
 ---
+export const prerender = false;
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import watermark from "@/assets/LOGO-BLUE.png";
 import { formatPrice, getCartCatalog, getProducts } from "@/data/products.js";
@@ -20,29 +21,24 @@ const cartCatalog = getCartCatalog(products);
     <div class="mt-10 hidden grid-cols-1 items-start gap-9 lg:grid-cols-[1fr_380px]" data-cart-filled>
       <div class="flex flex-col gap-3.5" data-cart-list></div>
 
-      <aside class="rounded-2xl border border-line bg-base p-6.5 lg:sticky lg:top-24">
+      <aside class="rounded-2xl border border-line bg-surface p-6.5 lg:sticky lg:top-24">
         <h2 class="mb-5 text-[11px] font-semibold uppercase tracking-[0.14em] text-faded/60">Resumen</h2>
-        <div class="flex justify-between py-2 text-sm text-faded/80">
+        <div class="flex justify-between border-b border-line py-2 text-sm text-faded/80">
           <span>Subtotal</span>
           <span class="font-mono font-semibold" data-cart-subtotal>$0</span>
         </div>
-        <div class="flex justify-between border-b border-line py-2 text-sm text-faded/80">
-          <span>Envío</span>
-          <span class="font-mono font-semibold" data-cart-shipping>$0</span>
-        </div>
+
         <div class="flex items-baseline justify-between py-4">
           <span class="text-lg">Total</span>
           <span class="font-heading text-3xl font-bold text-accent" data-cart-total>$0</span>
         </div>
         <a
           href="/checkout"
-          class="font-heading block w-full rounded-[11px] bg-night py-4 text-center text-[15px] font-bold italic text-white transition-opacity hover:opacity-90"
+          class="font-heading block w-full rounded-[11px] bg-accent py-4 text-center text-[15px] font-bold italic text-white transition-opacity hover:opacity-90"
         >
           Continuar al pago →
         </a>
-        <p class="mt-3 text-center text-xs leading-relaxed text-faded/50">
-          ¿Eres cliente mayorista? En el siguiente paso ingresa tu documento y el correo registrado para ver tu precio mayorista.
-        </p>
+
         <a href="/catalog" class="mt-3.5 block w-full text-center text-sm text-faded/60 transition-colors hover:text-ink">
           Seguir comprando
         </a>
@@ -62,7 +58,7 @@ const cartCatalog = getCartCatalog(products);
     {
       cartCatalog.map((entry) => (
         <template data-product-template={entry.cartId}>
-          <div class="flex gap-4.5 rounded-[14px] border border-line bg-base p-4">
+          <div class="flex gap-4.5 rounded-[14px] border border-line bg-surface p-4">
             <a
               href={`/products/${entry.slug}`}
               class="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-[11px] bg-[linear-gradient(150deg,#1b1e24,#2a2f38)]"
@@ -109,7 +105,6 @@ const cartCatalog = getCartCatalog(products);
   <script is:inline>
     const cartCatalog = JSON.parse(document.getElementById("cart-products").textContent);
     const productsByCartId = new Map(cartCatalog.map((entry) => [entry.cartId, entry]));
-    const SHIPPING_COST = 15000;
     const formatPrice = (value) =>
       new Intl.NumberFormat("es-CO", {
         style: "currency",
@@ -121,7 +116,6 @@ const cartCatalog = getCartCatalog(products);
     const filled = document.querySelector("[data-cart-filled]");
     const list = document.querySelector("[data-cart-list]");
     const subtotalNode = document.querySelector("[data-cart-subtotal]");
-    const shippingNode = document.querySelector("[data-cart-shipping]");
     const totalNode = document.querySelector("[data-cart-total]");
 
     function knownRows() {
@@ -133,15 +127,13 @@ const cartCatalog = getCartCatalog(products);
     function render() {
       const rows = knownRows();
       const subtotal = rows.reduce((total, row) => total + row.entry.price * row.item.quantity, 0);
-      const shipping = rows.length > 0 ? SHIPPING_COST : 0;
-      const total = subtotal + shipping;
+      const total = subtotal;
 
       empty.classList.toggle("hidden", rows.length !== 0);
       filled.classList.toggle("hidden", rows.length === 0);
       filled.classList.toggle("grid", rows.length !== 0);
 
       subtotalNode.textContent = formatPrice(subtotal);
-      shippingNode.textContent = formatPrice(shipping);
       totalNode.textContent = formatPrice(total);
 
       list.replaceChildren();

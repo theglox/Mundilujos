@@ -32,7 +32,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       <button
         id="track-submit"
         type="submit"
-        class="font-heading rounded-[11px] bg-night px-7 py-3 text-[15px] font-bold italic text-white transition-colors hover:bg-accent disabled:opacity-60"
+        class="font-heading rounded-[11px] bg-accent px-7 py-3 text-[15px] font-bold italic text-white transition-colors hover:bg-[#b72d40] disabled:opacity-60"
       >
         Consultar
       </button>
@@ -47,11 +47,25 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
             <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-faded/50">Pedido <span id="res-order"></span></p>
             <p id="res-date" class="mt-1 text-sm text-faded/60"></p>
           </div>
-          <span id="res-status" class="font-heading rounded-full bg-night px-4 py-1.5 text-[13px] font-bold italic text-white"></span>
+          <span id="res-status" class="font-heading rounded-full bg-white/10 px-4 py-1.5 text-[13px] font-bold italic text-white"></span>
         </div>
 
         <ol id="res-steps" class="mt-8 grid grid-cols-3 gap-2"></ol>
         <p id="res-alert" class="mt-6 hidden rounded-[9px] border border-accent/30 bg-accent/10 px-4 py-3 text-sm font-medium text-accent"></p>
+
+        <div class="mt-8 rounded-[12px] border border-line px-5 py-4" id="res-carrier">
+          <p class="font-mono text-[11px] uppercase tracking-[0.2em] text-faded/50">Envío</p>
+          <p id="res-carrier-text" class="mt-2 text-sm text-faded/70"></p>
+          <a
+            id="res-carrier-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer nofollow"
+            class="font-heading mt-3 hidden w-fit rounded-[10px] bg-night px-5 py-3 text-sm font-bold italic text-white transition-opacity hover:opacity-90"
+          >
+            Rastrear mi envío →
+          </a>
+        </div>
 
         <div class="mt-8 border-t border-line pt-5">
           <p class="mb-3 font-mono text-[11px] uppercase tracking-[0.2em] text-faded/50">Productos</p>
@@ -122,7 +136,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
           const dot = document.createElement("span");
           dot.className =
             "flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold " +
-            (done ? "bg-accent text-white" : "border border-line bg-base text-faded/40");
+            (done ? "bg-accent text-white" : "border border-line bg-surface text-faded/40");
           dot.textContent = done ? "✓" : String(i + 1);
           const label = document.createElement("span");
           label.className = "text-xs " + (done ? "font-semibold text-faded" : "text-faded/40");
@@ -135,6 +149,21 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         const alertText = ALERTS[data.status];
         alertEl.textContent = alertText ?? "";
         alertEl.classList.toggle("hidden", !alertText);
+
+        // Enlace de la transportadora: solo se muestra si es http(s) (el admin lo carga al despachar).
+        const carrierText = document.getElementById("res-carrier-text");
+        const carrierLink = document.getElementById("res-carrier-link");
+        const carrierOk = typeof data.carrierUrl === "string" && /^https?:\/\//i.test(data.carrierUrl);
+        carrierLink.classList.toggle("hidden", !carrierOk);
+        carrierLink.classList.toggle("flex", carrierOk);
+        if (carrierOk) {
+          carrierLink.href = data.carrierUrl;
+          carrierText.textContent = data.carrierName
+            ? "Tu pedido fue entregado a " + data.carrierName + ". Sigue su recorrido con el enlace de la transportadora."
+            : "Tu pedido ya fue despachado. Sigue su recorrido con el enlace de la transportadora.";
+        } else {
+          carrierText.textContent = "Cuando despachemos tu pedido, aquí aparecerá el enlace de seguimiento de la transportadora.";
+        }
 
         const items = document.getElementById("res-items");
         items.replaceChildren();

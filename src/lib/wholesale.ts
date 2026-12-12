@@ -16,6 +16,12 @@ export interface WholesaleResult {
 
 export class WholesaleLookupError extends Error {}
 
+/**
+ * Interruptor del precio mayorista. En false no se consulta el registro de mayoristas en WordPress
+ * (ni desde el checkout, ni al firmar el pago, ni al crear el pedido) y todos pagan precio normal.
+ */
+export const WHOLESALE_ENABLED = false;
+
 const NOT_WHOLESALE: WholesaleResult = { wholesale: false, customerId: 0, prices: {} };
 
 /**
@@ -29,6 +35,7 @@ export async function lookupWholesale(
   email: string | undefined,
   cartIds: string[]
 ): Promise<WholesaleResult> {
+  if (!WHOLESALE_ENABLED) return NOT_WHOLESALE;
   const doc = (document ?? "").trim();
   const mail = (email ?? "").trim();
   if (!doc || !mail || cartIds.length === 0) return NOT_WHOLESALE;
@@ -37,6 +44,7 @@ export async function lookupWholesale(
 
 /** Precios para un mayorista ya validado antes (id recibido en la referencia firmada del pago). */
 export async function lookupWholesaleByCustomerId(customerId: number, cartIds: string[]): Promise<WholesaleResult> {
+  if (!WHOLESALE_ENABLED) return NOT_WHOLESALE;
   if (!Number.isInteger(customerId) || customerId <= 0 || cartIds.length === 0) return NOT_WHOLESALE;
   return queryWholesale({ customerId }, cartIds);
 }

@@ -20,7 +20,7 @@ interface Props {
 const {
   eyebrow = "Importadora · Bogotá · +5 años",
   heading,
-  body = "Luces LED, repuestos, lujos y accesorios de las mejores marcas. Venta al por mayor y al detal con envíos a todo el país.",
+  body = "Iluminación, línea racing, lujos y accesorios de las mejores marcas. Venta al por mayor y al detal con envíos a todo el país.",
   ctaLabel = "Ver catálogo",
   ctaUrl = "/catalog",
   secondaryCtaLabel = "Explorar marcas",
@@ -34,14 +34,20 @@ const {
 } = Astro.props;
 
 const PARTS = [
-  { n: "01", label: "Luces LED", href: "/catalog?cat=luces" },
-  { n: "02", label: "Repuestos", href: "/catalog?cat=repuestos" },
+  { n: "01", label: "Iluminación", href: "/catalog?cat=iluminacion" },
+  { n: "02", label: "Línea racing", href: "/catalog?cat=racing" },
   { n: "03", label: "Lujos", href: "/catalog?cat=lujos" },
   { n: "04", label: "Accesorios", href: "/catalog?cat=accesorios" },
 ];
 ---
 
-<section class="relative bg-base" data-hero-explode>
+<!-- Fondo: resplandor rojo arriba al centro que se funde en el negro de la página.
+     -mt/pt del alto del header (74px + 3px de borde) para que el resplandor quede detrás del header transparente. -->
+<section
+  class="relative -mt-[77px] pt-[77px]"
+  style="background: radial-gradient(ellipse 85vw 95vh at 50% 0%, #e01a24 0%, #b0101a 28%, #5a080d 55%, rgb(26 3 4 / 0.6) 78%, transparent 100%);"
+  data-hero-explode
+>
   <!--
     Contenedor max-w-screen-xl también como bloque posicionante de la banda y el biker.
     En pantallas > 1280px ambos quedan contenidos y no siguen creciendo.
@@ -125,8 +131,8 @@ const PARTS = [
       <div class="grid items-center gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)_minmax(0,1fr)] lg:gap-x-8">
         <!-- Columna izquierda -->
         <div class="order-1 space-y-5 text-center lg:text-left">
-          <p class="font-mono flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white lg:justify-start lg:text-accent">
-            <span class="hidden h-px w-8 bg-accent lg:inline-block"></span>
+          <p class="font-mono flex items-center justify-center gap-3 text-[11px] uppercase tracking-[0.3em] text-white/80 lg:justify-start">
+            <span class="hidden h-px w-8 bg-white/60 lg:inline-block"></span>
             {eyebrow}
           </p>
           {heading ? (
@@ -142,14 +148,14 @@ const PARTS = [
           <div class="flex flex-wrap items-center justify-center gap-3.5 pt-1 lg:justify-start">
             <a
               href={ctaUrl}
-              class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-night px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-accent"
+              class="font-heading group inline-flex items-center gap-2.5 rounded-[10px] bg-accent px-7 py-4 text-[15px] font-bold italic text-white transition-colors hover:bg-[#b72d40]"
             >
               {ctaLabel}
               <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">→</span>
             </a>
             <a
               href={secondaryCtaUrl}
-              class="font-heading rounded-[10px] border border-line px-6.5 py-4 text-[15px] font-bold italic text-faded transition-colors hover:border-night hover:text-night"
+              class="font-heading rounded-[10px] border border-line px-6.5 py-4 text-[15px] font-bold italic text-faded transition-colors hover:border-white hover:text-white"
             >
               {secondaryCtaLabel}
             </a>
@@ -169,7 +175,7 @@ const PARTS = [
               <li>
                 <a
                   href={part.href}
-                  class="group flex items-center gap-3 rounded-[10px] border border-line bg-base/80 px-4 py-3 backdrop-blur-sm transition-colors hover:border-night"
+                  class="group flex items-center gap-3 rounded-[10px] border border-line bg-night/80 px-4 py-3 backdrop-blur-sm transition-colors hover:border-white"
                 >
                   <span class="font-mono text-[11px] font-bold text-accent">{part.n}</span>
                   <span class="font-heading flex-1 text-[15px] italic">{part.label}</span>

@@ -37,3 +37,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# zips de plugins para el staging
+/staging/
+
+# Portafolio con precios mayoristas (el repo es publico): solo local
+/src/data/portafolio.csv
+
+# Salida de build de Vercel
+.vercel/

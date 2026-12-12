@@ -15,7 +15,6 @@ interface CartItem {
   qty: number;
 }
 
-const SHIPPING_COST = 15000;
 
 function json(data: unknown, status: number) {
   return new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json" } });
@@ -77,7 +76,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (transaction.status !== "APPROVED") return json({ error: "El pago no está aprobado" }, 400);
 
   // 2. Recalcular el total server-side — nunca confiar en lo que mande el cliente.
-  const catalog = getCartCatalog(await getProducts());
+  const catalog = getCartCatalog(await getProducts({ fresh: true }));
   const catalogById = new Map(catalog.map((entry) => [entry.cartId, entry]));
 
   const resolvedItems: { entry: CartCatalogEntry; qty: number }[] = [];
@@ -113,7 +112,7 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   const priced = priceLines(resolvedItems, wholesalePrices);
-  const total = priced.subtotal + SHIPPING_COST;
+  const total = priced.subtotal;
   const amountInCents = Math.round(total * 100);
 
   if (transaction.amount_in_cents !== amountInCents) {
@@ -180,12 +179,15 @@ export const POST: APIRoute = async ({ request }) => {
   const lineItems = [];
   for (const line of priced.lines) {
     const { entry, qty } = line;
-    const productId = await resolveProductId(entry.slug);
+    // Variación de un producto agrupado: es un producto simple propio en WooCommerce (el que
+    // sincroniza STEL), así que el pedido lleva ese producto y no una variación.
+    const groupedProductId = entry.grouped ? Number(entry.cartId.split("::")[1]) : 0;
+    const productId = groupedProductId || (await resolveProductId(entry.slug));
     if (!productId) {
       await releaseClaim();
       return json({ error: `Producto no encontrado en WooCommerce: ${entry.slug}` }, 400);
     }
-    const variationId = entry.cartId.includes("::") ? Number(entry.cartId.split("::")[1]) : undefined;
+    const variationId = !entry.grouped && entry.cartId.includes("::") ? Number(entry.cartId.split("::")[1]) : undefined;
     lineItems.push({
       product_id: productId,
       ...(variationId ? { variation_id: variationId } : {}),
@@ -251,7 +253,6 @@ export const POST: APIRoute = async ({ request }) => {
       country: "CO",
     },
     line_items: lineItems,
-    shipping_lines: [{ method_id: "flat_rate", method_title: "Envío", total: String(SHIPPING_COST) }],
     meta_data: [
       { key: "_wompi_reference", value: transaction.reference },
       ...(contact?.document ? [{ key: "_billing_document", value: contact.document }] : []),

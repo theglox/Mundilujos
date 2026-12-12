@@ -29,6 +29,8 @@ type WCOrder = {
   meta_data?: { key: string; value: unknown }[];
 };
 
+const metaValue = (order: WCOrder, key: string) => String((order.meta_data ?? []).find((m) => m.key === key)?.value ?? "");
+
 const isWholesale = (order: WCOrder) => (order.meta_data ?? []).some((m) => m.key === "_ml_wholesale" && String(m.value) === "1");
 
 type FetchResult =
@@ -242,6 +244,13 @@ const STATUS_COLOR: Record<string, string> = {
         cursor: pointer;
       }
       select[data-status-select]:disabled { opacity: 0.5; cursor: wait; }
+      .carrier-form { display: flex; flex-direction: column; gap: 4px; min-width: 210px; }
+      .carrier-form input { font-size: 11px; padding: 5px 8px; border-radius: 6px; border: 1px solid #2a2d3a; background: #0f1117; color: #e8e6e1; }
+      .carrier-form button { align-self: flex-start; font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 6px; border: 0; background: #1eaeff; color: #0c0a0a; cursor: pointer; }
+      .carrier-form button:disabled { opacity: .5; cursor: wait; }
+      .carrier-msg { font-size: 10px; }
+      .carrier-msg.ok { color: #22c55e; }
+      .carrier-msg.err { color: #f87171; }
       .status-saved { font-size: 10px; color: #22c55e; margin-left: 6px; opacity: 0; transition: opacity 0.2s; }
       .status-saved.show { opacity: 1; }
       .pagination {
@@ -318,6 +327,7 @@ const STATUS_COLOR: Record<string, string> = {
                     <th>Dirección</th>
                     <th>Total</th>
                     <th>Estado</th>
+                    <th>Guía transportadora</th>
                     <th>Fecha</th>
                   </tr>
                 </thead>
@@ -369,6 +379,14 @@ const STATUS_COLOR: Record<string, string> = {
                         </select>
                         <span class="status-saved" data-status-saved>✓ guardado</span>
                       </td>
+                      <td>
+                        <form class="carrier-form" data-carrier-form data-order-id={order.id}>
+                          <input name="name" placeholder="Transportadora" maxlength="60" value={metaValue(order, "_ml_carrier_name")} />
+                          <input name="url" type="url" placeholder="https://… enlace de seguimiento" maxlength="500" value={metaValue(order, "_ml_carrier_url")} />
+                          <button type="submit">Guardar</button>
+                          <span class="carrier-msg" data-carrier-msg></span>
+                        </form>
+                      </td>
                       <td style="white-space:nowrap">{formatDate(order.date_created)}</td>
                     </tr>
                   ))}
@@ -400,6 +418,33 @@ const STATUS_COLOR: Record<string, string> = {
     </main>
 
     <script is:inline>
+      document.querySelectorAll("[data-carrier-form]").forEach((form) => {
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const msg = form.querySelector("[data-carrier-msg]");
+          const button = form.querySelector("button");
+          button.disabled = true;
+          msg.className = "carrier-msg";
+          msg.textContent = "";
+          try {
+            const res = await fetch(`/api/admin/orders/${form.dataset.orderId}/carrier`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name: form.elements.name.value, url: form.elements.url.value }),
+            });
+            const result = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(result.error || "No se pudo guardar.");
+            msg.className = "carrier-msg ok";
+            msg.textContent = result.url ? "✓ guardado" : "✓ enlace quitado";
+          } catch (error) {
+            msg.className = "carrier-msg err";
+            msg.textContent = error.message;
+          } finally {
+            button.disabled = false;
+          }
+        });
+      });
+
       document.querySelectorAll("[data-status-select]").forEach((select) => {
         select.addEventListener("change", async (event) => {
           const el = event.target;

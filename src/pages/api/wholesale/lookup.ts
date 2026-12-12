@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCartCatalog, getProducts } from "@/data/products.js";
-import { lookupWholesale, rateLimited, WholesaleLookupError, effectiveUnitPrice } from "@/lib/wholesale";
+import { WHOLESALE_ENABLED, lookupWholesale, rateLimited, WholesaleLookupError, effectiveUnitPrice } from "@/lib/wholesale";
 
 export const prerender = false;
 
@@ -16,6 +16,8 @@ function json(data: unknown, status: number) {
  * ítems del carrito — nada de datos personales ni del registro de clientes.
  */
 export const POST: APIRoute = async ({ request, clientAddress }) => {
+  if (!WHOLESALE_ENABLED) return json({ wholesale: false, prices: {} }, 200);
+
   let body: { document?: string; email?: string; cartIds?: unknown };
   try {
     body = await request.json();

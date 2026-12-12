@@ -95,6 +95,7 @@
 
   --color-base: var(--base);
   --color-paper: var(--paper);
+  --color-surface: var(--surface);
   --color-ink: var(--ink);
   --color-faded: var(--faded);
   --color-accent: var(--accent);
@@ -150,14 +151,42 @@
 --grey-50: #eeedea;
 --grey-100: #c5c4c1;
 
-    --base:  #f8f7f4; 
-  --paper: #f1efea; 
+  /* Tema oscuro: --base es el claro del sitio (texto sobre fondos oscuros, text-base);
+     el fondo de página es el degradado negro de body, y las tarjetas usan --surface. */
+  --base:  #f8f7f4;
+  --paper: rgba(255, 255, 255, 0.04); /* antes #f1efea */
+  --surface: #1b1e24;
   --ink: #1eaeff;/* #083EFD; */
-  --faded: #050505;
+  --faded: #e4e4e1; /* antes #050505 */
   --asfalto: #1A1D22;
   --night: #14161a;
   --accent: #E12836; /*#5a2d10;*/
-  --line: #27272a14;
+  --line: rgba(255, 255, 255, 0.1); /* antes #27272a14 */
+  /* Negro difuminado: manchas de luz suaves sobre negro. La capa roja de arriba repite el resplandor del hero; la capa azul es el degradado de
+     "¿Tienes un taller o almacén?" (ink → #0865c5) vertical: abajo es azul y hacia arriba se funde en negro.
+     Su intensidad crece con el scroll: --scroll-p (0 arriba → 1 al final) lo actualiza un script en BaseLayout. */
+  --scroll-p: 0;
+  --page-gradient:
+    /* Arriba: rojo del hero que se funde en negro hacia el centro (el fondo es fijo: rojo arriba · negro · azul abajo). */
+    linear-gradient(
+      to bottom,
+      rgb(224 26 36 / 0.6) 0%,
+      rgb(176 16 26 / 0.42) 14%,
+      rgb(90 8 13 / 0.24) 34%,
+      transparent 58%
+    ),
+    linear-gradient(
+      to top,
+      rgb(30 174 255 / calc(0.5 + var(--scroll-p) * 0.5)) 0%,
+      rgb(8 101 197 / calc(0.4 + var(--scroll-p) * 0.5)) 22%,
+      rgb(8 101 197 / calc(0.12 + var(--scroll-p) * 0.2)) 48%,
+      transparent 78%
+    ),
+    radial-gradient(60% 50% at 15% 10%, rgba(255, 255, 255, 0.07), transparent 70%),
+    radial-gradient(55% 45% at 90% 35%, rgba(30, 174, 255, 0.06), transparent 70%),
+    radial-gradient(50% 45% at 20% 80%, rgba(225, 40, 54, 0.05), transparent 70%),
+    radial-gradient(70% 60% at 75% 95%, rgba(255, 255, 255, 0.05), transparent 70%),
+    #050506;
   --radius: 12px;
   --theglox:
 
@@ -177,13 +206,15 @@
   }
 
   html {
-    background-color: var(--color-base);
+    background-color: #000;
+    color-scheme: dark;
     scroll-behavior: smooth;
   }
 
   body {
     min-height: 100vh;
-    background-color: var(--color-base);
+    background: var(--page-gradient);
+    background-attachment: fixed;
     color: var(--color-faded);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
@@ -214,7 +245,7 @@
     font-weight: 700;
     text-transform: uppercase;
     font-style: italic;
-    color: var(--asfalto);
+    color: var(--base);
   }
 
   /* Blue colour accent on <span> directly inside a heading */
