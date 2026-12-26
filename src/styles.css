@@ -162,31 +162,59 @@
   --night: #14161a;
   --accent: #E12836; /*#5a2d10;*/
   --line: rgba(255, 255, 255, 0.1); /* antes #27272a14 */
-  /* Negro difuminado: manchas de luz suaves sobre negro. La capa roja de arriba repite el resplandor del hero; la capa azul es el degradado de
-     "¿Tienes un taller o almacén?" (ink → #0865c5) vertical: abajo es azul y hacia arriba se funde en negro.
-     Su intensidad crece con el scroll: --scroll-p (0 arriba → 1 al final) lo actualiza un script en BaseLayout. */
+  /* ── TOKENS DEL FONDO (degradado rojo · base · azul) ───────────────────────────
+     Todo el degradado sale de estas variables; el tema claro solo las redefine más abajo.
+     --scroll-p (0 arriba → 1 al final) lo actualiza un script en BaseLayout y sube la intensidad del azul. */
   --scroll-p: 0;
+  /* MODO CLEAN (botón temporal): al pasar la primera pantalla, el rojo y el azul se apagan hacia la base.
+     --fade-p (0→1) lo calcula el script de BaseLayout; --clean-strength = cuánto se apaga (1 = del todo). */
+  --fade-p: 0;
+  --clean-strength: 0.88;
+  --fade-k: 1;
+  --page-base: #050506;                 /* color de fondo de la página (negro / blanco) */
+  --g-red: 224 26 36;                   /* rojo principal (rgb sin comas) */
+  --g-red-mid: 176 16 26;               /* rojo medio */
+  --g-red-low: 90 8 13;                 /* rojo profundo (se funde con la base) */
+  --g-red-a1: 0.6;  --g-red-a2: 0.42;  --g-red-a3: 0.24;   /* opacidad en 0% · 14% · 34% */
+  --g-red-end: 58%;                     /* dónde termina el rojo (más alto = más rojo) */
+  --g-blue: 30 174 255;                 /* azul claro */
+  --g-blue-deep: 8 101 197;             /* azul profundo */
+  --g-blue-a1: 0.5; --g-blue-a2: 0.4; --g-blue-a3: 0.12;   /* opacidad en 0% · 22% · 48% (abajo) */
+  --g-blue-scroll: 0.5;                 /* cuánto sube el azul al hacer scroll */
+  --g-blue-end: 78%;                    /* dónde termina el azul (más alto = más azul) */
+  --glow-white: 0.07;                   /* manchas de luz blanca (0 en claro) */
+  --glow-color: 0.06;                   /* manchas azul/rojo suaves */
   --page-gradient:
-    /* Arriba: rojo del hero que se funde en negro hacia el centro (el fondo es fijo: rojo arriba · negro · azul abajo). */
     linear-gradient(
       to bottom,
-      rgb(224 26 36 / 0.6) 0%,
-      rgb(176 16 26 / 0.42) 14%,
-      rgb(90 8 13 / 0.24) 34%,
-      transparent 58%
+      rgb(var(--g-red) / calc(var(--g-red-a1) * var(--fade-k))) 0%,
+      rgb(var(--g-red-mid) / calc(var(--g-red-a2) * var(--fade-k))) 14%,
+      rgb(var(--g-red-low) / calc(var(--g-red-a3) * var(--fade-k))) 34%,
+      transparent var(--g-red-end)
     ),
     linear-gradient(
       to top,
-      rgb(30 174 255 / calc(0.5 + var(--scroll-p) * 0.5)) 0%,
-      rgb(8 101 197 / calc(0.4 + var(--scroll-p) * 0.5)) 22%,
-      rgb(8 101 197 / calc(0.12 + var(--scroll-p) * 0.2)) 48%,
-      transparent 78%
+      rgb(var(--g-blue) / calc((var(--g-blue-a1) + var(--scroll-p) * var(--g-blue-scroll)) * var(--fade-k))) 0%,
+      rgb(var(--g-blue-deep) / calc((var(--g-blue-a2) + var(--scroll-p) * var(--g-blue-scroll)) * var(--fade-k))) 22%,
+      rgb(var(--g-blue-deep) / calc((var(--g-blue-a3) + var(--scroll-p) * 0.2) * var(--fade-k))) 48%,
+      transparent var(--g-blue-end)
     ),
-    radial-gradient(60% 50% at 15% 10%, rgba(255, 255, 255, 0.07), transparent 70%),
-    radial-gradient(55% 45% at 90% 35%, rgba(30, 174, 255, 0.06), transparent 70%),
-    radial-gradient(50% 45% at 20% 80%, rgba(225, 40, 54, 0.05), transparent 70%),
-    radial-gradient(70% 60% at 75% 95%, rgba(255, 255, 255, 0.05), transparent 70%),
-    #050506;
+    radial-gradient(60% 50% at 15% 10%, rgb(255 255 255 / var(--glow-white)), transparent 70%),
+    radial-gradient(55% 45% at 90% 35%, rgb(30 174 255 / var(--glow-color)), transparent 70%),
+    radial-gradient(50% 45% at 20% 80%, rgb(225 40 54 / var(--glow-color)), transparent 70%),
+    radial-gradient(70% 60% at 75% 95%, rgb(255 255 255 / var(--glow-white)), transparent 70%),
+    var(--page-base);
+
+  /* ── TOKENS SEMÁNTICOS (los usan las utilidades text-white, bg-white/x, border-white/x en tema claro) ── */
+  --fg-strong: #ffffff;                 /* texto principal (era text-white) */
+  --fg-muted: rgb(255 255 255 / 0.7);   /* texto secundario (text-white/60–90) */
+  --fg-subtle: rgb(255 255 255 / 0.45); /* texto terciario (text-white/25–50) */
+  --tint: rgb(255 255 255 / 0.06);      /* fondos translúcidos (bg-white/5–15) */
+  --stroke: rgb(255 255 255 / 0.18);    /* bordes translúcidos (border-white/x) */
+  --on-brand: #ffffff;                  /* texto sobre botones azul/rojo/negro */
+  --icon-ink: #ffffff;                  /* partes "negras" de los iconos (envíos, pagos…): blanco en oscuro */
+  --nav-scrolled-bg: rgb(0 0 0 / 0.7);  /* barra superior al hacer scroll */
+  --hero-r0: #e01a24; --hero-r1: #b0101a; --hero-r2: #5a080d; --hero-r3: rgb(26 3 4 / 0.6); /* resplandor del hero */
   --radius: 12px;
   --theglox:
 
@@ -200,9 +228,92 @@
   --radius: 12px; */
 }
 
+/* ── Tema claro ─────────────────────────────────────────────────────────────
+   Se activa con <html data-theme="light">. Aquí SOLO se redefinen tokens: para ajustar el
+   aspecto, cambia estos valores (cada uno está explicado en :root, arriba). */
+html[data-theme="light"] {
+  --base: #14161a;                      /* texto/títulos */
+  --faded: #2b2e35;                     /* texto de párrafo */
+  --paper: rgb(0 0 0 / 0.04);
+  --surface: #ffffff;                   /* tarjetas */
+  --ink: #0865c5;                       /* azul de acento (más oscuro para contrastar sobre blanco) */
+  --accent: #d11f2d;
+  --line: rgb(0 0 0 / 0.14);
+
+  --page-base: #ffffff;
+  --g-red: 224 20 32; --g-red-mid: 214 18 30; --g-red-low: 200 16 28;
+  --g-red-a1: 1;  --g-red-a2: 0.9;  --g-red-a3: 0.5;
+  --g-red-end: 62%;
+  --g-blue: 24 150 250; --g-blue-deep: 12 112 222;
+  --g-blue-a1: 0.95; --g-blue-a2: 0.8; --g-blue-a3: 0.22;
+  --g-blue-scroll: 0.05;
+  --g-blue-end: 66%;
+  --glow-white: 0;
+  --glow-color: 0.04;
+
+  --fg-strong: var(--base);
+  --fg-muted: rgb(20 22 26 / 0.86);
+  --fg-subtle: rgb(20 22 26 / 0.7);
+  --tint: rgb(0 0 0 / 0.05);
+  --stroke: rgb(0 0 0 / 0.16);
+  --on-brand: #ffffff;
+  --icon-ink: #2d2d2d;                  /* en claro vuelven a ser oscuras */
+  --nav-scrolled-bg: rgb(255 255 255 / 0.82);
+  --hero-r0: #e01a24; --hero-r1: #d4141f; --hero-r2: #c8101c; --hero-r3: rgb(200 16 28 / 0.55);
+}
+
+/* Zonas que van sobre el degradado/imagen o sobre fondos oscuros (hero, barra sin scroll, bg-night/bg-black): conservan texto claro. */
+html[data-theme="light"] [data-on-media],
+html[data-theme="light"] [data-site-nav].border-transparent,
+html[data-theme="light"] [class*="bg-night"],
+html[data-theme="light"] [class*="bg-black"]:not([data-site-nav]),
+html[data-theme="light"] [class*="bg-asfalto"],
+html[data-theme="light"] [class*="bg-linear-to"] {
+  --base: #ffffff;
+  --faded: rgb(255 255 255 / 0.92);
+  --fg-strong: #ffffff;
+  --fg-muted: rgb(255 255 255 / 0.8);
+  --fg-subtle: rgb(255 255 255 / 0.55);
+  --tint: rgb(255 255 255 / 0.15);
+  --stroke: rgb(255 255 255 / 0.3);
+  --line: rgb(255 255 255 / 0.25);
+  --ink: #1eaeff;
+  --accent: #c91826;
+  color: rgb(255 255 255 / 0.92); /* el color heredado ya está resuelto: se fija aquí */
+}
+html[data-theme="light"] [data-site-nav].bg-black\/70 { background-color: var(--nav-scrolled-bg); }
+
+/* Fondo del hero (antes en línea) */
+.hero-glow {
+  background: radial-gradient(ellipse 85vw 95vh at 50% 0%, var(--hero-r0) 0%, var(--hero-r1) 28%, var(--hero-r2) 55%, var(--hero-r3) 78%, transparent 100%);
+}
+
+/* Utilidades escritas en blanco → tokens (solo tema claro) */
+html[data-theme="light"] .text-white { color: var(--fg-strong); }
+html[data-theme="light"] [class*="text-white/"] { color: var(--fg-muted); }
+html[data-theme="light"] :is(.text-white\/50, .text-white\/40, .text-white\/35, .text-white\/30, .text-white\/25) { color: var(--fg-subtle); }
+html[data-theme="light"] [class*="text-faded/"] { color: var(--fg-muted); }
+html[data-theme="light"] .border-white,
+html[data-theme="light"] [class*="border-white/"] { border-color: var(--stroke); }
+html[data-theme="light"] [class*="bg-white/"] { background-color: var(--tint); }
+html[data-theme="light"] .bg-white { background-color: #fff; }
+/* Botones sobre color de marca: texto fijo */
+html[data-theme="light"] :is(.bg-ink, .bg-accent, .bg-night) { color: var(--on-brand); }
+html[data-theme="light"] :is(.bg-ink, .bg-accent, .bg-night) :is(.text-white, svg) { color: var(--on-brand); }
+
+/* Botón de cambio de tema */
+[data-theme-toggle] .icon-sun { display: none; }
+html[data-theme="light"] [data-theme-toggle] .icon-sun { display: block; }
+html[data-theme="light"] [data-theme-toggle] .icon-moon { display: none; }
+
 @layer base {
   * {
     border-color: var(--color-line);
+  }
+
+  html[data-theme="light"] {
+    background-color: #fff;
+    color-scheme: light;
   }
 
   html {
@@ -291,3 +402,17 @@
 .atelier-fade-in {
   animation: atelier-fade-in 700ms ease both;
 }
+
+/* Modo clean: activo solo con <html data-clean>. Más scroll = colores más suaves hacia la base
+   (negro en oscuro, blanco/gris claro en claro). */
+html[data-clean] { --fade-k: calc(1 - var(--fade-p) * var(--clean-strength)); }
+html[data-clean][data-theme="light"] { --page-base: #f1f3f6; }
+
+/* Botón temporal del modo clean */
+.clean-toggle {
+  position: fixed; left: 14px; bottom: 14px; z-index: 90;
+  padding: 8px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--stroke, rgb(255 255 255 / .3)); background: var(--nav-scrolled-bg, rgb(0 0 0 / .7));
+  color: var(--fg-strong, #fff); backdrop-filter: blur(8px); cursor: pointer;
+}
+html[data-clean] .clean-toggle { background: var(--accent); border-color: var(--accent); color: #fff; }

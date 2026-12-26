@@ -173,7 +173,10 @@ export function groupProducts(
 
     variations.sort((a, b) => sizeRank(a.size) - sizeRank(b.size) || a.color.localeCompare(b.color, "es"));
 
-    grouped.push({ ...common, type: "variable", grouped: true, variations });
+    // Imagen de la tarjeta del catálogo: la primera variación que tenga foto.
+    const cardImages = variations.find((v) => v.images.length > 0)?.images ?? [];
+
+    grouped.push({ ...common, type: "variable", grouped: true, images: cardImages, variations });
   }
 
   // Productos de WooCommerce que no están en el portafolio: se conservan sin cambios.

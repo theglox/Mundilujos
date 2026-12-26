@@ -48,6 +48,30 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
     {ogImage && <meta name="twitter:image" content={ogImage} />}
 
     <script is:inline>
+      // Tema: lo guardado por el usuario, o el del sistema. Se aplica antes de pintar para evitar parpadeo.
+      (() => {
+        const root = document.documentElement;
+        let saved = null;
+        try { saved = localStorage.getItem("mundilujos-theme"); } catch {}
+        const system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        root.dataset.theme = saved === "light" || saved === "dark" ? saved : system;
+        window.addEventListener("DOMContentLoaded", () => {
+          document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const next = root.dataset.theme === "light" ? "dark" : "light";
+              root.dataset.theme = next;
+              try { localStorage.setItem("mundilujos-theme", next); } catch {}
+            });
+          });
+        });
+        window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", (e) => {
+          let s = null;
+          try { s = localStorage.getItem("mundilujos-theme"); } catch {}
+          if (!s) root.dataset.theme = e.matches ? "light" : "dark";
+        });
+      })();
+    </script>
+    <script is:inline>
       (() => {
         const storageKey = "atelier-ko-cart";
 
@@ -136,6 +160,8 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
     </div>
     {includeFooter && <SiteFooter />}
     <WhatsAppButton />
+    <!-- TEMPORAL: activa/desactiva el modo clean del fondo. Se borra este botón y su script cuando se decida. -->
+    <button type="button" class="clean-toggle" data-clean-toggle aria-pressed="false">Modo clean: off</button>
     <script is:inline>
       // Fondo: el negro se vuelve rojo al bajar — publica el progreso de scroll (0–1) en --scroll-p
       (() => {
@@ -146,11 +172,25 @@ const ogImage = image ? new URL(image.src ?? image, Astro.site ?? Astro.url.orig
           const max = root.scrollHeight - window.innerHeight;
           const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
           root.style.setProperty("--scroll-p", p.toFixed(3));
+          // Modo clean: 0 durante la primera pantalla; luego sube hasta 1 en ~1.5 pantallas más de scroll
+          const vh = window.innerHeight;
+          const f = Math.min(1, Math.max(0, (window.scrollY - vh * 0.9) / (vh * 1.5)));
+          root.style.setProperty("--fade-p", f.toFixed(3));
         };
         const onScroll = () => {
           if (!queued) { queued = true; requestAnimationFrame(update); }
         };
         update();
+        // Botón temporal "Modo clean" (se recuerda en localStorage)
+        const btn = document.querySelector("[data-clean-toggle]");
+        const setClean = (on) => {
+          root.toggleAttribute("data-clean", on);
+          if (btn) { btn.textContent = "Modo clean: " + (on ? "on" : "off"); btn.setAttribute("aria-pressed", String(on)); }
+          try { localStorage.setItem("mundilujos-clean", on ? "1" : "0"); } catch {}
+        };
+        let saved = false; try { saved = localStorage.getItem("mundilujos-clean") === "1"; } catch {}
+        setClean(saved);
+        btn?.addEventListener("click", () => setClean(!root.hasAttribute("data-clean")));
         window.addEventListener("scroll", onScroll, { passive: true });
         window.addEventListener("resize", onScroll);
       })();

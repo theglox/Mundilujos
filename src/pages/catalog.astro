@@ -9,7 +9,7 @@ import { getProductFilters, getProducts, getDisplayPrice } from "@/data/products
 // Stock en vivo: se consulta en cada visita (copia de 30 s en memoria y CDN).
 Astro.response.headers.set("Cache-Control", "public, s-maxage=30, stale-while-revalidate=120");
 const products = await getProducts();
-const { categories: allCategories, brands: allBrands } = getProductFilters(products);
+const { categories: allCategories } = getProductFilters(products);
 
 /** Slugs cortos usados en los links de categoría (?cat=luces) → etiqueta real de categoría */
 const CATEGORY_SLUGS: Record<string, string> = {
@@ -35,26 +35,12 @@ const filterGroups: FilterGroup[] = [
     options: allCategories.map((c) => ({ value: c, label: c })),
   },
   {
-    id: "brand",
-    label: "Marca",
-    options: allBrands.map((b) => ({ value: b, label: b })),
-  },
-  {
     id: "price",
     label: "Precio",
     options: [
       { value: "0-50000",      label: "Menos de $50.000" },
       { value: "50000-150000", label: "$50.000 – $150.000" },
       { value: "150000+",      label: "Más de $150.000" },
-    ],
-  },
-  {
-    id: "saletype",
-    label: "Tipo de venta",
-    // TODO WC: enlazar con tag/atributo personalizado en WooCommerce
-    options: [
-      { value: "detal", label: "Al detal" },
-      { value: "mayor", label: "Por mayor" },
     ],
   },
 ];
@@ -173,25 +159,8 @@ const filterGroups: FilterGroup[] = [
             ))}
           </div>
 
-          <!-- Paginación (UI lista; se conectará a WC server-side pagination) -->
-          <div
-            class="mt-10 flex items-center justify-center gap-2"
-            id="catalog-pagination"
-            aria-label="Paginación"
-          >
-            <button
-              class="flex h-9 w-9 items-center justify-center rounded-md border border-line text-sm text-faded transition-colors hover:border-ink hover:text-ink disabled:pointer-events-none disabled:opacity-30"
-              id="page-prev"
-              aria-label="Página anterior"
-              disabled
-            >«</button>
-            <div id="page-buttons" class="flex gap-2"></div>
-            <button
-              class="flex h-9 w-9 items-center justify-center rounded-md border border-line text-sm text-faded transition-colors hover:border-ink hover:text-ink disabled:pointer-events-none disabled:opacity-30"
-              id="page-next"
-              aria-label="Siguiente página"
-            >»</button>
-          </div>
+          <!-- Scroll infinito: al llegar aquí se cargan más productos -->
+          <div id="catalog-sentinel" class="mt-10 flex h-12 items-center justify-center text-xs text-faded/60" aria-live="polite"></div>
 
         </div><!-- /área principal -->
       </div>
@@ -203,6 +172,9 @@ const filterGroups: FilterGroup[] = [
 
   <!-- Estilos del chip de filtro activo -->
   <style is:global>
+    /* Scroll infinito: sin esto el navegador "ancla" el scroll al final y carga todo de golpe. */
+    html, body { overflow-anchor: none; }
+
     .filter-chip {
       display: inline-flex;
       align-items: center;
@@ -219,28 +191,6 @@ const filterGroups: FilterGroup[] = [
     }
     .filter-chip:hover { background-color: #d6f0fb; }
     .filter-chip svg { pointer-events: none; }
-
-    .page-btn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 2.25rem;
-      min-width: 2.25rem;
-      padding: 0 0.5rem;
-      border-radius: 0.375rem;
-      border: 1px solid var(--color-line);
-      font-size: 0.875rem;
-      color: var(--faded);
-      background: var(--surface);
-      cursor: pointer;
-      transition: border-color 150ms, color 150ms;
-    }
-    .page-btn:hover { border-color: var(--ink); color: var(--ink); }
-    .page-btn.is-active {
-      background-color: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
   </style>
 
   <script is:inline>
@@ -249,7 +199,7 @@ const filterGroups: FilterGroup[] = [
     // completo, que ya viene cargado desde WooCommerce en build-time.
     // ─────────────────────────────────────────────────────────────────────────
 
-    const ITEMS_PER_PAGE = 9;
+    const BATCH = 12; // productos que se agregan en cada carga
 
     const grid       = document.querySelector("[data-catalog-grid]");
     const allItems   = Array.from(document.querySelectorAll("[data-catalog-item]"));
@@ -258,9 +208,7 @@ const filterGroups: FilterGroup[] = [
     const sortEl     = document.querySelector("[data-catalog-sort]");
     const chipsBar   = document.getElementById("catalog-chips");
     const clearBtn   = document.getElementById("catalog-clear-filters");
-    const prevBtn    = document.getElementById("page-prev");
-    const nextBtn    = document.getElementById("page-next");
-    const pageBtns   = document.getElementById("page-buttons");
+    const sentinel   = document.getElementById("catalog-sentinel");
     const searchNote = document.getElementById("catalog-search-note");
     const searchTerm = document.getElementById("catalog-search-term");
 
@@ -268,7 +216,8 @@ const filterGroups: FilterGroup[] = [
     const params = new URLSearchParams(window.location.search);
     const searchQuery = (params.get("q") ?? "").trim().toLowerCase();
 
-    let currentPage = 1;
+    let shown = BATCH;       // cuántos productos se muestran ahora
+    let visibleAll = [];     // resultado actual de filtros + orden
 
     // ── Lectura de filtros ───────────────────────────────────────────────────
     function getActiveFilters() {
@@ -293,8 +242,6 @@ const filterGroups: FilterGroup[] = [
 
         if (group === "category") {
           if (!values.includes(item.dataset.category)) return false;
-        } else if (group === "brand") {
-          if (!values.includes(item.dataset.brand)) return false;
         } else if (group === "price") {
           const p = Number(item.dataset.price);
           const matches = values.some((range) => {
@@ -305,7 +252,6 @@ const filterGroups: FilterGroup[] = [
           });
           if (!matches) return false;
         }
-        // saletype: sin campo en datos actuales — se ignora hasta integrar WC
       }
       return true;
     }
@@ -342,31 +288,26 @@ const filterGroups: FilterGroup[] = [
       chipsBar.classList.toggle("flex",   total > 0);
     }
 
-    // ── Paginación ───────────────────────────────────────────────────────────
-    function renderPagination(visibleItems) {
-      const total = visibleItems.length;
-      const pages = Math.ceil(total / ITEMS_PER_PAGE);
-
-      // Ocultar paginación si todo cabe en una página
-      const paginationEl = document.getElementById("catalog-pagination");
-      paginationEl.classList.toggle("hidden", pages <= 1);
-      if (pages <= 1) return;
-
-      currentPage = Math.min(currentPage, pages);
-
-      // Botones de página
-      pageBtns.innerHTML = "";
-      for (let i = 1; i <= pages; i++) {
-        const btn = document.createElement("button");
-        btn.textContent = String(i);
-        btn.className = "page-btn" + (i === currentPage ? " is-active" : "");
-        btn.addEventListener("click", () => { currentPage = i; applyFilters(); });
-        pageBtns.appendChild(btn);
-      }
-
-      prevBtn.disabled = currentPage === 1;
-      nextBtn.disabled = currentPage === pages;
+    // ── Scroll infinito ──────────────────────────────────────────────────────
+    function renderBatch() {
+      const slice = visibleAll.slice(0, shown);
+      allItems.forEach((item) => (item.hidden = true));
+      slice.forEach((item) => { item.hidden = false; grid.appendChild(item); });
+      const more = shown < visibleAll.length;
+      sentinel.textContent = more ? "Cargando más productos…" : (visibleAll.length > BATCH ? "Has visto todos los productos" : "");
     }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries[0].isIntersecting) return;
+      if (shown < visibleAll.length) {
+        shown += BATCH;
+        renderBatch();
+        // Volver a observar fuerza una nueva comprobación: sigue cargando mientras el final esté cerca.
+        observer.unobserve(sentinel);
+        observer.observe(sentinel);
+      }
+    }, { rootMargin: "900px 0px" });
+    observer.observe(sentinel);
 
     // ── Aplicar todo ─────────────────────────────────────────────────────────
     function applyFilters() {
@@ -382,29 +323,23 @@ const filterGroups: FilterGroup[] = [
         return Number(a.dataset.index) - Number(b.dataset.index);
       });
 
-      // 3. Paginación — slice de la página actual
-      const pages = Math.ceil(visible.length / ITEMS_PER_PAGE);
-      currentPage  = Math.min(currentPage, Math.max(pages, 1));
-      const start  = (currentPage - 1) * ITEMS_PER_PAGE;
-      const page   = visible.slice(start, start + ITEMS_PER_PAGE);
-
-      // 4. Actualizar DOM
-      allItems.forEach((item) => (item.hidden = true));
-      page.forEach((item) => { item.hidden = false; grid.appendChild(item); });
+      // 3. Mostrar el primer lote (el resto se carga al hacer scroll)
+      visibleAll = visible;
+      shown = BATCH;
+      renderBatch();
 
       // 5. Contador + estado vacío
       countEl.textContent = String(visible.length);
       emptyEl.classList.toggle("hidden", visible.length > 0);
       grid.classList.toggle("hidden",    visible.length === 0);
 
-      // 6. Chips + paginación
+      // 6. Chips
       renderChips(filters);
-      renderPagination(visible);
     }
 
     // ── Eventos ──────────────────────────────────────────────────────────────
     document.querySelectorAll("input[data-filter-group]").forEach((cb) => {
-      cb.addEventListener("change", () => { currentPage = 1; applyFilters(); });
+      cb.addEventListener("change", applyFilters);
     });
 
     sortEl.addEventListener("change", applyFilters);
@@ -413,12 +348,8 @@ const filterGroups: FilterGroup[] = [
       document.querySelectorAll("input[data-filter-group]").forEach((cb) => {
         cb.checked = false;
       });
-      currentPage = 1;
       applyFilters();
     });
-
-    prevBtn.addEventListener("click", () => { if (currentPage > 1) { currentPage--; applyFilters(); } });
-    nextBtn.addEventListener("click", () => { currentPage++; applyFilters(); });
 
     // ── Sidebar móvil ────────────────────────────────────────────────────────
     const sidebarOpenBtn  = document.getElementById("sidebar-open");
@@ -457,11 +388,6 @@ const filterGroups: FilterGroup[] = [
     const catParam = params.get("cat");
     if (catParam && categorySlugs[catParam]) {
       checkFilter("category", categorySlugs[catParam]);
-    }
-
-    const brandParam = params.get("brand");
-    if (brandParam) {
-      checkFilter("brand", brandParam);
     }
 
     if (searchQuery && searchNote && searchTerm) {

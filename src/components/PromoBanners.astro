@@ -41,6 +41,7 @@ const { promos = DEFAULT_PROMOS } = Astro.props;
   <div class="grid gap-4 sm:grid-cols-2">
     {promos.map((promo, i) => (
       <div
+        data-on-media
         class="relative flex min-h-[230px] flex-col justify-center overflow-hidden rounded-[18px] p-8 text-white"
         style={`background:${GRADIENTS[i % GRADIENTS.length]}`}
       >

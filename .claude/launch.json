@@ -6,6 +6,12 @@
       "runtimeExecutable": "pnpm",
       "runtimeArgs": ["run", "dev"],
       "port": 4321
+    },
+    {
+      "name": "astro-staging",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/dev-staging.mjs"],
+      "port": 4321
     }
   ]
 }
